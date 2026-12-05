@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEXORA | Complete A–Z Multi-Vendor Marketplace</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    .royal-gradient {
+      background: linear-gradient(135deg, #1E0B4B 0%, #3B1286 50%, #5B19C4 100%);
+    }
+    .gold-gradient {
+      background: linear-gradient(135deg, #F59E0B 0%, #FBBF24 50%, #F97316 100%);
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.09);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+    @keyframes pulseGlow {
+      0%, 100% { filter: drop-shadow(0 0 12px rgba(251, 191, 36, 0.6)); }
+      50% { filter: drop-shadow(0 0 24px rgba(168, 85, 247, 0.9)); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .logo-glow { animation: pulseGlow 2.5s infinite ease-in-out; }
+    .animate-fadeIn { animation: fadeIn 0.25s ease-out forwards; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-[#F4F2FA] text-slate-900 min-h-screen flex flex-col pb-20 md:pb-0">
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="fixed bottom-20 md:bottom-5 right-5 z-50 flex flex-col gap-2"></div>
+
+  <!-- Splash Screen -->
+  <div id="splash-screen" class="fixed inset-0 z-50 royal-gradient flex flex-col items-center justify-center text-white p-6 transition-opacity duration-500">
+    <div class="text-center space-y-4 max-w-sm">
+      <div class="w-24 h-24 mx-auto rounded-3xl gold-gradient p-0.5 shadow-2xl logo-glow">
+        <div class="w-full h-full bg-[#1E0B4B] rounded-[22px] flex items-center justify-center">
+          <i data-lucide="shopping-bag" class="w-12 h-12 text-amber-400"></i>
+        </div>
+      </div>
+      <div>
+        <h1 class="text-4xl font-extrabold tracking-tight">NEX<span class="text-amber-400">ORA</span></h1>
+        <p class="text-xs text-purple-200 tracking-widest uppercase mt-1">Shop Smart • Grow Together</p>
+      </div>
+      <div class="w-56 mx-auto bg-white/15 h-2 rounded-full overflow-hidden mt-6">
+        <div id="splash-bar" class="gold-gradient h-full w-1/3 rounded-full transition-all duration-1000"></div>
+      </div>
+      <p class="text-[11px] text-purple-300">India's Next-Gen Multi-Vendor Marketplace</p>
+    </div>
+  </div>
+
+  <!-- Demo Mode Banner -->
+  <div id="demo-banner" class="bg-amber-400 text-slate-950 text-xs font-bold py-1.5 px-4 text-center flex items-center justify-center gap-2">
+    <i data-lucide="info" class="w-4 h-4 shrink-0"></i>
+    <span>DEMO SANDBOX: Showing clearly labeled sample data. Paste Firebase keys in <code>firebase-auth-router.js</code> for live data.</span>
+  </div>
+
+  <!-- Top Header -->
+  <header class="sticky top-0 z-40 royal-gradient text-white shadow-xl">
+    <div class="max-w-7xl mx-auto px-4 pt-3 pb-3.5 space-y-3">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <button onclick="app.toggleAZModal(true)" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 transition" title="A-Z Categories">
+            <i data-lucide="menu" class="w-5 h-5"></i>
+          </button>
+          <button onclick="app.navigate('home')" class="flex items-center gap-2">
+            <span class="w-8 h-8 rounded-xl gold-gradient flex items-center justify-center text-slate-950 font-black shadow">N</span>
+            <span class="text-xl font-extrabold tracking-tight">NEX<span class="text-amber-400">ORA</span></span>
+          </button>
+        </div>
+
+        <div class="hidden sm:flex items-center gap-1.5 glass-card px-3 py-1.5 rounded-full text-xs">
+          <i data-lucide="map-pin" class="w-3.5 h-3.5 text-amber-400"></i>
+          <select id="location-picker" onchange="app.applyFilters()" class="bg-transparent text-white outline-none font-medium">
+            <option value="ALL" class="text-slate-900">All Locations</option>
+          </select>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button onclick="app.navigate('wishlist')" class="relative p-2.5 rounded-xl bg-white/10 hover:bg-white/20 transition" title="Wishlist">
+            <i data-lucide="heart" class="w-4 h-4"></i>
+            <span id="wishlist-badge" class="absolute -top-1 -right-1 bg-rose-500 text-white text-[10px] font-extrabold w-4 h-4 rounded-full flex items-center justify-center">0</span>
+          </button>
+
+          <button onclick="app.toggleCartDrawer(true)" class="relative p-2.5 rounded-xl bg-white/10 hover:bg-white/20 transition flex items-center gap-1.5" title="Order Bag">
+            <i data-lucide="shopping-cart" class="w-4 h-4 text-amber-400"></i>
+            <span id="cart-badge" class="bg-amber-400 text-slate-950 text-[10px] font-extrabold px-1.5 py-0.5 rounded-full">0</span>
+          </button>
+
+          <div id="auth-nav-area">
+            <button onclick="app.openAuthModal()" class="gold-gradient text-slate-950 text-xs font-extrabold px-3.5 py-2 rounded-xl shadow transition">
+              Login / Sign Up
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Search Bar + Voice Search -->
+      <div class="flex bg-white rounded-2xl overflow-hidden shadow-lg max-w-3xl mx-auto">
+        <select id="search-category-select" onchange="app.applyFilters()" class="bg-purple-50 text-purple-950 text-xs font-bold px-3 py-2.5 border-r border-purple-100 outline-none max-w-[125px] truncate">
+          <option value="ALL">All A–Z</option>
+        </select>
+        <input id="global-search-input" onkeyup="app.applyFilters()" type="text" placeholder="Search products, shops, or categories..." class="w-full px-3.5 py-2 text-sm text-slate-900 outline-none" />
+        <button onclick="app.startVoiceSearch()" title="Voice Search" class="px-3 text-purple-700 hover:bg-purple-50 transition">
+          <i data-lucide="mic" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Role & Navigation Bar -->
+    <div class="bg-black/25 border-t border-white/10 text-xs">
+      <div class="max-w-7xl mx-auto px-4 py-2 flex items-center justify-between overflow-x-auto no-scrollbar gap-4">
+        <div class="flex items-center gap-4 whitespace-nowrap">
+          <button onclick="app.navigate('home')" class="hover:text-amber-300 font-semibold">Home</button>
+          <button onclick="app.toggleAZModal(true)" class="text-amber-300 font-bold">26 A–Z Categories</button>
+          <button onclick="app.navigate('seller-register')" class="hover:text-amber-300 font-semibold">Register Shop</button>
+          <button onclick="app.navigate('orders')" class="hover:text-amber-300 font-semibold">Order History</button>
+        </div>
+        <div id="demo-role-switcher" class="flex items-center gap-2 whitespace-nowrap">
+          <span class="text-purple-200 text-[11px]">Preview:</span>
+          <button onclick="app.switchDemoRole('customer')" class="px-2 py-0.5 rounded bg-white/15 hover:bg-white/25 text-[11px]">Customer</button>
+          <button onclick="app.switchDemoRole('seller')" class="px-2 py-0.5 rounded bg-emerald-500/25 text-emerald-200 hover:bg-emerald-500/35 text-[11px]">Seller</button>
+          <button onclick="app.switchDemoRole('admin')" class="px-2 py-0.5 rounded bg-amber-400/25 text-amber-200 hover:bg-amber-400/35 text-[11px]">Admin</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 pt-5 space-y-7">
+
+    <!-- HOME VIEW -->
+    <section id="view-home" class="space-y-7 animate-fadeIn">
+      <div id="hero-banner-section" class="relative rounded-3xl overflow-hidden royal-gradient text-white p-6 sm:p-9 shadow-xl flex flex-col sm:flex-row items-center justify-between gap-6">
+        <div class="space-y-3 max-w-xl z-10">
+          <span id="hero-badge" class="inline-block bg-amber-400/20 text-amber-300 border border-amber-400/40 text-[11px] font-bold px-3 py-1 rounded-full">
+            ONE APP • ENDLESS POSSIBILITIES
+          </span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold leading-tight">
+            <span id="hero-headline">Big Festival Sale</span><br>
+            <span id="hero-highlight" class="text-amber-400">Up to 70% OFF</span>
+          </h2>
+          <p id="hero-subtext" class="text-xs sm:text-sm text-purple-200">
+            Shop across all 26 A–Z categories and send instant multi-item orders directly to verified sellers on WhatsApp.
+          </p>
+          <div class="pt-1 flex flex-wrap gap-3">
+            <button onclick="app.toggleAZModal(true)" class="gold-gradient text-slate-950 font-extrabold text-xs sm:text-sm px-5 py-2.5 rounded-xl shadow-lg hover:opacity-95 transition flex items-center gap-2">
+              <span id="hero-cta-label">Explore A–Z</span> <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </button>
+            <button onclick="app.navigate('seller-register')" class="glass-card text-white font-semibold text-xs sm:text-sm px-4 py-2.5 rounded-xl hover:bg-white/15 transition">
+              + Register Shop
+            </button>
+          </div>
+        </div>
+        <div class="glass-card p-4 rounded-2xl text-center space-y-2 w-full sm:w-64 shrink-0">
+          <div class="w-12 h-12 mx-auto rounded-2xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center">
+            <i data-lucide="message-circle" class="w-6 h-6"></i>
+          </div>
+          <p class="text-sm font-bold">Multi-Item WhatsApp Cart</p>
+          <p class="text-[11px] text-purple-200">Group items by shop, set quantities, and send itemized orders straight to WhatsApp.</p>
+        </div>
+      </div>
+
+      <!-- Active Offers Strip -->
+      <div id="active-offers-strip" class="flex flex-wrap gap-2"></div>
+
+      <!-- 5 Quick Actions -->
+      <div class="grid grid-cols-5 gap-2 sm:gap-4 max-w-2xl mx-auto text-center">
+        <button onclick="app.toggleAZModal(true)" class="group flex flex-col items-center gap-1.5">
+          <div class="w-14 h-14 rounded-2xl bg-purple-100 group-hover:bg-purple-700 text-purple-700 group-hover:text-white flex items-center justify-center shadow-sm transition">
+            <i data-lucide="layout-grid" class="w-6 h-6"></i>
+          </div>
+          <span class="text-[11px] font-bold text-slate-700">A–Z Index</span>
+        </button>
+        <button onclick="app.filterByTag('offer')" class="group flex flex-col items-center gap-1.5">
+          <div class="w-14 h-14 rounded-2xl bg-rose-100 group-hover:bg-rose-600 text-rose-600 group-hover:text-white flex items-center justify-center shadow-sm transition">
+            <i data-lucide="percent" class="w-6 h-6"></i>
+          </div>
+          <span class="text-[11px] font-bold text-slate-700">Offers</span>
+        </button>
+        <button onclick="app.filterByTag('deal')" class="group flex flex-col items-center gap-1.5">
+          <div class="w-14 h-14 rounded-2xl bg-amber-100 group-hover:bg-amber-500 text-amber-600 group-hover:text-white flex items-center justify-center shadow-sm transition">
+            <i data-lucide="star" class="w-6 h-6"></i>
+          </div>
+          <span class="text-[11px] font-bold text-slate-700">VIP Deals</span>
+        </button>
+        <button onclick="app.navigate('wishlist')" class="group flex flex-col items-center gap-1.5">
+          <div class="w-14 h-14 rounded-2xl bg-pink-100 group-hover:bg-pink-600 text-pink-600 group-hover:text-white flex items-center justify-center shadow-sm transition">
+            <i data-lucide="heart" class="w-6 h-6"></i>
+          </div>
+          <span class="text-[11px] font-bold text-slate-700">Wishlist</span>
+        </button>
+        <button onclick="app.toggleCartDrawer(true)" class="group flex flex-col items-center gap-1.5">
+          <div class="w-14 h-14 rounded-2xl bg-blue-100 group-hover:bg-blue-600 text-blue-600 group-hover:text-white flex items-center justify-center shadow-sm transition">
+            <i data-lucide="package" class="w-6 h-6"></i>
+          </div>
+          <span class="text-[11px] font-bold text-slate-700">Order Bag</span>
+        </button>
+      </div>
+
+      <!-- Price Filter & Counter -->
+      <div class="bg-white p-3.5 rounded-2xl border border-purple-100 shadow-xs flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2 text-xs">
+          <span class="font-bold text-slate-500">Price:</span>
+          <select id="filter-price" onchange="app.applyFilters()" class="border border-slate-200 rounded-xl px-3 py-1.5 bg-slate-50 outline-none">
+            <option value="ALL">Any Price</option>
+            <option value="0-500">Under ₹500</option>
+            <option value="500-2000">₹500 – ₹2,000</option>
+            <option value="2000-10000">₹2,000 – ₹10,000</option>
+            <option value="10000+">Above ₹10,000</option>
+          </select>
+          <button onclick="app.resetFilters()" class="text-purple-700 font-bold hover:underline ml-1">Reset Filters</button>
+        </div>
+        <span id="results-counter" class="text-xs font-semibold text-slate-500"></span>
+      </div>
+
+      <!-- Featured Shops -->
+      <div class="space-y-3">
+        <h3 class="text-lg font-extrabold text-slate-900">Featured Verified Shops</h3>
+        <div id="shops-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </div>
+
+      <!-- Products Catalog -->
+      <div class="space-y-3">
+        <h3 class="text-lg font-extrabold text-slate-900">Marketplace Products</h3>
+        <div id="products-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4"></div>
+      </div>
+    </section>
+
+    <!-- SHOP PROFILE VIEW -->
+    <section id="view-shop-profile" class="hidden space-y-6 animate-fadeIn">
+      <button onclick="app.navigate('home')" class="text-xs font-bold text-purple-700 hover:underline">&larr; Back to Marketplace</button>
+      <div id="shop-profile-header" class="bg-white rounded-3xl border border-purple-100 p-6 shadow-sm"></div>
+      <h3 class="text-lg font-extrabold">Shop Products</h3>
+      <div id="shop-profile-products" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4"></div>
+    </section>
+
+    <!-- SELLER REGISTRATION VIEW -->
+    <section id="view-seller-register" class="hidden max-w-3xl mx-auto bg-white rounded-3xl border border-purple-100 p-6 sm:p-8 shadow-sm animate-fadeIn">
+      <div class="mb-5">
+        <span class="text-[11px] font-bold uppercase text-purple-700">Seller Onboarding</span>
+        <h2 class="text-2xl font-extrabold text-slate-900">Register Your Shop on NEXORA</h2>
+      </div>
+      <form onsubmit="app.handleSellerRegistration(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+        <div>
+          <label class="block text-xs font-bold mb-1">Seller Name *</label>
+          <input type="text" name="sellerName" required class="w-full border rounded-xl px-3.5 py-2" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold mb-1">Shop Name *</label>
+          <input type="text" name="shopName" required class="w-full border rounded-xl px-3.5 py-2" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold mb-1">Mobile Number *</label>
+          <input type="tel" name="mobile" required pattern="[0-9]{10,15}" class="w-full border rounded-xl px-3.5 py-2" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold mb-1">WhatsApp Number (Country Code + Number) *</label>
+          <input type="tel" name="whatsapp" required pattern="[0-9]{10,15}" placeholder="919840011223" class="w-full border rounded-xl px-3.5 py-2" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold mb-1">Email *</label>
+          <input type="email" name="email" required class="w-full border rounded-xl px-3.5 py-2" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold mb-1">A–Z Category *</label>
+          <select id="reg-category-select" name="category" required class="w-full border rounded-xl px-3.5 py-2 bg-white"></select>
+        </div>
+        <div>
+          <label class="block text-xs font-bold mb-1">City / Location *</label>
+          <input type="text" name="location" required class="w-full border rounded-xl px-3.5 py-2" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold mb-1">GST Number (Optional)</label>
+          <input type="text" name="gst" class="w-full border rounded-xl px-3.5 py-2" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold mb-1">Opening Time *</label>
+          <input type="time" name="openTime" value="09:00" required class="w-full border rounded-xl px-3.5 py-2" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold mb-1">Closing Time *</label>
+          <input type="time" name="closeTime" value="21:00" required class="w-full border rounded-xl px-3.5 py-2" />
+        </div>
+        <div class="sm:col-span-2">
+          <label class="block text-xs font-bold mb-1">Full Shop Address *</label>
+          <input type="text" name="address" required class="w-full border rounded-xl px-3.5 py-2" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold mb-1">Delivery Options</label>
+          <div class="flex gap-4 text-xs pt-1">
+            <label class="flex items-center gap-1.5"><input type="checkbox" name="deliveryHome" checked /> Home Delivery</label>
+            <label class="flex items-center gap-1.5"><input type="checkbox" name="deliveryPickup" checked /> Store Pickup</label>
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold mb-1">Shop Logo Image URL</label>
+          <input type="url" name="logoUrl" placeholder="https://..." class="w-full border rounded-xl px-3.5 py-2" />
+        </div>
+        <div class="sm:col-span-2">
+          <label class="block text-xs font-bold mb-1">Shop Description *</label>
+          <textarea name="description" rows="2" required class="w-full border rounded-xl px-3.5 py-2"></textarea>
+        </div>
+        <button type="submit" class="sm:col-span-2 royal-gradient text-white font-bold py-3 rounded-xl shadow-lg">
+          Submit Shop Registration
+        </button>
+      </form>
+    </section>
+
+    <!-- SELLER DASHBOARD VIEW -->
+    <section id="view-seller-dashboard" class="hidden space-y-6 animate-fadeIn">
+      <div class="bg-white p-6 rounded-3xl border border-purple-100 shadow-sm flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <span class="text-[11px] font-bold uppercase text-emerald-700">Seller Portal</span>
+          <h2 id="seller-dash-shop-name" class="text-2xl font-extrabold text-slate-900">My Shop</h2>
+          <p id="seller-dash-status" class="text-xs text-slate-500 mt-1"></p>
+        </div>
+        <button onclick="document.getElementById('add-product-modal').classList.remove('hidden')" class="royal-gradient text-white text-xs font-bold px-4 py-2.5 rounded-xl flex items-center gap-1.5">
+          <i data-lucide="plus-circle" class="w-4 h-4"></i> Add Product
+        </button>
+      </div>
+
+      <div class="bg-white rounded-3xl border border-purple-100 p-6 shadow-sm overflow-x-auto">
+        <h3 class="text-base font-extrabold mb-3">My Products & Stock</h3>
+        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+          <thead>
+            <tr class="border-b text-slate-500 text-xs uppercase">
+              <th class="py-2.5 px-2">Product</th>
+              <th class="py-2.5 px-2">Price (₹)</th>
+              <th class="py-2.5 px-2">Availability</th>
+              <th class="py-2.5 px-2">Delete</th>
+            </tr>
+          </thead>
+          <tbody id="seller-products-table"></tbody>
+        </table>
+      </div>
+
+      <div class="bg-white rounded-3xl border border-purple-100 p-6 shadow-sm">
+        <h3 class="text-base font-extrabold mb-3">Incoming WhatsApp Order Logs</h3>
+        <div id="seller-orders-list" class="space-y-2.5"></div>
+      </div>
+    </section>
+
+    <!-- ADMIN DASHBOARD VIEW -->
+    <section id="view-admin-dashboard" class="hidden space-y-6 animate-fadeIn">
+      <div class="royal-gradient text-white p-6 rounded-3xl shadow-xl">
+        <span class="text-[11px] font-bold uppercase text-amber-300">Admin Control Center</span>
+        <h2 class="text-2xl font-extrabold mt-1">NEXORA Governance & CMS</h2>
+        <div id="admin-stats-cards" class="grid grid-cols-2 sm:grid-cols-5 gap-3 mt-5"></div>
+      </div>
+
+      <div class="bg-white rounded-3xl border border-purple-100 p-6 shadow-sm overflow-x-auto">
+        <h3 class="text-base font-extrabold mb-3">Shops (Approve / Pause / Verify)</h3>
+        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+          <thead>
+            <tr class="border-b text-slate-500 text-xs uppercase">
+              <th class="py-2.5 px-2">Shop</th>
+              <th class="py-2.5 px-2">Cat</th>
+              <th class="py-2.5 px-2">Status</th>
+              <th class="py-2.5 px-2">Badge</th>
+              <th class="py-2.5 px-2">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="admin-shops-table"></tbody>
+        </table>
+      </div>
+
+      <!-- Live CMS Controls -->
+      <div class="bg-white rounded-3xl border border-purple-100 p-6 shadow-sm space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-base font-extrabold">Banner, Offers & A–Z Categories CMS</h3>
+          <button onclick="app.handleSeedCategories()" class="text-xs font-bold bg-purple-100 text-purple-900 px-3 py-1.5 rounded-xl">
+            Seed Default A–Z in Firestore
+          </button>
+        </div>
+
+        <form id="cms-banner-form" onsubmit="app.handleBannerSave(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-3 p-4 rounded-2xl bg-slate-50 border text-xs">
+          <input name="badgeText" placeholder="Badge Text" class="border rounded-xl px-3 py-2 bg-white" />
+          <input name="headline" required placeholder="Main Headline" class="border rounded-xl px-3 py-2 bg-white" />
+          <input name="highlightText" required placeholder="Highlight Text" class="border rounded-xl px-3 py-2 bg-white" />
+          <input name="ctaLabel" required placeholder="Button Label" class="border rounded-xl px-3 py-2 bg-white" />
+          <input name="subtext" placeholder="Subtitle" class="sm:col-span-2 border rounded-xl px-3 py-2 bg-white" />
+          <label class="flex items-center gap-2 font-semibold"><input type="checkbox" name="active" checked /> Banner Active</label>
+          <button type="submit" class="bg-purple-700 text-white font-bold py-2 rounded-xl">Save Banner</button>
+        </form>
+
+        <div class="p-4 rounded-2xl bg-slate-50 border space-y-3">
+          <form onsubmit="app.handleOfferCreate(event)" class="grid grid-cols-1 sm:grid-cols-4 gap-2 text-xs">
+            <input name="title" required placeholder="Offer Title" class="border rounded-xl px-3 py-2 bg-white" />
+            <input name="discountText" required placeholder="Badge (e.g. 20% OFF)" class="border rounded-xl px-3 py-2 bg-white" />
+            <select name="tag" class="border rounded-xl px-3 py-2 bg-white">
+              <option value="offer">Offer</option>
+              <option value="deal">VIP Deal</option>
+            </select>
+            <button type="submit" class="gold-gradient text-slate-950 font-extrabold rounded-xl py-2">+ Add Offer</button>
+          </form>
+          <div id="cms-offers-list" class="flex flex-wrap gap-2"></div>
+        </div>
+
+        <div id="cms-categories-editor" class="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-72 overflow-y-auto"></div>
+      </div>
+    </section>
+
+    <!-- WISHLIST & ORDER HISTORY -->
+    <section id="view-wishlist" class="hidden space-y-4 animate-fadeIn">
+      <h2 class="text-xl font-extrabold">My Wishlist</h2>
+      <div id="wishlist-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-4"></div>
+    </section>
+
+    <section id="view-orders" class="hidden space-y-4 animate-fadeIn">
+      <h2 class="text-xl font-extrabold">My Order History</h2>
+      <div id="customer-orders-list" class="space-y-3"></div>
+    </section>
+  </main>
+
+  <!-- A-Z Popup Modal -->
+  <div id="az-modal" class="fixed inset-0 bg-slate-950/75 backdrop-blur-xs z-50 hidden flex items-center justify-center p-3 sm:p-5">
+    <div class="bg-white rounded-3xl max-w-4xl w-full max-h-[88vh] flex flex-col overflow-hidden shadow-2xl">
+      <div class="royal-gradient text-white px-5 py-4 flex items-center justify-between">
+        <h3 class="font-extrabold text-base sm:text-lg flex items-center gap-2">
+          <i data-lucide="layers" class="w-5 h-5 text-amber-400"></i> A – Z Categories Directory
+        </h3>
+        <button onclick="app.toggleAZModal(false)" class="p-1.5 rounded-xl bg-white/10"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <div id="az-directory-list" class="p-4 sm:p-6 overflow-y-auto grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+    </div>
+  </div>
+
+  <!-- Multi-Shop WhatsApp Bag Drawer -->
+  <div id="cart-drawer" class="fixed inset-0 bg-slate-950/70 z-50 hidden justify-end">
+    <div class="bg-white w-full max-w-md h-full flex flex-col shadow-2xl">
+      <div class="royal-gradient text-white p-5 flex items-center justify-between">
+        <h3 class="font-extrabold flex items-center gap-2">
+          <i data-lucide="shopping-bag" class="w-5 h-5 text-amber-400"></i> Multi-Shop WhatsApp Bag
+        </h3>
+        <button onclick="app.toggleCartDrawer(false)"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <div class="p-4 bg-purple-50 border-b space-y-2">
+        <input id="checkout-cust-name" placeholder="Your Full Name *" class="w-full text-xs border rounded-xl px-3 py-2 bg-white" />
+        <input id="checkout-cust-address" placeholder="Delivery Address *" class="w-full text-xs border rounded-xl px-3 py-2 bg-white" />
+        <select id="checkout-delivery-mode" class="w-full text-xs border rounded-xl px-3 py-2 bg-white">
+          <option value="Home Delivery">Home Delivery</option>
+          <option value="Store Pickup">Store Pickup</option>
+        </select>
+      </div>
+      <div id="cart-items-container" class="flex-1 overflow-y-auto p-4 space-y-4"></div>
+    </div>
+  </div>
+
+  <!-- Add Product Modal -->
+  <div id="add-product-modal" class="fixed inset-0 bg-slate-950/60 z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 space-y-3 shadow-xl">
+      <div class="flex justify-between items-center">
+        <h3 class="font-extrabold text-lg">Add Product</h3>
+        <button onclick="document.getElementById('add-product-modal').classList.add('hidden')"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <form onsubmit="app.handleAddProduct(event)" class="space-y-3 text-sm">
+        <input type="text" name="name" required placeholder="Product Name *" class="w-full border rounded-xl px-3 py-2" />
+        <input type="number" name="price" required min="1" placeholder="Price (₹) *" class="w-full border rounded-xl px-3 py-2" />
+        <input type="url" name="image" placeholder="Image URL" class="w-full border rounded-xl px-3 py-2" />
+        <textarea name="description" required rows="2" placeholder="Description *" class="w-full border rounded-xl px-3 py-2"></textarea>
+        <button type="submit" class="w-full royal-gradient text-white font-bold py-2.5 rounded-xl">Publish</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Auth Modal -->
+  <div id="auth-modal" class="fixed inset-0 bg-slate-950/60 z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-6 space-y-3 shadow-xl">
+      <div class="flex justify-between items-center">
+        <h3 class="font-extrabold text-lg">NEXORA Account</h3>
+        <button onclick="document.getElementById('auth-modal').classList.add('hidden')"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <form onsubmit="app.handleAuthSubmit(event)" class="space-y-3 text-sm">
+        <select name="authMode" class="w-full border rounded-xl px-3 py-2 bg-slate-50">
+          <option value="login">Sign In</option>
+          <option value="register">Create New Account</option>
+        </select>
+        <input type="email" name="email" required placeholder="Email Address" class="w-full border rounded-xl px-3 py-2" />
+        <input type="password" name="password" required minlength="6" placeholder="Password (6+ chars)" class="w-full border rounded-xl px-3 py-2" />
+        <select name="role" class="w-full border rounded-xl px-3 py-2 bg-white">
+          <option value="customer">Customer</option>
+          <option value="seller">Seller</option>
+        </select>
+        <button type="submit" class="w-full royal-gradient text-white font-bold py-2.5 rounded-xl">Continue</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Mobile Bottom Nav -->
+  <nav class="md:hidden fixed bottom-0 inset-x-0 bg-white border-t border-slate-200 px-4 py-2 flex justify-around items-center z-40 shadow-lg">
+    <button onclick="app.navigate('home')" class="flex flex-col items-center text-purple-800 text-[10px] font-bold">
+      <i data-lucide="home" class="w-5 h-5"></i><span>Home</span>
+    </button>
+    <button onclick="app.toggleAZModal(true)" class="flex flex-col items-center text-slate-600 text-[10px] font-bold">
+      <i data-lucide="grid" class="w-5 h-5"></i><span>A–Z</span>
+    </button>
+    <button onclick="app.navigate('seller-register')" class="flex flex-col items-center text-slate-600 text-[10px] font-bold">
+      <i data-lucide="store" class="w-5 h-5"></i><span>Sell</span>
+    </button>
+    <button onclick="app.navigate('admin-dashboard')" class="flex flex-col items-center text-slate-600 text-[10px] font-bold">
+      <i data-lucide="shield" class="w-5 h-5"></i><span>Admin</span>
+    </button>
+  </nav>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
