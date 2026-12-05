@@ -1,517 +1,1797 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NEXORA | Complete A–Z Multi-Vendor Marketplace</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>NEXORA — Luxury All-India Marketplace & Directory</title>
+
+  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://unpkg.com/lucide@latest"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Luxury Editorial Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            obsidian: '#09090B',
+            charcoal: '#111115',
+            surface: '#17171C',
+            ivory: '#F7F4EE',
+            champagne: '#D4AF6A',
+            goldBright: '#E7C88B',
+            goldMuted: '#8F7441',
+          },
+          boxShadow: {
+            luxury: '0 20px 50px -12px rgba(0, 0, 0, 0.75)',
+            goldGlow: '0 0 0 1px rgba(212, 175, 106, 0.28), 0 12px 30px -10px rgba(212, 175, 106, 0.22)',
+          },
+        },
+      },
+    };
+  </script>
+
   <style>
-    body { font-family: 'Plus Jakarta Sans', sans-serif; }
-    .royal-gradient {
-      background: linear-gradient(135deg, #1E0B4B 0%, #3B1286 50%, #5B19C4 100%);
+    :root {
+      --bg-obsidian: #09090b;
+      --bg-card: #141419;
+      --gold: #d4af6a;
+      --gold-light: #e7c88b;
+      --ivory: #f7f4ee;
+      --border-gold: rgba(212, 175, 106, 0.22);
     }
-    .gold-gradient {
-      background: linear-gradient(135deg, #F59E0B 0%, #FBBF24 50%, #F97316 100%);
+
+    body {
+      background-color: var(--bg-obsidian);
+      color: var(--ivory);
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      -webkit-tap-highlight-color: transparent;
     }
-    .glass-card {
-      background: rgba(255, 255, 255, 0.09);
-      backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.16);
+
+    .luxury-glass {
+      background: rgba(17, 17, 21, 0.86);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border-gold);
     }
+
+    .luxury-card {
+      background: linear-gradient(180deg, rgba(24, 24, 30, 0.96) 0%, rgba(15, 15, 19, 0.98) 100%);
+      border: 1px solid rgba(212, 175, 106, 0.16);
+      transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+    }
+
+    .luxury-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(212, 175, 106, 0.45);
+      box-shadow: 0 18px 36px -14px rgba(212, 175, 106, 0.18);
+    }
+
+    .gold-btn {
+      background: linear-gradient(135deg, #e7c88b 0%, #c89f53 55%, #a88038 100%);
+      color: #09090b;
+      font-weight: 600;
+      transition: filter 0.2s ease, transform 0.15s ease;
+    }
+
+    .gold-btn:hover {
+      filter: brightness(1.06);
+    }
+
+    .gold-btn:active {
+      transform: scale(0.98);
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Animated Smiley Greeting after Customer Review */
+    @keyframes smileyBounce {
+      0%, 100% { transform: scale(1) rotate(0deg); }
+      25% { transform: scale(1.18) rotate(-8deg); }
+      50% { transform: scale(1.24) rotate(8deg); }
+      75% { transform: scale(1.12) rotate(-4deg); }
+    }
+
     @keyframes pulseGlow {
-      0%, 100% { filter: drop-shadow(0 0 12px rgba(251, 191, 36, 0.6)); }
-      50% { filter: drop-shadow(0 0 24px rgba(168, 85, 247, 0.9)); }
+      0%, 100% { box-shadow: 0 0 0 0 rgba(212, 175, 106, 0.45); }
+      50% { box-shadow: 0 0 24px 6px rgba(212, 175, 106, 0.18); }
     }
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
+
+    .animated-smiley {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      animation: smileyBounce 1.4s ease-in-out infinite, pulseGlow 2s ease-in-out infinite;
     }
-    .logo-glow { animation: pulseGlow 2.5s infinite ease-in-out; }
-    .animate-fadeIn { animation: fadeIn 0.25s ease-out forwards; }
-    .no-scrollbar::-webkit-scrollbar { display: none; }
-    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    .modal-backdrop {
+      background: rgba(4, 4, 6, 0.82);
+      backdrop-filter: blur(10px);
+    }
   </style>
 </head>
-<body class="bg-[#F4F2FA] text-slate-900 min-h-screen flex flex-col pb-20 md:pb-0">
+<body class="min-h-screen pb-24 md:pb-12 selection:bg-champagne selection:text-obsidian">
 
-  <!-- Toast Container -->
-  <div id="toast-container" class="fixed bottom-20 md:bottom-5 right-5 z-50 flex flex-col gap-2"></div>
-
-  <!-- Splash Screen -->
-  <div id="splash-screen" class="fixed inset-0 z-50 royal-gradient flex flex-col items-center justify-center text-white p-6 transition-opacity duration-500">
-    <div class="text-center space-y-4 max-w-sm">
-      <div class="w-24 h-24 mx-auto rounded-3xl gold-gradient p-0.5 shadow-2xl logo-glow">
-        <div class="w-full h-full bg-[#1E0B4B] rounded-[22px] flex items-center justify-center">
-          <i data-lucide="shopping-bag" class="w-12 h-12 text-amber-400"></i>
-        </div>
-      </div>
-      <div>
-        <h1 class="text-4xl font-extrabold tracking-tight">NEX<span class="text-amber-400">ORA</span></h1>
-        <p class="text-xs text-purple-200 tracking-widest uppercase mt-1">Shop Smart • Grow Together</p>
-      </div>
-      <div class="w-56 mx-auto bg-white/15 h-2 rounded-full overflow-hidden mt-6">
-        <div id="splash-bar" class="gold-gradient h-full w-1/3 rounded-full transition-all duration-1000"></div>
-      </div>
-      <p class="text-[11px] text-purple-300">India's Next-Gen Multi-Vendor Marketplace</p>
+  <!-- ADMIN BROADCAST ANNOUNCEMENT BAR -->
+  <div id="broadcastBanner" class="bg-gradient-to-r from-[#261e0f] via-[#3a2d15] to-[#261e0f] border-b border-champagne/30 text-goldBright px-4 py-2 text-xs sm:text-sm flex items-center justify-between gap-3">
+    <div class="flex items-center gap-2 min-w-0">
+      <span class="px-2 py-0.5 rounded-full bg-champagne/20 border border-champagne/40 text-[10px] uppercase tracking-widest font-semibold shrink-0">
+        Broadcast
+      </span>
+      <p id="broadcastBannerText" class="truncate text-ivory/95">
+        Welcome to NEXORA Atelier — Curated All-India Shops, Verified Craft &amp; Direct Concierge Ordering.
+      </p>
     </div>
+    <button type="button" onclick="openModal('broadcastModal')" class="text-[11px] underline underline-offset-4 text-champagne hover:text-goldBright shrink-0">
+      Details
+    </button>
   </div>
 
-  <!-- Demo Mode Banner -->
-  <div id="demo-banner" class="bg-amber-400 text-slate-950 text-xs font-bold py-1.5 px-4 text-center flex items-center justify-center gap-2">
-    <i data-lucide="info" class="w-4 h-4 shrink-0"></i>
-    <span>DEMO SANDBOX: Showing clearly labeled sample data. Paste Firebase keys in <code>firebase-auth-router.js</code> for live data.</span>
-  </div>
-
-  <!-- Top Header -->
-  <header class="sticky top-0 z-40 royal-gradient text-white shadow-xl">
-    <div class="max-w-7xl mx-auto px-4 pt-3 pb-3.5 space-y-3">
-      <div class="flex items-center justify-between gap-2">
-        <div class="flex items-center gap-2.5">
-          <button onclick="app.toggleAZModal(true)" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 transition" title="A-Z Categories">
-            <i data-lucide="menu" class="w-5 h-5"></i>
-          </button>
-          <button onclick="app.navigate('home')" class="flex items-center gap-2">
-            <span class="w-8 h-8 rounded-xl gold-gradient flex items-center justify-center text-slate-950 font-black shadow">N</span>
-            <span class="text-xl font-extrabold tracking-tight">NEX<span class="text-amber-400">ORA</span></span>
-          </button>
+  <!-- TOP LUXURY HEADER -->
+  <header class="sticky top-0 z-40 luxury-glass">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-3">
+      <!-- Brand Wordmark -->
+      <button type="button" onclick="switchView('home')" class="flex items-center gap-3 text-left group">
+        <div class="w-10 h-10 rounded-full border border-champagne/50 bg-surface flex items-center justify-center shadow-goldGlow">
+          <span class="font-serif text-2xl font-bold tracking-wider text-champagne">N</span>
         </div>
-
-        <div class="hidden sm:flex items-center gap-1.5 glass-card px-3 py-1.5 rounded-full text-xs">
-          <i data-lucide="map-pin" class="w-3.5 h-3.5 text-amber-400"></i>
-          <select id="location-picker" onchange="app.applyFilters()" class="bg-transparent text-white outline-none font-medium">
-            <option value="ALL" class="text-slate-900">All Locations</option>
-          </select>
-        </div>
-
-        <div class="flex items-center gap-2">
-          <button onclick="app.navigate('wishlist')" class="relative p-2.5 rounded-xl bg-white/10 hover:bg-white/20 transition" title="Wishlist">
-            <i data-lucide="heart" class="w-4 h-4"></i>
-            <span id="wishlist-badge" class="absolute -top-1 -right-1 bg-rose-500 text-white text-[10px] font-extrabold w-4 h-4 rounded-full flex items-center justify-center">0</span>
-          </button>
-
-          <button onclick="app.toggleCartDrawer(true)" class="relative p-2.5 rounded-xl bg-white/10 hover:bg-white/20 transition flex items-center gap-1.5" title="Order Bag">
-            <i data-lucide="shopping-cart" class="w-4 h-4 text-amber-400"></i>
-            <span id="cart-badge" class="bg-amber-400 text-slate-950 text-[10px] font-extrabold px-1.5 py-0.5 rounded-full">0</span>
-          </button>
-
-          <div id="auth-nav-area">
-            <button onclick="app.openAuthModal()" class="gold-gradient text-slate-950 text-xs font-extrabold px-3.5 py-2 rounded-xl shadow transition">
-              Login / Sign Up
-            </button>
+        <div>
+          <div class="font-serif text-xl sm:text-2xl tracking-[0.22em] text-ivory font-semibold leading-none">
+            NEXORA
+          </div>
+          <div class="text-[10px] uppercase tracking-[0.24em] text-champagne/80 mt-1">
+            All-India Luxury Edit
           </div>
         </div>
-      </div>
+      </button>
 
-      <!-- Search Bar + Voice Search -->
-      <div class="flex bg-white rounded-2xl overflow-hidden shadow-lg max-w-3xl mx-auto">
-        <select id="search-category-select" onchange="app.applyFilters()" class="bg-purple-50 text-purple-950 text-xs font-bold px-3 py-2.5 border-r border-purple-100 outline-none max-w-[125px] truncate">
-          <option value="ALL">All A–Z</option>
-        </select>
-        <input id="global-search-input" onkeyup="app.applyFilters()" type="text" placeholder="Search products, shops, or categories..." class="w-full px-3.5 py-2 text-sm text-slate-900 outline-none" />
-        <button onclick="app.startVoiceSearch()" title="Voice Search" class="px-3 text-purple-700 hover:bg-purple-50 transition">
-          <i data-lucide="mic" class="w-4 h-4"></i>
+      <!-- Desktop Navigation -->
+      <nav class="hidden lg:flex items-center gap-6 text-xs uppercase tracking-[0.16em] text-ivory/80">
+        <button type="button" data-nav="home" onclick="switchView('home')" class="nav-link hover:text-champagne transition">Showcase</button>
+        <button type="button" data-nav="catalog" onclick="switchView('catalog')" class="nav-link hover:text-champagne transition">A–Z &amp; Categories</button>
+        <button type="button" data-nav="promos" onclick="switchView('promos')" class="nav-link hover:text-champagne transition">Curated Drops</button>
+        <button type="button" data-nav="sell" onclick="switchView('sell')" class="nav-link hover:text-champagne transition">Seller Studio</button>
+        <button type="button" data-nav="admin" onclick="switchView('admin')" class="nav-link hover:text-champagne transition">Admin Suite</button>
+      </nav>
+
+      <!-- Utility Actions -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button type="button" onclick="openModal('suggestionModal')" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-full border border-champagne/30 text-xs text-ivory/90 hover:border-champagne hover:text-champagne transition">
+          <span>Suggestions</span>
+        </button>
+
+        <button type="button" onclick="openModal('cartModal')" class="relative px-3.5 py-2 rounded-full border border-champagne/40 bg-surface/90 text-xs text-ivory hover:border-champagne transition flex items-center gap-2">
+          <span>Bag</span>
+          <span id="cartCountBadge" class="px-1.5 py-0.5 rounded-full bg-champagne text-obsidian font-bold text-[11px]">0</span>
+        </button>
+
+        <button id="authActionBtn" type="button" onclick="openModal('authModal')" class="gold-btn px-4 py-2 rounded-full text-xs tracking-wide">
+          Sign In
         </button>
       </div>
     </div>
 
-    <!-- Role & Navigation Bar -->
-    <div class="bg-black/25 border-t border-white/10 text-xs">
-      <div class="max-w-7xl mx-auto px-4 py-2 flex items-center justify-between overflow-x-auto no-scrollbar gap-4">
-        <div class="flex items-center gap-4 whitespace-nowrap">
-          <button onclick="app.navigate('home')" class="hover:text-amber-300 font-semibold">Home</button>
-          <button onclick="app.toggleAZModal(true)" class="text-amber-300 font-bold">26 A–Z Categories</button>
-          <button onclick="app.navigate('seller-register')" class="hover:text-amber-300 font-semibold">Register Shop</button>
-          <button onclick="app.navigate('orders')" class="hover:text-amber-300 font-semibold">Order History</button>
+    <!-- ALL-INDIA LOCATION & SEARCH BAR -->
+    <div class="border-t border-champagne/15 bg-charcoal/90">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 grid grid-cols-1 sm:grid-cols-12 gap-2">
+        <!-- State Selector -->
+        <div class="sm:col-span-3">
+          <label for="filterState" class="sr-only">Select State or Union Territory</label>
+          <select id="filterState" onchange="onFilterStateChange()" class="w-full bg-obsidian border border-champagne/25 rounded-xl px-3 py-2 text-xs text-ivory focus:outline-none focus:border-champagne">
+            <option value="">All India — States &amp; UTs</option>
+          </select>
         </div>
-        <div id="demo-role-switcher" class="flex items-center gap-2 whitespace-nowrap">
-          <span class="text-purple-200 text-[11px]">Preview:</span>
-          <button onclick="app.switchDemoRole('customer')" class="px-2 py-0.5 rounded bg-white/15 hover:bg-white/25 text-[11px]">Customer</button>
-          <button onclick="app.switchDemoRole('seller')" class="px-2 py-0.5 rounded bg-emerald-500/25 text-emerald-200 hover:bg-emerald-500/35 text-[11px]">Seller</button>
-          <button onclick="app.switchDemoRole('admin')" class="px-2 py-0.5 rounded bg-amber-400/25 text-amber-200 hover:bg-amber-400/35 text-[11px]">Admin</button>
+
+        <!-- District Selector -->
+        <div class="sm:col-span-3">
+          <label for="filterDistrict" class="sr-only">Select District</label>
+          <select id="filterDistrict" onchange="onFilterDistrictChange()" class="w-full bg-obsidian border border-champagne/25 rounded-xl px-3 py-2 text-xs text-ivory focus:outline-none focus:border-champagne">
+            <option value="">All Districts</option>
+          </select>
+        </div>
+
+        <!-- Area / Locality Selector -->
+        <div class="sm:col-span-3">
+          <label for="filterArea" class="sr-only">Select Area or Locality</label>
+          <select id="filterArea" onchange="renderListings()" class="w-full bg-obsidian border border-champagne/25 rounded-xl px-3 py-2 text-xs text-ivory focus:outline-none focus:border-champagne">
+            <option value="">All Areas &amp; Localities</option>
+          </select>
+        </div>
+
+        <!-- Search Input -->
+        <div class="sm:col-span-3 flex gap-1.5">
+          <input id="searchInput" type="search" oninput="renderListings()" placeholder="Search shops, items, services..." class="w-full bg-obsidian border border-champagne/25 rounded-xl px-3 py-2 text-xs text-ivory placeholder:text-ivory/40 focus:outline-none focus:border-champagne" />
+          <button type="button" onclick="resetLocationFilters()" title="Reset Filters" class="px-3 py-2 rounded-xl border border-champagne/25 text-xs text-champagne hover:bg-champagne/10">
+            Reset
+          </button>
         </div>
       </div>
     </div>
   </header>
 
-  <!-- Main Content -->
-  <main class="flex-1 max-w-7xl w-full mx-auto px-4 pt-5 space-y-7">
+  <!-- MAIN CONTENT CONTAINER -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 pt-6 space-y-10">
 
-    <!-- HOME VIEW -->
-    <section id="view-home" class="space-y-7 animate-fadeIn">
-      <div id="hero-banner-section" class="relative rounded-3xl overflow-hidden royal-gradient text-white p-6 sm:p-9 shadow-xl flex flex-col sm:flex-row items-center justify-between gap-6">
-        <div class="space-y-3 max-w-xl z-10">
-          <span id="hero-badge" class="inline-block bg-amber-400/20 text-amber-300 border border-amber-400/40 text-[11px] font-bold px-3 py-1 rounded-full">
-            ONE APP • ENDLESS POSSIBILITIES
+    <!-- ==================== VIEW 1: LUXURY SHOWCASE (HOME) ==================== -->
+    <section id="view-home" class="space-y-10">
+      <!-- Hero Editorial Banner -->
+      <div class="relative overflow-hidden rounded-3xl border border-champagne/25 bg-gradient-to-br from-[#191612] via-[#111116] to-[#09090B] p-6 sm:p-10 shadow-luxury">
+        <div class="max-w-2xl space-y-4 relative z-10">
+          <span class="inline-block text-[11px] uppercase tracking-[0.28em] text-champagne border border-champagne/35 px-3.5 py-1 rounded-full">
+            Pan-India Boutique &amp; Local Directory
           </span>
-          <h2 class="text-3xl sm:text-4xl font-extrabold leading-tight">
-            <span id="hero-headline">Big Festival Sale</span><br>
-            <span id="hero-highlight" class="text-amber-400">Up to 70% OFF</span>
-          </h2>
-          <p id="hero-subtext" class="text-xs sm:text-sm text-purple-200">
-            Shop across all 26 A–Z categories and send instant multi-item orders directly to verified sellers on WhatsApp.
+          <h1 class="font-serif text-3xl sm:text-5xl leading-[1.08] text-ivory font-semibold">
+            Discover Trusted Shops, Bespoke Items &amp; Services Across India.
+          </h1>
+          <p class="text-sm text-ivory/75 leading-relaxed max-w-xl">
+            Every listing starts transparently at a <strong class="text-champagne">0.0</strong> rating until verified reviews or admin curation updates it. Browse by State, District, and Area, request Paid Verified badges, and order directly via WhatsApp or account login.
           </p>
-          <div class="pt-1 flex flex-wrap gap-3">
-            <button onclick="app.toggleAZModal(true)" class="gold-gradient text-slate-950 font-extrabold text-xs sm:text-sm px-5 py-2.5 rounded-xl shadow-lg hover:opacity-95 transition flex items-center gap-2">
-              <span id="hero-cta-label">Explore A–Z</span> <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          <div class="flex flex-wrap gap-3 pt-2">
+            <button type="button" onclick="switchView('catalog')" class="gold-btn px-6 py-3 rounded-full text-xs uppercase tracking-widest">
+              Explore A–Z &amp; Categories
             </button>
-            <button onclick="app.navigate('seller-register')" class="glass-card text-white font-semibold text-xs sm:text-sm px-4 py-2.5 rounded-xl hover:bg-white/15 transition">
-              + Register Shop
+            <button type="button" onclick="switchView('sell')" class="px-6 py-3 rounded-full border border-champagne/40 text-xs uppercase tracking-widest text-ivory hover:border-champagne hover:text-champagne transition">
+              Register Shop / Request
             </button>
           </div>
         </div>
-        <div class="glass-card p-4 rounded-2xl text-center space-y-2 w-full sm:w-64 shrink-0">
-          <div class="w-12 h-12 mx-auto rounded-2xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center">
-            <i data-lucide="message-circle" class="w-6 h-6"></i>
+      </div>
+
+      <!-- PER-SHOP OFFER BANNERS (Admin-Controlled Visibility) -->
+      <div class="space-y-4">
+        <div class="flex items-end justify-between">
+          <div>
+            <p class="text-[11px] uppercase tracking-[0.24em] text-champagne">Boutique Privileges</p>
+            <h2 class="font-serif text-2xl sm:text-3xl text-ivory">Shop Offer Banners</h2>
           </div>
-          <p class="text-sm font-bold">Multi-Item WhatsApp Cart</p>
-          <p class="text-[11px] text-purple-200">Group items by shop, set quantities, and send itemized orders straight to WhatsApp.</p>
+          <span class="text-xs text-ivory/55">Enabled by Admin upon request</span>
+        </div>
+        <div id="shopOfferBannersContainer" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </div>
+
+      <!-- SEPARATE PROMOTIONAL SECTIONS (Admin Enable/Disable Only) -->
+      <div class="space-y-8">
+        <!-- HOT SALE -->
+        <div class="space-y-4">
+          <div class="flex items-center justify-between border-b border-champagne/15 pb-3">
+            <div>
+              <span class="text-[10px] uppercase tracking-[0.26em] text-champagne">Curated Edit</span>
+              <h2 class="font-serif text-2xl sm:text-3xl text-ivory">Hot Sale</h2>
+            </div>
+            <span id="hotSaleStatusBadge" class="text-[11px] px-3 py-1 rounded-full border border-champagne/30 text-champagne"></span>
+          </div>
+          <div id="hotSaleGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+        </div>
+
+        <!-- GRAB NOW -->
+        <div class="space-y-4">
+          <div class="flex items-center justify-between border-b border-champagne/15 pb-3">
+            <div>
+              <span class="text-[10px] uppercase tracking-[0.26em] text-champagne">Priority Releases</span>
+              <h2 class="font-serif text-2xl sm:text-3xl text-ivory">Grab Now</h2>
+            </div>
+            <span id="grabNowStatusBadge" class="text-[11px] px-3 py-1 rounded-full border border-champagne/30 text-champagne"></span>
+          </div>
+          <div id="grabNowGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+        </div>
+
+        <!-- LIMITED STOCK -->
+        <div class="space-y-4">
+          <div class="flex items-center justify-between border-b border-champagne/15 pb-3">
+            <div>
+              <span class="text-[10px] uppercase tracking-[0.26em] text-champagne">Rare Allocation</span>
+              <h2 class="font-serif text-2xl sm:text-3xl text-ivory">Limited Stock</h2>
+            </div>
+            <span id="limitedStockStatusBadge" class="text-[11px] px-3 py-1 rounded-full border border-champagne/30 text-champagne"></span>
+          </div>
+          <div id="limitedStockGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
         </div>
       </div>
 
-      <!-- Active Offers Strip -->
-      <div id="active-offers-strip" class="flex flex-wrap gap-2"></div>
-
-      <!-- 5 Quick Actions -->
-      <div class="grid grid-cols-5 gap-2 sm:gap-4 max-w-2xl mx-auto text-center">
-        <button onclick="app.toggleAZModal(true)" class="group flex flex-col items-center gap-1.5">
-          <div class="w-14 h-14 rounded-2xl bg-purple-100 group-hover:bg-purple-700 text-purple-700 group-hover:text-white flex items-center justify-center shadow-sm transition">
-            <i data-lucide="layout-grid" class="w-6 h-6"></i>
+      <!-- ALL SHOPS, ITEMS & SERVICES DIRECTORY -->
+      <div class="space-y-4">
+        <div class="flex flex-wrap items-end justify-between gap-2 border-b border-champagne/15 pb-3">
+          <div>
+            <p class="text-[11px] uppercase tracking-[0.24em] text-champagne">Verified &amp; Local Directory</p>
+            <h2 class="font-serif text-2xl sm:text-3xl text-ivory">Shops, Items &amp; Services</h2>
           </div>
-          <span class="text-[11px] font-bold text-slate-700">A–Z Index</span>
-        </button>
-        <button onclick="app.filterByTag('offer')" class="group flex flex-col items-center gap-1.5">
-          <div class="w-14 h-14 rounded-2xl bg-rose-100 group-hover:bg-rose-600 text-rose-600 group-hover:text-white flex items-center justify-center shadow-sm transition">
-            <i data-lucide="percent" class="w-6 h-6"></i>
-          </div>
-          <span class="text-[11px] font-bold text-slate-700">Offers</span>
-        </button>
-        <button onclick="app.filterByTag('deal')" class="group flex flex-col items-center gap-1.5">
-          <div class="w-14 h-14 rounded-2xl bg-amber-100 group-hover:bg-amber-500 text-amber-600 group-hover:text-white flex items-center justify-center shadow-sm transition">
-            <i data-lucide="star" class="w-6 h-6"></i>
-          </div>
-          <span class="text-[11px] font-bold text-slate-700">VIP Deals</span>
-        </button>
-        <button onclick="app.navigate('wishlist')" class="group flex flex-col items-center gap-1.5">
-          <div class="w-14 h-14 rounded-2xl bg-pink-100 group-hover:bg-pink-600 text-pink-600 group-hover:text-white flex items-center justify-center shadow-sm transition">
-            <i data-lucide="heart" class="w-6 h-6"></i>
-          </div>
-          <span class="text-[11px] font-bold text-slate-700">Wishlist</span>
-        </button>
-        <button onclick="app.toggleCartDrawer(true)" class="group flex flex-col items-center gap-1.5">
-          <div class="w-14 h-14 rounded-2xl bg-blue-100 group-hover:bg-blue-600 text-blue-600 group-hover:text-white flex items-center justify-center shadow-sm transition">
-            <i data-lucide="package" class="w-6 h-6"></i>
-          </div>
-          <span class="text-[11px] font-bold text-slate-700">Order Bag</span>
-        </button>
-      </div>
-
-      <!-- Price Filter & Counter -->
-      <div class="bg-white p-3.5 rounded-2xl border border-purple-100 shadow-xs flex flex-wrap items-center justify-between gap-3">
-        <div class="flex flex-wrap items-center gap-2 text-xs">
-          <span class="font-bold text-slate-500">Price:</span>
-          <select id="filter-price" onchange="app.applyFilters()" class="border border-slate-200 rounded-xl px-3 py-1.5 bg-slate-50 outline-none">
-            <option value="ALL">Any Price</option>
-            <option value="0-500">Under ₹500</option>
-            <option value="500-2000">₹500 – ₹2,000</option>
-            <option value="2000-10000">₹2,000 – ₹10,000</option>
-            <option value="10000+">Above ₹10,000</option>
-          </select>
-          <button onclick="app.resetFilters()" class="text-purple-700 font-bold hover:underline ml-1">Reset Filters</button>
+          <p id="listingCountLabel" class="text-xs text-ivory/65"></p>
         </div>
-        <span id="results-counter" class="text-xs font-semibold text-slate-500"></span>
-      </div>
-
-      <!-- Featured Shops -->
-      <div class="space-y-3">
-        <h3 class="text-lg font-extrabold text-slate-900">Featured Verified Shops</h3>
-        <div id="shops-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
-      </div>
-
-      <!-- Products Catalog -->
-      <div class="space-y-3">
-        <h3 class="text-lg font-extrabold text-slate-900">Marketplace Products</h3>
-        <div id="products-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4"></div>
+        <div id="mainListingsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
       </div>
     </section>
 
-    <!-- SHOP PROFILE VIEW -->
-    <section id="view-shop-profile" class="hidden space-y-6 animate-fadeIn">
-      <button onclick="app.navigate('home')" class="text-xs font-bold text-purple-700 hover:underline">&larr; Back to Marketplace</button>
-      <div id="shop-profile-header" class="bg-white rounded-3xl border border-purple-100 p-6 shadow-sm"></div>
-      <h3 class="text-lg font-extrabold">Shop Products</h3>
-      <div id="shop-profile-products" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4"></div>
+    <!-- ==================== VIEW 2: A–Z & SUBCATEGORIES ==================== -->
+    <section id="view-catalog" class="hidden space-y-8">
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <p class="text-[11px] uppercase tracking-[0.24em] text-champagne">Complete Index</p>
+          <h2 class="font-serif text-3xl text-ivory">A–Z Categories &amp; Subcategories</h2>
+        </div>
+        <button type="button" onclick="openModal('categoryRequestModal')" class="gold-btn px-4 py-2.5 rounded-full text-xs">
+          + Request Missing Category / Subcategory
+        </button>
+      </div>
+
+      <!-- A-Z Alphabet Strip -->
+      <div id="alphabetStrip" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-2"></div>
+
+      <!-- Category & Unlimited Subcategory Pills -->
+      <div id="categoriesTreeContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+
+      <!-- Filtered Category Results -->
+      <div id="categoryFilteredGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
     </section>
 
-    <!-- SELLER REGISTRATION VIEW -->
-    <section id="view-seller-register" class="hidden max-w-3xl mx-auto bg-white rounded-3xl border border-purple-100 p-6 sm:p-8 shadow-sm animate-fadeIn">
-      <div class="mb-5">
-        <span class="text-[11px] font-bold uppercase text-purple-700">Seller Onboarding</span>
-        <h2 class="text-2xl font-extrabold text-slate-900">Register Your Shop on NEXORA</h2>
+    <!-- ==================== VIEW 3: CURATED PROMO HUB ==================== -->
+    <section id="view-promos" class="hidden space-y-6">
+      <div>
+        <p class="text-[11px] uppercase tracking-[0.24em] text-champagne">Dedicated Campaigns</p>
+        <h2 class="font-serif text-3xl text-ivory">Hot Sale, Grab Now, Limited Stock &amp; Banners</h2>
       </div>
-      <form onsubmit="app.handleSellerRegistration(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
-        <div>
-          <label class="block text-xs font-bold mb-1">Seller Name *</label>
-          <input type="text" name="sellerName" required class="w-full border rounded-xl px-3.5 py-2" />
-        </div>
-        <div>
-          <label class="block text-xs font-bold mb-1">Shop Name *</label>
-          <input type="text" name="shopName" required class="w-full border rounded-xl px-3.5 py-2" />
-        </div>
-        <div>
-          <label class="block text-xs font-bold mb-1">Mobile Number *</label>
-          <input type="tel" name="mobile" required pattern="[0-9]{10,15}" class="w-full border rounded-xl px-3.5 py-2" />
-        </div>
-        <div>
-          <label class="block text-xs font-bold mb-1">WhatsApp Number (Country Code + Number) *</label>
-          <input type="tel" name="whatsapp" required pattern="[0-9]{10,15}" placeholder="919840011223" class="w-full border rounded-xl px-3.5 py-2" />
-        </div>
-        <div>
-          <label class="block text-xs font-bold mb-1">Email *</label>
-          <input type="email" name="email" required class="w-full border rounded-xl px-3.5 py-2" />
-        </div>
-        <div>
-          <label class="block text-xs font-bold mb-1">A–Z Category *</label>
-          <select id="reg-category-select" name="category" required class="w-full border rounded-xl px-3.5 py-2 bg-white"></select>
-        </div>
-        <div>
-          <label class="block text-xs font-bold mb-1">City / Location *</label>
-          <input type="text" name="location" required class="w-full border rounded-xl px-3.5 py-2" />
-        </div>
-        <div>
-          <label class="block text-xs font-bold mb-1">GST Number (Optional)</label>
-          <input type="text" name="gst" class="w-full border rounded-xl px-3.5 py-2" />
-        </div>
-        <div>
-          <label class="block text-xs font-bold mb-1">Opening Time *</label>
-          <input type="time" name="openTime" value="09:00" required class="w-full border rounded-xl px-3.5 py-2" />
-        </div>
-        <div>
-          <label class="block text-xs font-bold mb-1">Closing Time *</label>
-          <input type="time" name="closeTime" value="21:00" required class="w-full border rounded-xl px-3.5 py-2" />
-        </div>
-        <div class="sm:col-span-2">
-          <label class="block text-xs font-bold mb-1">Full Shop Address *</label>
-          <input type="text" name="address" required class="w-full border rounded-xl px-3.5 py-2" />
-        </div>
-        <div>
-          <label class="block text-xs font-bold mb-1">Delivery Options</label>
-          <div class="flex gap-4 text-xs pt-1">
-            <label class="flex items-center gap-1.5"><input type="checkbox" name="deliveryHome" checked /> Home Delivery</label>
-            <label class="flex items-center gap-1.5"><input type="checkbox" name="deliveryPickup" checked /> Store Pickup</label>
+
+      <div class="flex flex-wrap gap-2">
+        <button type="button" onclick="setPromoTab('all')" class="promo-tab-btn gold-btn px-4 py-2 rounded-full text-xs">All Active</button>
+        <button type="button" onclick="setPromoTab('hotSale')" class="promo-tab-btn px-4 py-2 rounded-full border border-champagne/30 text-xs text-ivory">Hot Sale</button>
+        <button type="button" onclick="setPromoTab('grabNow')" class="promo-tab-btn px-4 py-2 rounded-full border border-champagne/30 text-xs text-ivory">Grab Now</button>
+        <button type="button" onclick="setPromoTab('limitedStock')" class="promo-tab-btn px-4 py-2 rounded-full border border-champagne/30 text-xs text-ivory">Limited Stock</button>
+        <button type="button" onclick="setPromoTab('banners')" class="promo-tab-btn px-4 py-2 rounded-full border border-champagne/30 text-xs text-ivory">Shop Offer Banners</button>
+      </div>
+
+      <div id="promoHubContent" class="space-y-6"></div>
+    </section>
+
+    <!-- ==================== VIEW 4: SELLER STUDIO & REQUEST SUBMISSION ==================== -->
+    <section id="view-sell" class="hidden space-y-8">
+      <div>
+        <p class="text-[11px] uppercase tracking-[0.24em] text-champagne">Partner Onboarding</p>
+        <h2 class="font-serif text-3xl text-ivory">Register Shop, Item, Service or Offer Banner</h2>
+        <p class="text-xs sm:text-sm text-ivory/70 mt-1">
+          Submit your location, category/subcategory, cropped photos, optional Paid Verified badge request, or a Shop Offer Banner. Admin reviews and approves all requests.
+        </p>
+      </div>
+
+      <form id="sellerSubmissionForm" onsubmit="submitSellerRequest(event)" class="luxury-card rounded-3xl p-6 sm:p-8 space-y-6">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div>
+            <label class="block text-xs text-champagne mb-1.5">Request Type *</label>
+            <select id="sellerReqType" required class="w-full bg-obsidian border border-champagne/25 rounded-xl px-3.5 py-2.5 text-xs text-ivory">
+              <option value="Shop">Shop Registration</option>
+              <option value="Item">Product / Item Listing</option>
+              <option value="Service">Service Listing</option>
+              <option value="OfferBanner">Shop Offer Banner Request</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs text-champagne mb-1.5">Shop / Item / Service Name *</label>
+            <input id="sellerListingName" type="text" required placeholder="e.g. Royal Kanchipuram Silks" class="w-full bg-obsidian border border-champagne/25 rounded-xl px-3.5 py-2.5 text-xs text-ivory" />
+          </div>
+
+          <div>
+            <label class="block text-xs text-champagne mb-1.5">Seller / Owner Full Name *</label>
+            <input id="sellerOwnerName" type="text" required placeholder="Full legal name" class="w-full bg-obsidian border border-champagne/25 rounded-xl px-3.5 py-2.5 text-xs text-ivory" />
+          </div>
+
+          <div>
+            <label class="block text-xs text-champagne mb-1.5">Phone / WhatsApp Number *</label>
+            <input id="sellerPhone" type="tel" required placeholder="+91 98XXXXXXXX" class="w-full bg-obsidian border border-champagne/25 rounded-xl px-3.5 py-2.5 text-xs text-ivory" />
+          </div>
+
+          <div>
+            <label class="block text-xs text-champagne mb-1.5">Price (₹) / Starting Rate</label>
+            <input id="sellerPrice" type="number" min="0" step="0.01" placeholder="e.g. 4999" class="w-full bg-obsidian border border-champagne/25 rounded-xl px-3.5 py-2.5 text-xs text-ivory" />
+          </div>
+
+          <div>
+            <label class="block text-xs text-champagne mb-1.5">Promo Section Request (Admin Approves)</label>
+            <select id="sellerPromoRequest" class="w-full bg-obsidian border border-champagne/25 rounded-xl px-3.5 py-2.5 text-xs text-ivory">
+              <option value="none">Standard Listing Only</option>
+              <option value="hotSale">Request Hot Sale</option>
+              <option value="grabNow">Request Grab Now</option>
+              <option value="limitedStock">Request Limited Stock</option>
+            </select>
           </div>
         </div>
+
+        <!-- All-India State -> District -> Area -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2 border-t border-champagne/15">
+          <div>
+            <label class="block text-xs text-champagne mb-1.5">State / UT *</label>
+            <select id="sellerState" required onchange="syncSellerDistricts()" class="w-full bg-obsidian border border-champagne/25 rounded-xl px-3.5 py-2.5 text-xs text-ivory"></select>
+          </div>
+          <div>
+            <label class="block text-xs text-champagne mb-1.5">District *</label>
+            <select id="sellerDistrict" required onchange="syncSellerAreas()" class="w-full bg-obsidian border border-champagne/25 rounded-xl px-3.5 py-2.5 text-xs text-ivory"></select>
+          </div>
+          <div>
+            <label class="block text-xs text-champagne mb-1.5">Area / Locality *</label>
+            <select id="sellerArea" required class="w-full bg-obsidian border border-champagne/25 rounded-xl px-3.5 py-2.5 text-xs text-ivory"></select>
+          </div>
+        </div>
+
+        <!-- Category & Unlimited Subcategories -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs text-champagne mb-1.5">Category *</label>
+            <select id="sellerCategory" required onchange="syncSellerSubcategories()" class="w-full bg-obsidian border border-champagne/25 rounded-xl px-3.5 py-2.5 text-xs text-ivory"></select>
+          </div>
+          <div>
+            <div class="flex items-center justify-between mb-1.5">
+              <label class="text-xs text-champagne">Subcategory *</label>
+              <button type="button" onclick="openModal('categoryRequestModal')" class="text-[11px] text-goldBright underline">
+                Need new category/subcategory?
+              </button>
+            </div>
+            <select id="sellerSubcategory" required class="w-full bg-obsidian border border-champagne/25 rounded-xl px-3.5 py-2.5 text-xs text-ivory"></select>
+          </div>
+        </div>
+
         <div>
-          <label class="block text-xs font-bold mb-1">Shop Logo Image URL</label>
-          <input type="url" name="logoUrl" placeholder="https://..." class="w-full border rounded-xl px-3.5 py-2" />
+          <label class="block text-xs text-champagne mb-1.5">Description &amp; Offer Details</label>
+          <textarea id="sellerDescription" rows="3" placeholder="Describe your shop, product, service, or offer banner message..." class="w-full bg-obsidian border border-champagne/25 rounded-xl px-3.5 py-2.5 text-xs text-ivory"></textarea>
         </div>
-        <div class="sm:col-span-2">
-          <label class="block text-xs font-bold mb-1">Shop Description *</label>
-          <textarea name="description" rows="2" required class="w-full border rounded-xl px-3.5 py-2"></textarea>
+
+        <!-- Paid Verified Badge Request -->
+        <div class="rounded-2xl border border-champagne/25 bg-obsidian/70 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <p class="text-xs font-semibold text-champagne">Paid Verified Badge Request (Admin Reviewed)</p>
+            <p class="text-[11px] text-ivory/65">Request a Verified badge with payment reference. Admin reviews and enables/disables it.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-3">
+            <label class="inline-flex items-center gap-2 text-xs text-ivory">
+              <input id="sellerWantVerified" type="checkbox" class="accent-[#d4af6a] w-4 h-4" />
+              <span>Request Verified Badge</span>
+            </label>
+            <input id="sellerPaymentRef" type="text" placeholder="Payment / UPI Ref ID" class="bg-charcoal border border-champagne/25 rounded-xl px-3 py-1.5 text-xs text-ivory" />
+          </div>
         </div>
-        <button type="submit" class="sm:col-span-2 royal-gradient text-white font-bold py-3 rounded-xl shadow-lg">
-          Submit Shop Registration
-        </button>
-      </form>
-    </section>
 
-    <!-- SELLER DASHBOARD VIEW -->
-    <section id="view-seller-dashboard" class="hidden space-y-6 animate-fadeIn">
-      <div class="bg-white p-6 rounded-3xl border border-purple-100 shadow-sm flex flex-wrap items-center justify-between gap-4">
-        <div>
-          <span class="text-[11px] font-bold uppercase text-emerald-700">Seller Portal</span>
-          <h2 id="seller-dash-shop-name" class="text-2xl font-extrabold text-slate-900">My Shop</h2>
-          <p id="seller-dash-status" class="text-xs text-slate-500 mt-1"></p>
+        <!-- Photo Upload + Cropper for Seller -->
+        <div class="space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <label class="text-xs text-champagne font-medium">Photos (Unlimited Upload + Crop Tool)</label>
+            <div class="flex items-center gap-2">
+              <input id="sellerPhotoFileInput" type="file" accept="image/*" class="hidden" onchange="handleFileForCrop(event, 'seller')" />
+              <button type="button" onclick="document.getElementById('sellerPhotoFileInput').click()" class="px-3.5 py-2 rounded-xl border border-champagne/40 text-xs text-champagne hover:bg-champagne/10">
+                + Upload &amp; Crop Photo
+              </button>
+            </div>
+          </div>
+          <div id="sellerCroppedPhotosPreview" class="flex flex-wrap gap-3 min-h-[64px] p-3 rounded-2xl border border-dashed border-champagne/25 bg-obsidian/50">
+            <p class="text-xs text-ivory/45 self-center">No cropped photos added yet. Use "+ Upload &amp; Crop Photo" to add unlimited photos.</p>
+          </div>
         </div>
-        <button onclick="document.getElementById('add-product-modal').classList.remove('hidden')" class="royal-gradient text-white text-xs font-bold px-4 py-2.5 rounded-xl flex items-center gap-1.5">
-          <i data-lucide="plus-circle" class="w-4 h-4"></i> Add Product
-        </button>
-      </div>
 
-      <div class="bg-white rounded-3xl border border-purple-100 p-6 shadow-sm overflow-x-auto">
-        <h3 class="text-base font-extrabold mb-3">My Products & Stock</h3>
-        <table class="w-full text-left border-collapse text-xs sm:text-sm">
-          <thead>
-            <tr class="border-b text-slate-500 text-xs uppercase">
-              <th class="py-2.5 px-2">Product</th>
-              <th class="py-2.5 px-2">Price (₹)</th>
-              <th class="py-2.5 px-2">Availability</th>
-              <th class="py-2.5 px-2">Delete</th>
-            </tr>
-          </thead>
-          <tbody id="seller-products-table"></tbody>
-        </table>
-      </div>
-
-      <div class="bg-white rounded-3xl border border-purple-100 p-6 shadow-sm">
-        <h3 class="text-base font-extrabold mb-3">Incoming WhatsApp Order Logs</h3>
-        <div id="seller-orders-list" class="space-y-2.5"></div>
-      </div>
-    </section>
-
-    <!-- ADMIN DASHBOARD VIEW -->
-    <section id="view-admin-dashboard" class="hidden space-y-6 animate-fadeIn">
-      <div class="royal-gradient text-white p-6 rounded-3xl shadow-xl">
-        <span class="text-[11px] font-bold uppercase text-amber-300">Admin Control Center</span>
-        <h2 class="text-2xl font-extrabold mt-1">NEXORA Governance & CMS</h2>
-        <div id="admin-stats-cards" class="grid grid-cols-2 sm:grid-cols-5 gap-3 mt-5"></div>
-      </div>
-
-      <div class="bg-white rounded-3xl border border-purple-100 p-6 shadow-sm overflow-x-auto">
-        <h3 class="text-base font-extrabold mb-3">Shops (Approve / Pause / Verify)</h3>
-        <table class="w-full text-left border-collapse text-xs sm:text-sm">
-          <thead>
-            <tr class="border-b text-slate-500 text-xs uppercase">
-              <th class="py-2.5 px-2">Shop</th>
-              <th class="py-2.5 px-2">Cat</th>
-              <th class="py-2.5 px-2">Status</th>
-              <th class="py-2.5 px-2">Badge</th>
-              <th class="py-2.5 px-2">Actions</th>
-            </tr>
-          </thead>
-          <tbody id="admin-shops-table"></tbody>
-        </table>
-      </div>
-
-      <!-- Live CMS Controls -->
-      <div class="bg-white rounded-3xl border border-purple-100 p-6 shadow-sm space-y-5">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <h3 class="text-base font-extrabold">Banner, Offers & A–Z Categories CMS</h3>
-          <button onclick="app.handleSeedCategories()" class="text-xs font-bold bg-purple-100 text-purple-900 px-3 py-1.5 rounded-xl">
-            Seed Default A–Z in Firestore
+        <div class="flex justify-end gap-3 pt-2">
+          <button type="submit" class="gold-btn px-7 py-3 rounded-full text-xs uppercase tracking-widest">
+            Submit Request to Admin
           </button>
         </div>
+      </form>
+    </section>
 
-        <form id="cms-banner-form" onsubmit="app.handleBannerSave(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-3 p-4 rounded-2xl bg-slate-50 border text-xs">
-          <input name="badgeText" placeholder="Badge Text" class="border rounded-xl px-3 py-2 bg-white" />
-          <input name="headline" required placeholder="Main Headline" class="border rounded-xl px-3 py-2 bg-white" />
-          <input name="highlightText" required placeholder="Highlight Text" class="border rounded-xl px-3 py-2 bg-white" />
-          <input name="ctaLabel" required placeholder="Button Label" class="border rounded-xl px-3 py-2 bg-white" />
-          <input name="subtext" placeholder="Subtitle" class="sm:col-span-2 border rounded-xl px-3 py-2 bg-white" />
-          <label class="flex items-center gap-2 font-semibold"><input type="checkbox" name="active" checked /> Banner Active</label>
-          <button type="submit" class="bg-purple-700 text-white font-bold py-2 rounded-xl">Save Banner</button>
-        </form>
-
-        <div class="p-4 rounded-2xl bg-slate-50 border space-y-3">
-          <form onsubmit="app.handleOfferCreate(event)" class="grid grid-cols-1 sm:grid-cols-4 gap-2 text-xs">
-            <input name="title" required placeholder="Offer Title" class="border rounded-xl px-3 py-2 bg-white" />
-            <input name="discountText" required placeholder="Badge (e.g. 20% OFF)" class="border rounded-xl px-3 py-2 bg-white" />
-            <select name="tag" class="border rounded-xl px-3 py-2 bg-white">
-              <option value="offer">Offer</option>
-              <option value="deal">VIP Deal</option>
-            </select>
-            <button type="submit" class="gold-gradient text-slate-950 font-extrabold rounded-xl py-2">+ Add Offer</button>
-          </form>
-          <div id="cms-offers-list" class="flex flex-wrap gap-2"></div>
+    <!-- ==================== VIEW 5: ADMIN GOVERNANCE & CMS SUITE ==================== -->
+    <section id="view-admin" class="hidden space-y-8">
+      <div class="flex flex-wrap items-center justify-between gap-4 border-b border-champagne/20 pb-4">
+        <div>
+          <p class="text-[11px] uppercase tracking-[0.26em] text-champagne">Centralized Governance</p>
+          <h2 class="font-serif text-3xl text-ivory">NEXORA Admin Control Suite</h2>
         </div>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" onclick="openModal('broadcastModal')" class="gold-btn px-4 py-2 rounded-full text-xs">
+            Send Broadcast Session
+          </button>
+        </div>
+      </div>
 
-        <div id="cms-categories-editor" class="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-72 overflow-y-auto"></div>
+      <!-- Admin KPI Strip -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="luxury-card rounded-2xl p-4">
+          <p class="text-[11px] uppercase tracking-wider text-ivory/60">Total Listings</p>
+          <p id="adminStatListings" class="font-serif text-3xl text-champagne mt-1">0</p>
+        </div>
+        <div class="luxury-card rounded-2xl p-4">
+          <p class="text-[11px] uppercase tracking-wider text-ivory/60">Pending Requests</p>
+          <p id="adminStatPending" class="font-serif text-3xl text-ivory mt-1">0</p>
+        </div>
+        <div class="luxury-card rounded-2xl p-4">
+          <p class="text-[11px] uppercase tracking-wider text-ivory/60">Categories &amp; Subs</p>
+          <p id="adminStatCategories" class="font-serif text-3xl text-champagne mt-1">0</p>
+        </div>
+        <div class="luxury-card rounded-2xl p-4">
+          <p class="text-[11px] uppercase tracking-wider text-ivory/60">Suggestions Logged</p>
+          <p id="adminStatSuggestions" class="font-serif text-3xl text-ivory mt-1">0</p>
+        </div>
+      </div>
+
+      <!-- 1. Admin Enable / Disable Controls for Separate Promo Sections -->
+      <div class="luxury-card rounded-3xl p-6 space-y-4">
+        <h3 class="font-serif text-2xl text-ivory">Promo Section Visibility (Admin Controlled)</h3>
+        <p class="text-xs text-ivory/65">Toggle Hot Sale, Grab Now, and Limited Stock ON or OFF independently.</p>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <label class="flex items-center justify-between p-4 rounded-2xl bg-obsidian border border-champagne/20 cursor-pointer">
+            <span class="text-xs font-semibold text-ivory">Hot Sale Section</span>
+            <input id="toggleHotSale" type="checkbox" onchange="togglePromoSection('hotSale', this.checked)" class="accent-[#d4af6a] w-4 h-4" />
+          </label>
+          <label class="flex items-center justify-between p-4 rounded-2xl bg-obsidian border border-champagne/20 cursor-pointer">
+            <span class="text-xs font-semibold text-ivory">Grab Now Section</span>
+            <input id="toggleGrabNow" type="checkbox" onchange="togglePromoSection('grabNow', this.checked)" class="accent-[#d4af6a] w-4 h-4" />
+          </label>
+          <label class="flex items-center justify-between p-4 rounded-2xl bg-obsidian border border-champagne/20 cursor-pointer">
+            <span class="text-xs font-semibold text-ivory">Limited Stock Section</span>
+            <input id="toggleLimitedStock" type="checkbox" onchange="togglePromoSection('limitedStock', this.checked)" class="accent-[#d4af6a] w-4 h-4" />
+          </label>
+        </div>
+      </div>
+
+      <!-- 2. Pending Seller / Shop / Banner / Category Requests -->
+      <div class="luxury-card rounded-3xl p-6 space-y-4">
+        <h3 class="font-serif text-2xl text-ivory">Pending Seller, Banner &amp; Category Requests</h3>
+        <div id="adminPendingRequestsList" class="space-y-3"></div>
+      </div>
+
+      <!-- 3. Admin Add Unlimited Categories & Subcategories -->
+      <div class="luxury-card rounded-3xl p-6 space-y-4">
+        <h3 class="font-serif text-2xl text-ivory">Add Category or Unlimited Subcategories</h3>
+        <form onsubmit="adminAddCategoryOrSubcategory(event)" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <input id="adminNewCategoryName" type="text" required placeholder="Category Name (e.g. Heritage Crafts)" class="bg-obsidian border border-champagne/25 rounded-xl px-3.5 py-2.5 text-xs text-ivory" />
+          <input id="adminNewSubcategoriesInput" type="text" required placeholder="Subcategories (comma separated)" class="bg-obsidian border border-champagne/25 rounded-xl px-3.5 py-2.5 text-xs text-ivory" />
+          <button type="submit" class="gold-btn px-5 py-2.5 rounded-xl text-xs uppercase tracking-wider">
+            Save Category / Subs
+          </button>
+        </form>
+        <div id="adminCategoriesSummary" class="flex flex-wrap gap-2 pt-2"></div>
+      </div>
+
+      <!-- 4. Manage All Shops, Items & Services (Ratings, Count, Verified Badge, Photo Crop/Replace, Edit Details) -->
+      <div class="luxury-card rounded-3xl p-6 space-y-4">
+        <h3 class="font-serif text-2xl text-ivory">Manage Listings, Ratings (0.0+), Verified Badges &amp; Photos</h3>
+        <div id="adminListingsManager" class="space-y-4"></div>
+      </div>
+
+      <!-- 5. Customer & Seller Suggestion Box Feed -->
+      <div class="luxury-card rounded-3xl p-6 space-y-4">
+        <h3 class="font-serif text-2xl text-ivory">Customer &amp; Seller Suggestions</h3>
+        <div id="adminSuggestionsList" class="space-y-3"></div>
       </div>
     </section>
 
-    <!-- WISHLIST & ORDER HISTORY -->
-    <section id="view-wishlist" class="hidden space-y-4 animate-fadeIn">
-      <h2 class="text-xl font-extrabold">My Wishlist</h2>
-      <div id="wishlist-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-4"></div>
-    </section>
-
-    <section id="view-orders" class="hidden space-y-4 animate-fadeIn">
-      <h2 class="text-xl font-extrabold">My Order History</h2>
-      <div id="customer-orders-list" class="space-y-3"></div>
-    </section>
   </main>
 
-  <!-- A-Z Popup Modal -->
-  <div id="az-modal" class="fixed inset-0 bg-slate-950/75 backdrop-blur-xs z-50 hidden flex items-center justify-center p-3 sm:p-5">
-    <div class="bg-white rounded-3xl max-w-4xl w-full max-h-[88vh] flex flex-col overflow-hidden shadow-2xl">
-      <div class="royal-gradient text-white px-5 py-4 flex items-center justify-between">
-        <h3 class="font-extrabold text-base sm:text-lg flex items-center gap-2">
-          <i data-lucide="layers" class="w-5 h-5 text-amber-400"></i> A – Z Categories Directory
-        </h3>
-        <button onclick="app.toggleAZModal(false)" class="p-1.5 rounded-xl bg-white/10"><i data-lucide="x" class="w-5 h-5"></i></button>
-      </div>
-      <div id="az-directory-list" class="p-4 sm:p-6 overflow-y-auto grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+  <!-- MOBILE BOTTOM NAVIGATION -->
+  <nav class="lg:hidden fixed bottom-0 inset-x-0 z-40 luxury-glass border-t border-champagne/25">
+    <div class="grid grid-cols-5 py-2 text-[11px]">
+      <button type="button" onclick="switchView('home')" class="flex flex-col items-center gap-1 text-ivory/80 hover:text-champagne">
+        <span>Home</span>
+      </button>
+      <button type="button" onclick="switchView('catalog')" class="flex flex-col items-center gap-1 text-ivory/80 hover:text-champagne">
+        <span>A–Z</span>
+      </button>
+      <button type="button" onclick="switchView('promos')" class="flex flex-col items-center gap-1 text-ivory/80 hover:text-champagne">
+        <span>Drops</span>
+      </button>
+      <button type="button" onclick="switchView('sell')" class="flex flex-col items-center gap-1 text-ivory/80 hover:text-champagne">
+        <span>Sell</span>
+      </button>
+      <button type="button" onclick="switchView('admin')" class="flex flex-col items-center gap-1 text-champagne font-semibold">
+        <span>Admin</span>
+      </button>
     </div>
-  </div>
-
-  <!-- Multi-Shop WhatsApp Bag Drawer -->
-  <div id="cart-drawer" class="fixed inset-0 bg-slate-950/70 z-50 hidden justify-end">
-    <div class="bg-white w-full max-w-md h-full flex flex-col shadow-2xl">
-      <div class="royal-gradient text-white p-5 flex items-center justify-between">
-        <h3 class="font-extrabold flex items-center gap-2">
-          <i data-lucide="shopping-bag" class="w-5 h-5 text-amber-400"></i> Multi-Shop WhatsApp Bag
-        </h3>
-        <button onclick="app.toggleCartDrawer(false)"><i data-lucide="x" class="w-5 h-5"></i></button>
-      </div>
-      <div class="p-4 bg-purple-50 border-b space-y-2">
-        <input id="checkout-cust-name" placeholder="Your Full Name *" class="w-full text-xs border rounded-xl px-3 py-2 bg-white" />
-        <input id="checkout-cust-address" placeholder="Delivery Address *" class="w-full text-xs border rounded-xl px-3 py-2 bg-white" />
-        <select id="checkout-delivery-mode" class="w-full text-xs border rounded-xl px-3 py-2 bg-white">
-          <option value="Home Delivery">Home Delivery</option>
-          <option value="Store Pickup">Store Pickup</option>
-        </select>
-      </div>
-      <div id="cart-items-container" class="flex-1 overflow-y-auto p-4 space-y-4"></div>
-    </div>
-  </div>
-
-  <!-- Add Product Modal -->
-  <div id="add-product-modal" class="fixed inset-0 bg-slate-950/60 z-50 hidden flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-md w-full p-6 space-y-3 shadow-xl">
-      <div class="flex justify-between items-center">
-        <h3 class="font-extrabold text-lg">Add Product</h3>
-        <button onclick="document.getElementById('add-product-modal').classList.add('hidden')"><i data-lucide="x" class="w-5 h-5"></i></button>
-      </div>
-      <form onsubmit="app.handleAddProduct(event)" class="space-y-3 text-sm">
-        <input type="text" name="name" required placeholder="Product Name *" class="w-full border rounded-xl px-3 py-2" />
-        <input type="number" name="price" required min="1" placeholder="Price (₹) *" class="w-full border rounded-xl px-3 py-2" />
-        <input type="url" name="image" placeholder="Image URL" class="w-full border rounded-xl px-3 py-2" />
-        <textarea name="description" required rows="2" placeholder="Description *" class="w-full border rounded-xl px-3 py-2"></textarea>
-        <button type="submit" class="w-full royal-gradient text-white font-bold py-2.5 rounded-xl">Publish</button>
-      </form>
-    </div>
-  </div>
-
-  <!-- Auth Modal -->
-  <div id="auth-modal" class="fixed inset-0 bg-slate-950/60 z-50 hidden flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-sm w-full p-6 space-y-3 shadow-xl">
-      <div class="flex justify-between items-center">
-        <h3 class="font-extrabold text-lg">NEXORA Account</h3>
-        <button onclick="document.getElementById('auth-modal').classList.add('hidden')"><i data-lucide="x" class="w-5 h-5"></i></button>
-      </div>
-      <form onsubmit="app.handleAuthSubmit(event)" class="space-y-3 text-sm">
-        <select name="authMode" class="w-full border rounded-xl px-3 py-2 bg-slate-50">
-          <option value="login">Sign In</option>
-          <option value="register">Create New Account</option>
-        </select>
-        <input type="email" name="email" required placeholder="Email Address" class="w-full border rounded-xl px-3 py-2" />
-        <input type="password" name="password" required minlength="6" placeholder="Password (6+ chars)" class="w-full border rounded-xl px-3 py-2" />
-        <select name="role" class="w-full border rounded-xl px-3 py-2 bg-white">
-          <option value="customer">Customer</option>
-          <option value="seller">Seller</option>
-        </select>
-        <button type="submit" class="w-full royal-gradient text-white font-bold py-2.5 rounded-xl">Continue</button>
-      </form>
-    </div>
-  </div>
-
-  <!-- Mobile Bottom Nav -->
-  <nav class="md:hidden fixed bottom-0 inset-x-0 bg-white border-t border-slate-200 px-4 py-2 flex justify-around items-center z-40 shadow-lg">
-    <button onclick="app.navigate('home')" class="flex flex-col items-center text-purple-800 text-[10px] font-bold">
-      <i data-lucide="home" class="w-5 h-5"></i><span>Home</span>
-    </button>
-    <button onclick="app.toggleAZModal(true)" class="flex flex-col items-center text-slate-600 text-[10px] font-bold">
-      <i data-lucide="grid" class="w-5 h-5"></i><span>A–Z</span>
-    </button>
-    <button onclick="app.navigate('seller-register')" class="flex flex-col items-center text-slate-600 text-[10px] font-bold">
-      <i data-lucide="store" class="w-5 h-5"></i><span>Sell</span>
-    </button>
-    <button onclick="app.navigate('admin-dashboard')" class="flex flex-col items-center text-slate-600 text-[10px] font-bold">
-      <i data-lucide="shield" class="w-5 h-5"></i><span>Admin</span>
-    </button>
   </nav>
 
-  <script type="module" src="app.js"></script>
+  <!-- ==================== MODAL: LISTING DETAIL & REVIEWS (WITH ANIMATED SMILEY GREETING) ==================== -->
+  <div id="detailModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4 overflow-y-auto">
+    <div class="luxury-card rounded-3xl max-w-2xl w-full p-6 sm:p-8 space-y-6 my-8">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <span id="detailBadgeRow" class="inline-flex items-center gap-2 text-xs text-champagne"></span>
+          <h3 id="detailTitle" class="font-serif text-2xl sm:text-3xl text-ivory mt-1"></h3>
+          <p id="detailLocationMeta" class="text-xs text-ivory/60 mt-1"></p>
+        </div>
+        <button type="button" onclick="closeModal('detailModal')" class="px-3 py-1.5 rounded-full border border-champagne/30 text-xs text-ivory/80 hover:text-ivory">
+          Close
+        </button>
+      </div>
+
+      <img id="detailImage" src="" alt="" class="w-full h-60 object-cover rounded-2xl border border-champagne/20" />
+      <p id="detailDescription" class="text-sm text-ivory/80 leading-relaxed"></p>
+
+      <div class="flex flex-wrap items-center justify-between gap-4 pt-2 border-t border-champagne/15">
+        <div>
+          <span class="text-xs text-ivory/60">Price</span>
+          <p id="detailPrice" class="text-xl font-semibold text-champagne"></p>
+        </div>
+        <div class="flex items-center gap-3">
+          <button id="detailAddCartBtn" type="button" class="px-5 py-2.5 rounded-full border border-champagne/40 text-xs text-ivory hover:border-champagne">
+            Add to Bag
+          </button>
+          <a id="detailWhatsappBtn" href="#" target="_blank" rel="noopener noreferrer" class="gold-btn px-5 py-2.5 rounded-full text-xs">
+            Order on WhatsApp
+          </a>
+        </div>
+      </div>
+
+      <!-- Animated Smiley Greeting Banner (Shown Right After Customer Submits Review) -->
+      <div id="reviewSmileyGreeting" class="hidden rounded-2xl border border-champagne/50 bg-gradient-to-r from-[#282010] via-[#382c15] to-[#282010] p-4 flex items-center gap-4">
+        <div class="animated-smiley w-14 h-14 rounded-full bg-champagne text-obsidian text-3xl font-bold select-none shrink-0">
+          😊
+        </div>
+        <div>
+          <p class="font-serif text-xl text-goldBright font-semibold">Thank You for Your Review!</p>
+          <p class="text-xs text-ivory/85 mt-0.5">
+            Your feedback makes NEXORA more trusted across India. Wishing you a radiant day ahead!
+          </p>
+        </div>
+      </div>
+
+      <!-- Reviews List (Admin Can Also Edit / Remove Any Review) -->
+      <div class="space-y-3 pt-2 border-t border-champagne/15">
+        <h4 class="font-serif text-xl text-ivory">Customer Reviews</h4>
+        <div id="detailReviewsList" class="space-y-2.5"></div>
+      </div>
+
+      <!-- Add Customer Review Form -->
+      <form id="customerReviewForm" onsubmit="submitCustomerReview(event)" class="space-y-3 pt-3 border-t border-champagne/15">
+        <h5 class="text-xs uppercase tracking-widest text-champagne font-semibold">Write a Review</h5>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <input id="reviewerName" type="text" required placeholder="Your Name" class="bg-obsidian border border-champagne/25 rounded-xl px-3 py-2 text-xs text-ivory" />
+          <select id="reviewerRating" class="bg-obsidian border border-champagne/25 rounded-xl px-3 py-2 text-xs text-ivory">
+            <option value="5.0">5.0 ★ — Exceptional</option>
+            <option value="4.0">4.0 ★ — Very Good</option>
+            <option value="3.0">3.0 ★ — Good</option>
+            <option value="2.0">2.0 ★ — Fair</option>
+            <option value="1.0">1.0 ★ — Needs Improvement</option>
+          </select>
+          <button type="submit" class="gold-btn rounded-xl px-4 py-2 text-xs">Post Review</button>
+        </div>
+        <textarea id="reviewerComment" rows="2" required placeholder="Share your experience with this shop, item, or service..." class="w-full bg-obsidian border border-champagne/25 rounded-xl px-3 py-2 text-xs text-ivory"></textarea>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: PHOTO CROPPER (SELLER & ADMIN) ==================== -->
+  <div id="cropModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
+    <div class="luxury-card rounded-3xl max-w-lg w-full p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-serif text-2xl text-ivory">Crop Photo</h3>
+        <button type="button" onclick="closeModal('cropModal')" class="text-xs text-ivory/70 hover:text-ivory">Cancel</button>
+      </div>
+      <p class="text-xs text-ivory/65">Adjust framing &amp; zoom before saving your cropped photo.</p>
+
+      <div class="bg-obsidian rounded-2xl border border-champagne/25 p-3 flex items-center justify-center overflow-hidden">
+        <canvas id="cropCanvas" width="320" height="240" class="rounded-xl max-w-full"></canvas>
+      </div>
+
+      <div class="space-y-2">
+        <label class="block text-xs text-champagne">Zoom / Scale</label>
+        <input id="cropZoomRange" type="range" min="1" max="2.5" step="0.05" value="1" oninput="drawCropCanvas()" class="w-full accent-[#d4af6a]" />
+      </div>
+
+      <div class="flex justify-end gap-2 pt-2">
+        <button type="button" onclick="applyCroppedPhoto()" class="gold-btn px-6 py-2.5 rounded-full text-xs uppercase tracking-wider">
+          Apply Cropped Photo
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: CATEGORY / SUBCATEGORY REQUEST ==================== -->
+  <div id="categoryRequestModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
+    <div class="luxury-card rounded-3xl max-w-md w-full p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-serif text-2xl text-ivory">Request Category / Subcategory</h3>
+        <button type="button" onclick="closeModal('categoryRequestModal')" class="text-xs text-ivory/70">Close</button>
+      </div>
+      <form onsubmit="submitCategoryRequest(event)" class="space-y-3">
+        <input id="reqCategoryName" type="text" required placeholder="Category Name (e.g. Bridal Jewellery)" class="w-full bg-obsidian border border-champagne/25 rounded-xl px-3.5 py-2.5 text-xs text-ivory" />
+        <input id="reqSubcategoryName" type="text" required placeholder="Subcategory Name (e.g. Temple Necklaces)" class="w-full bg-obsidian border border-champagne/25 rounded-xl px-3.5 py-2.5 text-xs text-ivory" />
+        <button type="submit" class="gold-btn w-full py-2.5 rounded-full text-xs uppercase tracking-wider">
+          Send Request to Admin
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: BROADCAST SESSION (ADMIN POST & VIEW) ==================== -->
+  <div id="broadcastModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
+    <div class="luxury-card rounded-3xl max-w-lg w-full p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-serif text-2xl text-ivory">NEXORA Broadcast Session</h3>
+        <button type="button" onclick="closeModal('broadcastModal')" class="text-xs text-ivory/70">Close</button>
+      </div>
+      <div id="broadcastHistoryList" class="space-y-2 max-h-48 overflow-y-auto"></div>
+      <form onsubmit="publishBroadcast(event)" class="space-y-3 pt-2 border-t border-champagne/15">
+        <label class="block text-xs text-champagne">Admin Live Broadcast Message</label>
+        <textarea id="broadcastInput" rows="2" required placeholder="Announce a live drop, seasonal offer, or platform update..." class="w-full bg-obsidian border border-champagne/25 rounded-xl px-3.5 py-2 text-xs text-ivory"></textarea>
+        <button type="submit" class="gold-btn w-full py-2.5 rounded-full text-xs uppercase tracking-wider">
+          Broadcast Now
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: SUGGESTION BOX (CUSTOMERS & SELLERS) ==================== -->
+  <div id="suggestionModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
+    <div class="luxury-card rounded-3xl max-w-md w-full p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-serif text-2xl text-ivory">Suggestion Box</h3>
+        <button type="button" onclick="closeModal('suggestionModal')" class="text-xs text-ivory/70">Close</button>
+      </div>
+      <p class="text-xs text-ivory/65">Open for both Customers and Sellers to share ideas or feedback with Admin.</p>
+      <form onsubmit="submitSuggestion(event)" class="space-y-3">
+        <select id="suggestionRole" class="w-full bg-obsidian border border-champagne/25 rounded-xl px-3.5 py-2.5 text-xs text-ivory">
+          <option value="Customer">Customer</option>
+          <option value="Seller">Seller</option>
+        </select>
+        <input id="suggestionAuthor" type="text" required placeholder="Your Name" class="w-full bg-obsidian border border-champagne/25 rounded-xl px-3.5 py-2.5 text-xs text-ivory" />
+        <textarea id="suggestionText" rows="3" required placeholder="Write your suggestion..." class="w-full bg-obsidian border border-champagne/25 rounded-xl px-3.5 py-2.5 text-xs text-ivory"></textarea>
+        <button type="submit" class="gold-btn w-full py-2.5 rounded-full text-xs uppercase tracking-wider">
+          Send Suggestion
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: BAG / WHATSAPP ORDER ==================== -->
+  <div id="cartModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
+    <div class="luxury-card rounded-3xl max-w-md w-full p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-serif text-2xl text-ivory">Your Bag</h3>
+        <button type="button" onclick="closeModal('cartModal')" class="text-xs text-ivory/70">Close</button>
+      </div>
+      <div id="cartItemsContainer" class="space-y-2.5 max-h-60 overflow-y-auto"></div>
+      <div class="flex items-center justify-between pt-3 border-t border-champagne/20">
+        <span class="text-xs text-ivory/70">Total</span>
+        <span id="cartTotalAmount" class="text-lg font-semibold text-champagne">₹0</span>
+      </div>
+      <button type="button" onclick="checkoutViaWhatsApp()" class="gold-btn w-full py-3 rounded-full text-xs uppercase tracking-widest">
+        Order via WhatsApp
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: AUTH / ACCOUNT ==================== -->
+  <div id="authModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
+    <div class="luxury-card rounded-3xl max-w-md w-full p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-serif text-2xl text-ivory">Account &amp; Role Access</h3>
+        <button type="button" onclick="closeModal('authModal')" class="text-xs text-ivory/70">Close</button>
+      </div>
+      <p class="text-xs text-ivory/65">
+        Guest visitors can browse and order via WhatsApp without signing in. Sign in with Firebase Auth for account features or Admin role access.
+      </p>
+      <form onsubmit="handleDemoAuth(event)" class="space-y-3">
+        <input id="authEmail" type="email" required placeholder="Email address" class="w-full bg-obsidian border border-champagne/25 rounded-xl px-3.5 py-2.5 text-xs text-ivory" />
+        <input id="authPassword" type="password" required placeholder="Password" class="w-full bg-obsidian border border-champagne/25 rounded-xl px-3.5 py-2.5 text-xs text-ivory" />
+        <button type="submit" class="gold-btn w-full py-2.5 rounded-full text-xs uppercase tracking-wider">
+          Sign In / Continue
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== CORE LUXURY STATE & INTERACTIVITY SCRIPT ==================== -->
+  <script>
+    // All-India States & UTs with Districts and Sample Localities (extensible to every district/area)
+    const INDIA_LOCATIONS = {
+      "Tamil Nadu": {
+        "Chennai": ["T. Nagar", "Anna Nagar", "Adyar", "Mylapore", "Velachery", "Guindy", "Nungambakkam", "Porur"],
+        "Coimbatore": ["RS Puram", "Gandhipuram", "Peelamedu", "Saibaba Colony", "Singanallur"],
+        "Madurai": ["KK Nagar", "Anna Nagar", "Tallakulam", "Mattuthavani"],
+        "Tiruchirappalli": ["Thillai Nagar", "Cantonment", "Srirangam", "KK Nagar"],
+        "Salem": ["Fairlands", "Hasthampatti", " Gugai", "Suramangalam"]
+      },
+      "Karnataka": {
+        "Bengaluru Urban": ["Indiranagar", "Koramangala", "Whitefield", "Jayanagar", "Malleshwaram", "HSR Layout"],
+        "Mysuru": ["Vijayanagar", "Gokulam", "Saraswathipuram", "Yadavagiri"],
+        "Mangaluru": ["Hampankatta", "Bejai", "Kadri", "Pandeshwar"]
+      },
+      "Maharashtra": {
+        "Mumbai Suburban": ["Bandra West", "Andheri West", "Juhu", "Powai", "Goregaon"],
+        "Mumbai City": ["Colaba", "Fort", "Worli", "Lower Parel", "Marine Drive"],
+        "Pune": ["Koregaon Park", "Kothrud", "Baner", "Viman Nagar", "Deccan"]
+      },
+      "Delhi": {
+        "New Delhi": ["Connaught Place", "Chanakyapuri", "Khan Market", "Saket"],
+        "South Delhi": ["Greater Kailash", "Hauz Khas", "Defence Colony", "Malviya Nagar"]
+      },
+      "Telangana": {
+        "Hyderabad": ["Banjara Hills", "Jubilee Hills", "Gachibowli", "Madhapur", "Secunderabad"]
+      },
+      "Kerala": {
+        "Ernakulam": ["Kochi Marine Drive", "Edappally", "Palarivattom", "MG Road"],
+        "Thiruvananthapuram": ["Pattom", "Kowdiar", "Kazhakuttam", "Vellayambalam"]
+      },
+      "Gujarat": {
+        "Ahmedabad": ["SG Highway", "Navrangpura", "Satellite", "Bodakdev"],
+        "Surat": ["Adajan", "Vesu", "Athwa", "Piplod"]
+      },
+      "West Bengal": {
+        "Kolkata": ["Park Street", "Salt Lake", "Ballygunge", "Alipore", "New Town"]
+      },
+      "Rajasthan": {
+        "Jaipur": ["C-Scheme", "Malviya Nagar", "Vaishali Nagar", "MI Road"]
+      },
+      "Uttar Pradesh": {
+        "Lucknow": ["Gomti Nagar", "Hazratganj", "Indira Nagar", "Aliganj"],
+        "Gautam Buddha Nagar": ["Noida Sector 18", "Noida Sector 62", "Greater Noida"]
+      }
+    };
+
+    const ALL_INDIA_STATES_AND_UTS = [
+      "Andhra Pradesh", "Arunachal Pradesh", "Assam", "Bihar", "Chhattisgarh",
+      "Goa", "Gujarat", "Haryana", "Himachal Pradesh", "Jharkhand", "Karnataka",
+      "Kerala", "Madhya Pradesh", "Maharashtra", "Manipur", "Meghalaya", "Mizoram",
+      "Nagaland", "Odisha", "Punjab", "Rajasthan", "Sikkim", "Tamil Nadu",
+      "Telangana", "Tripura", "Uttar Pradesh", "Uttarakhand", "West Bengal",
+      "Andaman and Nicobar Islands", "Chandigarh", "Dadra and Nagar Haveli and Daman and Diu",
+      "Delhi", "Jammu and Kashmir", "Ladakh", "Lakshadweep", "Puducherry"
+    ];
+
+    const state = {
+      activeView: 'home',
+      promoTab: 'all',
+      selectedLetter: 'ALL',
+      selectedCategory: 'ALL',
+      selectedSubcategory: 'ALL',
+      whatsappNumber: '919000000000',
+      promoSections: {
+        hotSale: true,
+        grabNow: true,
+        limitedStock: true
+      },
+      categories: [
+        { name: "Apparel & Silk", subcategories: ["Kanchipuram Silk", "Designer Kurtas", "Bespoke Suits"] },
+        { name: "Fine Jewellery", subcategories: ["Gold Temple", "Diamond Atelier", "Silverware"] },
+        { name: "Home & Decor", subcategories: ["Brass & Bronze", "Artisan Rugs", "Lighting"] },
+        { name: "Gourmet & Pantry", subcategories: ["Cold-Pressed Oils", "Spices & Tea", "Artisan Sweets"] },
+        { name: "Wellness & Services", subcategories: ["Ayurveda", "Home Salon", "Event Concierge"] }
+      ],
+      shopOfferBanners: [
+        {
+          id: "banner-1",
+          shopName: "Kaveri Heritage Weaves",
+          title: "Festive Handloom Preview — Complimentary Insured Dispatch",
+          state: "Tamil Nadu",
+          district: "Chennai",
+          area: "T. Nagar",
+          image: "https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=900&q=80",
+          enabled: true
+        },
+        {
+          id: "banner-2",
+          shopName: "Deccan Brass & Bronze",
+          title: "Collector's Courtyard Lamps — Private Viewing Open",
+          state: "Karnataka",
+          district: "Bengaluru Urban",
+          area: "Indiranagar",
+          image: "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=900&q=80",
+          enabled: true
+        }
+      ],
+      listings: [
+        {
+          id: "lst-1",
+          type: "Shop",
+          name: "Kaveri Heritage Weaves",
+          owner: "Meenakshi Sundaram",
+          phone: "+91 98400 11223",
+          price: 14500,
+          rating: 0.0,
+          ratingCount: 0,
+          verified: true,
+          promoTag: "hotSale",
+          state: "Tamil Nadu",
+          district: "Chennai",
+          area: "T. Nagar",
+          category: "Apparel & Silk",
+          subcategory: "Kanchipuram Silk",
+          description: "Handwoven pure mulberry silk sarees crafted by master weavers with authentic zari work.",
+          photos: ["https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=900&q=80"],
+          reviews: []
+        },
+        {
+          id: "lst-2",
+          type: "Item",
+          name: "Single-Origin Wood-Pressed Sesame Oil",
+          owner: "Arjun Nair",
+          phone: "+91 98450 22334",
+          price: 680,
+          rating: 0.0,
+          ratingCount: 0,
+          verified: false,
+          promoTag: "grabNow",
+          state: "Tamil Nadu",
+          district: "Coimbatore",
+          area: "RS Puram",
+          category: "Gourmet & Pantry",
+          subcategory: "Cold-Pressed Oils",
+          description: "Small-batch cold-pressed gingelly oil extracted in traditional wooden ghani.",
+          photos: ["https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?auto=format&fit=crop&w=900&q=80"],
+          reviews: []
+        },
+        {
+          id: "lst-3",
+          type: "Item",
+          name: "Hand-Chiseled Temple Diya Set",
+          owner: "Rohan Kulkarni",
+          phone: "+91 98200 33445",
+          price: 4200,
+          rating: 0.0,
+          ratingCount: 0,
+          verified: true,
+          promoTag: "limitedStock",
+          state: "Maharashtra",
+          district: "Mumbai Suburban",
+          area: "Bandra West",
+          category: "Home & Decor",
+          subcategory: "Brass & Bronze",
+          description: "Numbered edition solid brass diyas finished by traditional artisans.",
+          photos: ["https://images.unsplash.com/photo-1606722590583-6951b5ea92ad?auto=format&fit=crop&w=900&q=80"],
+          reviews: []
+        }
+      ],
+      pendingRequests: [],
+      broadcasts: [
+        {
+          id: "bc-1",
+          text: "Welcome to NEXORA Atelier — Curated All-India Shops, Verified Craft & Direct Concierge Ordering.",
+          time: "Live"
+        }
+      ],
+      suggestions: [],
+      cart: [],
+      sellerDraftPhotos: [],
+      activeDetailId: null
+    };
+
+    // Cropper state
+    let cropTargetMode = 'seller'; // 'seller' or 'adminReplace'
+    let cropTargetListingId = null;
+    let cropSourceImg = new Image();
+
+    function initLocationDropdowns() {
+      const filterState = document.getElementById('filterState');
+      const sellerState = document.getElementById('sellerState');
+      filterState.innerHTML = '<option value="">All India — States &amp; UTs</option>';
+      sellerState.innerHTML = '<option value="">Select State / UT</option>';
+
+      ALL_INDIA_STATES_AND_UTS.forEach((st) => {
+        filterState.innerHTML += `<option value="${st}">${st}</option>`;
+        sellerState.innerHTML += `<option value="${st}">${st}</option>`;
+      });
+
+      onFilterStateChange();
+      syncSellerDistricts();
+    }
+
+    function onFilterStateChange() {
+      const st = document.getElementById('filterState').value;
+      const distSel = document.getElementById('filterDistrict');
+      const areaSel = document.getElementById('filterArea');
+      distSel.innerHTML = '<option value="">All Districts</option>';
+      areaSel.innerHTML = '<option value="">All Areas &amp; Localities</option>';
+
+      if (st && INDIA_LOCATIONS[st]) {
+        Object.keys(INDIA_LOCATIONS[st]).forEach((dist) => {
+          distSel.innerHTML += `<option value="${dist}">${dist}</option>`;
+        });
+      } else if (st) {
+        distSel.innerHTML += `<option value="${st} Central">${st} Central</option>`;
+      }
+      renderListings();
+    }
+
+    function onFilterDistrictChange() {
+      const st = document.getElementById('filterState').value;
+      const dist = document.getElementById('filterDistrict').value;
+      const areaSel = document.getElementById('filterArea');
+      areaSel.innerHTML = '<option value="">All Areas &amp; Localities</option>';
+
+      if (st && dist && INDIA_LOCATIONS[st] && INDIA_LOCATIONS[st][dist]) {
+        INDIA_LOCATIONS[st][dist].forEach((area) => {
+          areaSel.innerHTML += `<option value="${area}">${area}</option>`;
+        });
+      } else if (dist) {
+        areaSel.innerHTML += `<option value="${dist} Main Market">${dist} Main Market</option>`;
+      }
+      renderListings();
+    }
+
+    function syncSellerDistricts() {
+      const st = document.getElementById('sellerState').value;
+      const distSel = document.getElementById('sellerDistrict');
+      const areaSel = document.getElementById('sellerArea');
+      distSel.innerHTML = '<option value="">Select District</option>';
+      areaSel.innerHTML = '<option value="">Select Area</option>';
+
+      if (st && INDIA_LOCATIONS[st]) {
+        Object.keys(INDIA_LOCATIONS[st]).forEach((dist) => {
+          distSel.innerHTML += `<option value="${dist}">${dist}</option>`;
+        });
+      } else if (st) {
+        distSel.innerHTML += `<option value="${st} Central">${st} Central</option>`;
+      }
+    }
+
+    function syncSellerAreas() {
+      const st = document.getElementById('sellerState').value;
+      const dist = document.getElementById('sellerDistrict').value;
+      const areaSel = document.getElementById('sellerArea');
+      areaSel.innerHTML = '<option value="">Select Area / Locality</option>';
+
+      if (st && dist && INDIA_LOCATIONS[st] && INDIA_LOCATIONS[st][dist]) {
+        INDIA_LOCATIONS[st][dist].forEach((area) => {
+          areaSel.innerHTML += `<option value="${area}">${area}</option>`;
+        });
+      } else if (dist) {
+        areaSel.innerHTML += `<option value="${dist} Main Market">${dist} Main Market</option>`;
+      }
+    }
+
+    function resetLocationFilters() {
+      document.getElementById('filterState').value = '';
+      document.getElementById('filterDistrict').innerHTML = '<option value="">All Districts</option>';
+      document.getElementById('filterArea').innerHTML = '<option value="">All Areas &amp; Localities</option>';
+      document.getElementById('searchInput').value = '';
+      renderListings();
+    }
+
+    function syncCategoryDropdowns() {
+      const sellerCat = document.getElementById('sellerCategory');
+      sellerCat.innerHTML = '<option value="">Select Category</option>';
+      state.categories.forEach((cat) => {
+        sellerCat.innerHTML += `<option value="${cat.name}">${cat.name}</option>`;
+      });
+      syncSellerSubcategories();
+    }
+
+    function syncSellerSubcategories() {
+      const catName = document.getElementById('sellerCategory').value;
+      const subSel = document.getElementById('sellerSubcategory');
+      subSel.innerHTML = '<option value="">Select Subcategory</option>';
+      const found = state.categories.find((c) => c.name === catName);
+      if (found) {
+        found.subcategories.forEach((sub) => {
+          subSel.innerHTML += `<option value="${sub}">${sub}</option>`;
+        });
+      }
+    }
+
+    function switchView(viewName) {
+      state.activeView = viewName;
+      ['home', 'catalog', 'promos', 'sell', 'admin'].forEach((v) => {
+        document.getElementById(`view-${v}`).classList.toggle('hidden', v !== viewName);
+      });
+      if (viewName === 'catalog') renderCatalogView();
+      if (viewName === 'promos') renderPromoHub();
+      if (viewName === 'admin') renderAdminSuite();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openModal(id) {
+      if (id === 'broadcastModal') renderBroadcastHistory();
+      document.getElementById(id).classList.remove('hidden');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
+    }
+
+    function formatRating(val, count) {
+      const num = Number(val || 0).toFixed(1);
+      return `${num} ★ (${count || 0})`;
+    }
+
+    function createListingCard(item) {
+      const imgSrc = (item.photos && item.photos[0]) || 'https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=900&q=80';
+      const verifiedBadge = item.verified
+        ? `<span class="px-2.5 py-0.5 rounded-full bg-champagne/20 border border-champagne text-goldBright text-[10px] uppercase tracking-wider font-semibold">Verified</span>`
+        : `<span class="px-2.5 py-0.5 rounded-full bg-surface border border-ivory/15 text-ivory/50 text-[10px] uppercase tracking-wider">Unverified</span>`;
+
+      return `
+        <article class="luxury-card rounded-2xl overflow-hidden flex flex-col justify-between">
+          <div>
+            <div class="relative h-48 bg-surface cursor-pointer" onclick="openListingDetail('${item.id}')">
+              <img src="${imgSrc}" alt="${item.name}" class="w-full h-full object-cover" />
+              <div class="absolute top-3 left-3 flex items-center gap-1.5">
+                <span class="px-2.5 py-0.5 rounded-full bg-obsidian/85 border border-champagne/25 text-[10px] uppercase tracking-wider text-champagne">${item.type}</span>
+                ${verifiedBadge}
+              </div>
+              <div class="absolute bottom-3 right-3 px-2.5 py-1 rounded-full bg-obsidian/90 border border-champagne/30 text-xs text-goldBright font-medium">
+                ${formatRating(item.rating, item.ratingCount)}
+              </div>
+            </div>
+
+            <div class="p-4 space-y-2">
+              <p class="text-[11px] text-champagne/80">${item.category} • ${item.subcategory}</p>
+              <h3 onclick="openListingDetail('${item.id}')" class="font-serif text-xl text-ivory font-semibold cursor-pointer hover:text-champagne transition">
+                ${item.name}
+              </h3>
+              <p class="text-xs text-ivory/60">${item.area}, ${item.district}, ${item.state}</p>
+              <p class="text-xs text-ivory/75 line-clamp-2">${item.description || ''}</p>
+            </div>
+          </div>
+
+          <div class="px-4 pb-4 pt-2 border-t border-champagne/10 flex items-center justify-between gap-2">
+            <span class="text-base font-semibold text-champagne">₹${Number(item.price || 0).toLocaleString('en-IN')}</span>
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="openListingDetail('${item.id}')" class="px-3 py-1.5 rounded-full border border-champagne/30 text-xs text-ivory hover:border-champagne">
+                Details &amp; Reviews
+              </button>
+              <button type="button" onclick="addToCart('${item.id}')" class="gold-btn px-3.5 py-1.5 rounded-full text-xs">
+                + Add
+              </button>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderShopOfferBanners() {
+      const container = document.getElementById('shopOfferBannersContainer');
+      const activeBanners = state.shopOfferBanners.filter((b) => b.enabled);
+      if (!activeBanners.length) {
+        container.innerHTML = `<p class="text-xs text-ivory/50 col-span-2">No active shop offer banners right now.</p>`;
+        return;
+      }
+      container.innerHTML = activeBanners.map((b) => `
+        <div class="luxury-card rounded-2xl overflow-hidden grid grid-cols-1 sm:grid-cols-3">
+          <img src="${b.image}" alt="${b.shopName}" class="h-36 sm:h-full w-full object-cover" />
+          <div class="sm:col-span-2 p-4 flex flex-col justify-between space-y-2">
+            <div>
+              <span class="text-[10px] uppercase tracking-[0.22em] text-champagne">${b.shopName}</span>
+              <h3 class="font-serif text-xl text-ivory mt-0.5">${b.title}</h3>
+            </div>
+            <p class="text-[11px] text-ivory/60">${b.area}, ${b.district}, ${b.state}</p>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function getFilteredListings() {
+      const st = document.getElementById('filterState').value;
+      const dist = document.getElementById('filterDistrict').value;
+      const area = document.getElementById('filterArea').value;
+      const q = (document.getElementById('searchInput').value || '').trim().toLowerCase();
+
+      return state.listings.filter((item) => {
+        if (st && item.state !== st) return false;
+        if (dist && item.district !== dist) return false;
+        if (area && item.area !== area) return false;
+        if (q) {
+          const hay = `${item.name} ${item.category} ${item.subcategory} ${item.state} ${item.district} ${item.area} ${item.description}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    function renderPromoSectionBlock(tagKey, gridId, badgeId, enabled) {
+      const grid = document.getElementById(gridId);
+      const badge = document.getElementById(badgeId);
+      if (!enabled) {
+        badge.textContent = 'Disabled by Admin';
+        badge.className = 'text-[11px] px-3 py-1 rounded-full border border-ivory/15 text-ivory/45';
+        grid.innerHTML = `<p class="text-xs text-ivory/45 col-span-full">This section is currently turned off by Admin.</p>`;
+        return;
+      }
+      badge.textContent = 'Active';
+      badge.className = 'text-[11px] px-3 py-1 rounded-full border border-champagne/40 text-goldBright';
+      const matches = getFilteredListings().filter((i) => i.promoTag === tagKey);
+      grid.innerHTML = matches.length
+        ? matches.map(createListingCard).join('')
+        : `<p class="text-xs text-ivory/50 col-span-full">No active items in this section for the current filter.</p>`;
+    }
+
+    function renderListings() {
+      renderShopOfferBanners();
+      renderPromoSectionBlock('hotSale', 'hotSaleGrid', 'hotSaleStatusBadge', state.promoSections.hotSale);
+      renderPromoSectionBlock('grabNow', 'grabNowGrid', 'grabNowStatusBadge', state.promoSections.grabNow);
+      renderPromoSectionBlock('limitedStock', 'limitedStockGrid', 'limitedStockStatusBadge', state.promoSections.limitedStock);
+
+      const filtered = getFilteredListings();
+      document.getElementById('listingCountLabel').textContent = `${filtered.length} listing(s) shown`;
+      document.getElementById('mainListingsGrid').innerHTML = filtered.length
+        ? filtered.map(createListingCard).join('')
+        : `<div class="col-span-full luxury-card rounded-2xl p-8 text-center text-sm text-ivory/60">No shops, items, or services match your selected location or search.</div>`;
+    }
+
+    function togglePromoSection(key, isChecked) {
+      state.promoSections[key] = isChecked;
+      renderListings();
+      if (state.activeView === 'promos') renderPromoHub();
+    }
+
+    // Catalog A-Z & Unlimited Categories/Subcategories
+    function renderCatalogView() {
+      const letters = ['ALL', ...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('')];
+      document.getElementById('alphabetStrip').innerHTML = letters.map((ltr) => {
+        const active = state.selectedLetter === ltr;
+        return `<button type="button" onclick="selectAlphabet('${ltr}')" class="px-3 py-1.5 rounded-full text-xs shrink-0 ${active ? 'gold-btn' : 'border border-champagne/25 text-ivory/80 hover:border-champagne'}">${ltr}</button>`;
+      }).join('');
+
+      const cats = state.categories.filter((c) =>
+        state.selectedLetter === 'ALL' || c.name.toUpperCase().startsWith(state.selectedLetter)
+      );
+
+      document.getElementById('categoriesTreeContainer').innerHTML = cats.map((c) => `
+        <div class="luxury-card rounded-2xl p-4 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <button type="button" onclick="selectCategory('${c.name}')" class="font-serif text-xl text-champagne hover:underline text-left">${c.name}</button>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            ${c.subcategories.map((sub) => `
+              <button type="button" onclick="selectSubcategory('${c.name}', '${sub}')" class="px-2.5 py-1 rounded-full text-[11px] border ${state.selectedSubcategory === sub ? 'border-champagne bg-champagne/20 text-goldBright' : 'border-champagne/20 text-ivory/75 hover:border-champagne/50'}">
+                ${sub}
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+
+      const items = state.listings.filter((item) => {
+        if (state.selectedCategory !== 'ALL' && item.category !== state.selectedCategory) return false;
+        if (state.selectedSubcategory !== 'ALL' && item.subcategory !== state.selectedSubcategory) return false;
+        if (state.selectedLetter !== 'ALL' && !item.name.toUpperCase().startsWith(state.selectedLetter) && !item.category.toUpperCase().startsWith(state.selectedLetter)) return false;
+        return true;
+      });
+
+      document.getElementById('categoryFilteredGrid').innerHTML = items.length
+        ? items.map(createListingCard).join('')
+        : `<p class="text-xs text-ivory/55 col-span-full">No listings under this filter yet. You can also submit a new listing or category request.</p>`;
+    }
+
+    function selectAlphabet(ltr) {
+      state.selectedLetter = ltr;
+      state.selectedCategory = 'ALL';
+      state.selectedSubcategory = 'ALL';
+      renderCatalogView();
+    }
+
+    function selectCategory(catName) {
+      state.selectedCategory = catName;
+      state.selectedSubcategory = 'ALL';
+      renderCatalogView();
+    }
+
+    function selectSubcategory(catName, subName) {
+      state.selectedCategory = catName;
+      state.selectedSubcategory = subName;
+      renderCatalogView();
+    }
+
+    function setPromoTab(tab) {
+      state.promoTab = tab;
+      renderPromoHub();
+    }
+
+    function renderPromoHub() {
+      const box = document.getElementById('promoHubContent');
+      if (state.promoTab === 'banners') {
+        box.innerHTML = `<div class="grid grid-cols-1 md:grid-cols-2 gap-4">${
+          state.shopOfferBanners.filter((b) => b.enabled).map((b) => `
+            <div class="luxury-card rounded-2xl p-4 space-y-2">
+              <img src="${b.image}" class="w-full h-44 object-cover rounded-xl" />
+              <p class="text-xs text-champagne">${b.shopName}</p>
+              <h4 class="font-serif text-xl text-ivory">${b.title}</h4>
+            </div>
+          `).join('') || '<p class="text-xs text-ivory/50">No active banners.</p>'
+        }</div>`;
+        return;
+      }
+
+      const list = state.listings.filter((item) => {
+        if (state.promoTab === 'all') {
+          return (item.promoTag === 'hotSale' && state.promoSections.hotSale)
+            || (item.promoTag === 'grabNow' && state.promoSections.grabNow)
+            || (item.promoTag === 'limitedStock' && state.promoSections.limitedStock);
+        }
+        return item.promoTag === state.promoTab && state.promoSections[state.promoTab];
+      });
+
+      box.innerHTML = `<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">${
+        list.map(createListingCard).join('') || '<p class="text-xs text-ivory/50 col-span-full">No active promotional listings in this tab.</p>'
+      }</div>`;
+    }
+
+    // Photo Upload + Crop Tool
+    function handleFileForCrop(event, mode, listingId = null) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      cropTargetMode = mode;
+      cropTargetListingId = listingId;
+
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        cropSourceImg = new Image();
+        cropSourceImg.onload = () => {
+          document.getElementById('cropZoomRange').value = 1;
+          openModal('cropModal');
+          drawCropCanvas();
+        };
+        cropSourceImg.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+      event.target.value = '';
+    }
+
+    function drawCropCanvas() {
+      const canvas = document.getElementById('cropCanvas');
+      const ctx = canvas.getContext('2d');
+      const zoom = parseFloat(document.getElementById('cropZoomRange').value || 1);
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = '#09090b';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      if (!cropSourceImg.src) return;
+      const baseScale = Math.max(canvas.width / cropSourceImg.width, canvas.height / cropSourceImg.height);
+      const drawW = cropSourceImg.width * baseScale * zoom;
+      const drawH = cropSourceImg.height * baseScale * zoom;
+      const dx = (canvas.width - drawW) / 2;
+      const dy = (canvas.height - drawH) / 2;
+      ctx.drawImage(cropSourceImg, dx, dy, drawW, drawH);
+    }
+
+    function applyCroppedPhoto() {
+      const canvas = document.getElementById('cropCanvas');
+      const dataUrl = canvas.toDataURL('image/jpeg', 0.9);
+
+      if (cropTargetMode === 'seller') {
+        state.sellerDraftPhotos.push(dataUrl);
+        renderSellerDraftPhotos();
+      } else if (cropTargetMode === 'adminReplace' && cropTargetListingId) {
+        const target = state.listings.find((l) => l.id === cropTargetListingId);
+        if (target) {
+          target.photos = [dataUrl];
+          renderListings();
+          renderAdminSuite();
+        }
+      }
+      closeModal('cropModal');
+    }
+
+    function renderSellerDraftPhotos() {
+      const box = document.getElementById('sellerCroppedPhotosPreview');
+      if (!state.sellerDraftPhotos.length) {
+        box.innerHTML = `<p class="text-xs text-ivory/45 self-center">No cropped photos added yet. Use "+ Upload &amp; Crop Photo" to add unlimited photos.</p>`;
+        return;
+      }
+      box.innerHTML = state.sellerDraftPhotos.map((src, idx) => `
+        <div class="relative w-20 h-20 rounded-xl overflow-hidden border border-champagne/40">
+          <img src="${src}" class="w-full h-full object-cover" />
+          <button type="button" onclick="removeSellerDraftPhoto(${idx})" class="absolute top-1 right-1 bg-obsidian/85 text-ivory text-[10px] px-1.5 py-0.5 rounded-full">×</button>
+        </div>
+      `).join('');
+    }
+
+    function removeSellerDraftPhoto(idx) {
+      state.sellerDraftPhotos.splice(idx, 1);
+      renderSellerDraftPhotos();
+    }
+
+    // Seller Request Submission -> Goes to Admin Approval Queue
+    function submitSellerRequest(e) {
+      e.preventDefault();
+      const req = {
+        id: 'req-' + Date.now(),
+        reqType: document.getElementById('sellerReqType').value,
+        name: document.getElementById('sellerListingName').value.trim(),
+        owner: document.getElementById('sellerOwnerName').value.trim(),
+        phone: document.getElementById('sellerPhone').value.trim(),
+        price: parseFloat(document.getElementById('sellerPrice').value || 0),
+        promoRequest: document.getElementById('sellerPromoRequest').value,
+        state: document.getElementById('sellerState').value,
+        district: document.getElementById('sellerDistrict').value,
+        area: document.getElementById('sellerArea').value,
+        category: document.getElementById('sellerCategory').value,
+        subcategory: document.getElementById('sellerSubcategory').value,
+        description: document.getElementById('sellerDescription').value.trim(),
+        wantVerified: document.getElementById('sellerWantVerified').checked,
+        paymentRef: document.getElementById('sellerPaymentRef').value.trim(),
+        photos: state.sellerDraftPhotos.length
+          ? [...state.sellerDraftPhotos]
+          : ['https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=900&q=80']
+      };
+
+      state.pendingRequests.unshift(req);
+      state.sellerDraftPhotos = [];
+      renderSellerDraftPhotos();
+      e.target.reset();
+      alert('Request submitted! Admin will review and approve or reject it.');
+      switchView('admin');
+    }
+
+    function submitCategoryRequest(e) {
+      e.preventDefault();
+      const cat = document.getElementById('reqCategoryName').value.trim();
+      const sub = document.getElementById('reqSubcategoryName').value.trim();
+      state.pendingRequests.unshift({
+        id: 'catreq-' + Date.now(),
+        reqType: 'CategoryRequest',
+        name: `${cat} → ${sub}`,
+        owner: 'Seller / User',
+        category: cat,
+        subcategory: sub
+      });
+      e.target.reset();
+      closeModal('categoryRequestModal');
+      alert('Category / Subcategory request sent to Admin for approval.');
+    }
+
+    // Detail Modal + Customer Reviews + Animated Smiley Greeting
+    function openListingDetail(id) {
+      const item = state.listings.find((l) => l.id === id);
+      if (!item) return;
+      state.activeDetailId = id;
+
+      document.getElementById('reviewSmileyGreeting').classList.add('hidden');
+      document.getElementById('detailTitle').textContent = item.name;
+      document.getElementById('detailLocationMeta').textContent = `${item.category} • ${item.subcategory} — ${item.area}, ${item.district}, ${item.state}`;
+      document.getElementById('detailImage').src = (item.photos && item.photos[0]) || '';
+      document.getElementById('detailDescription').textContent = item.description || '';
+      document.getElementById('detailPrice').textContent = `₹${Number(item.price || 0).toLocaleString('en-IN')}`;
+      document.getElementById('detailBadgeRow').innerHTML = `
+        <span>${formatRating(item.rating, item.ratingCount)}</span>
+        <span>•</span>
+        <span>${item.verified ? 'Verified Partner' : 'Standard Listing'}</span>
+      `;
+      document.getElementById('detailAddCartBtn').onclick = () => addToCart(item.id);
+      document.getElementById('detailWhatsappBtn').href = buildWhatsAppLink(item);
+
+      renderDetailReviews(item);
+      openModal('detailModal');
+    }
+
+    function renderDetailReviews(item) {
+      const box = document.getElementById('detailReviewsList');
+      if (!item.reviews || !item.reviews.length) {
+        box.innerHTML = `<p class="text-xs text-ivory/50">No reviews yet. Rating starts at 0.0 until reviews or admin updates are posted.</p>`;
+        return;
+      }
+      box.innerHTML = item.reviews.map((rev, idx) => `
+        <div class="p-3 rounded-xl bg-obsidian border border-champagne/15 space-y-1">
+          <div class="flex items-center justify-between text-xs">
+            <span class="font-semibold text-ivory">${rev.author}</span>
+            <span class="text-champagne">${Number(rev.rating).toFixed(1)} ★</span>
+          </div>
+          <p class="text-xs text-ivory/75">${rev.comment}</p>
+        </div>
+      `).join('');
+    }
+
+    function submitCustomerReview(e) {
+      e.preventDefault();
+      const item = state.listings.find((l) => l.id === state.activeDetailId);
+      if (!item) return;
+
+      const author = document.getElementById('reviewerName').value.trim();
+      const ratingVal = parseFloat(document.getElementById('reviewerRating').value || '5.0');
+      const comment = document.getElementById('reviewerComment').value.trim();
+
+      item.reviews = item.reviews || [];
+      item.reviews.unshift({ id: 'rev-' + Date.now(), author, rating: ratingVal, comment });
+      item.ratingCount = (Number(item.ratingCount) || 0) + 1;
+      const totalScore = item.reviews.reduce((acc, r) => acc + Number(r.rating || 0), 0);
+      item.rating = Number((totalScore / item.reviews.length).toFixed(1));
+
+      e.target.reset();
+      renderDetailReviews(item);
+      renderListings();
+      document.getElementById('detailBadgeRow').innerHTML = `
+        <span>${formatRating(item.rating, item.ratingCount)}</span>
+        <span>•</span>
+        <span>${item.verified ? 'Verified Partner' : 'Standard Listing'}</span>
+      `;
+      // Trigger Animated Smiley Greeting
+      document.getElementById('reviewSmileyGreeting').classList.remove('hidden');
+    }
+
+    // Cart & WhatsApp Order
+    function addToCart(id) {
+      const item = state.listings.find((l) => l.id === id);
+      if (!item) return;
+      const existing = state.cart.find((c) => c.id === id);
+      if (existing) existing.qty += 1;
+      else state.cart.push({ id: item.id, name: item.name, price: item.price || 0, qty: 1 });
+      updateCartBadge();
+    }
+
+    function updateCartBadge() {
+      const totalQty = state.cart.reduce((s, c) => s + c.qty, 0);
+      document.getElementById('cartCountBadge').textContent = totalQty;
+    }
+
+    function buildWhatsAppLink(singleItem = null) {
+      const lines = ['Hello NEXORA, I would like to order:'];
+      if (singleItem) {
+        lines.push(`- ${singleItem.name} (₹${singleItem.price}) [${singleItem.area}, ${singleItem.district}]`);
+      } else {
+        state.cart.forEach((c) => lines.push(`- ${c.name} x${c.qty} — ₹${c.price * c.qty}`));
+      }
+      return `https://wa.me/${state.whatsappNumber}?text=${encodeURIComponent(lines.join('\n'))}`;
+    }
+
+    function checkoutViaWhatsApp() {
+      if (!state.cart.length) {
+        alert('Your bag is empty.');
+        return;
+      }
+      window.open(buildWhatsAppLink(null), '_blank', 'noopener,noreferrer');
+    }
+
+    // Broadcast & Suggestions
+    function publishBroadcast(e) {
+      e.preventDefault();
+      const text = document.getElementById('broadcastInput').value.trim();
+      if (!text) return;
+      state.broadcasts.unshift({ id: 'bc-' + Date.now(), text, time: 'Just now' });
+      document.getElementById('broadcastBannerText').textContent = text;
+      e.target.reset();
+      renderBroadcastHistory();
+    }
+
+    function renderBroadcastHistory() {
+      document.getElementById('broadcastHistoryList').innerHTML = state.broadcasts.map((b) => `
+        <div class="p-3 rounded-xl bg-obsidian border border-champagne/20 text-xs">
+          <p class="text-ivory">${b.text}</p>
+          <span class="text-[10px] text-champagne">${b.time}</span>
+        </div>
+      `).join('');
+    }
+
+    function submitSuggestion(e) {
+      e.preventDefault();
+      state.suggestions.unshift({
+        id: 'sug-' + Date.now(),
+        role: document.getElementById('suggestionRole').value,
+        author: document.getElementById('suggestionAuthor').value.trim(),
+        text: document.getElementById('suggestionText').value.trim()
+      });
+      e.target.reset();
+      closeModal('suggestionModal');
+      alert('Thank you! Your suggestion has been shared with Admin.');
+      if (state.activeView === 'admin') renderAdminSuite();
+    }
+
+    // Admin Suite Actions
+    function renderAdminSuite() {
+      document.getElementById('toggleHotSale').checked = state.promoSections.hotSale;
+      document.getElementById('toggleGrabNow').checked = state.promoSections.grabNow;
+      document.getElementById('toggleLimitedStock').checked = state.promoSections.limitedStock;
+
+      const subCount = state.categories.reduce((acc, c) => acc + c.subcategories.length, 0);
+      document.getElementById('adminStatListings').textContent = state.listings.length;
+      document.getElementById('adminStatPending').textContent = state.pendingRequests.length;
+      document.getElementById('adminStatCategories').textContent = `${state.categories.length} / ${subCount}`;
+      document.getElementById('adminStatSuggestions').textContent = state.suggestions.length;
+
+      // Pending Queue
+      const reqBox = document.getElementById('adminPendingRequestsList');
+      reqBox.innerHTML = state.pendingRequests.length
+        ? state.pendingRequests.map((r) => `
+          <div class="p-4 rounded-2xl bg-obsidian border border-champagne/20 flex flex-wrap items-center justify-between gap-3">
+            <div class="space-y-0.5">
+              <span class="text-[10px] uppercase tracking-wider text-champagne">${r.reqType}</span>
+              <p class="text-sm font-semibold text-ivory">${r.name}</p>
+              <p class="text-xs text-ivory/60">${r.owner || ''} ${r.district ? `• ${r.area}, ${r.district}, ${r.state}` : ''} ${r.wantVerified ? `• Verified Req (${r.paymentRef || 'No Ref'})` : ''}</p>
+            </div>
+            <div class="flex gap-2">
+              <button type="button" onclick="approvePendingRequest('${r.id}')" class="gold-btn px-4 py-1.5 rounded-full text-xs">Approve</button>
+              <button type="button" onclick="rejectPendingRequest('${r.id}')" class="px-4 py-1.5 rounded-full border border-ivory/25 text-xs text-ivory/75">Reject</button>
+            </div>
+          </div>
+        `).join('')
+        : `<p class="text-xs text-ivory/50">No pending requests.</p>`;
+
+      // Categories summary
+      document.getElementById('adminCategoriesSummary').innerHTML = state.categories.map((c) => `
+        <span class="px-3 py-1 rounded-full bg-obsidian border border-champagne/25 text-xs text-ivory">
+          ${c.name} (${c.subcategories.length} subs)
+        </span>
+      `).join('');
+
+      // Listings manager (rating, count, verified toggle, photo replace/crop, seller edit, review remove)
+      document.getElementById('adminListingsManager').innerHTML = state.listings.map((item) => `
+        <div class="p-4 rounded-2xl bg-obsidian border border-champagne/20 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <p class="text-sm font-semibold text-ivory">${item.name} <span class="text-xs text-champagne">(${item.type})</span></p>
+              <p class="text-[11px] text-ivory/60">Seller: ${item.owner} (${item.phone}) • ${item.area}, ${item.district}</p>
+            </div>
+            <label class="inline-flex items-center gap-2 text-xs text-champagne">
+              <input type="checkbox" ${item.verified ? 'checked' : ''} onchange="adminToggleVerified('${item.id}', this.checked)" class="accent-[#d4af6a]" />
+              <span>Verified Badge</span>
+            </label>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+            <div>
+              <label class="block text-[10px] text-ivory/60">Rating (0.0 - 5.0)</label>
+              <input type="number" step="0.1" min="0" max="5" value="${item.rating}" onchange="adminUpdateRating('${item.id}', this.value, null)" class="w-full bg-charcoal border border-champagne/25 rounded-lg px-2.5 py-1.5 text-xs text-ivory" />
+            </div>
+            <div>
+              <label class="block text-[10px] text-ivory/60">Review Count</label>
+              <input type="number" min="0" value="${item.ratingCount}" onchange="adminUpdateRating('${item.id}', null, this.value)" class="w-full bg-charcoal border border-champagne/25 rounded-lg px-2.5 py-1.5 text-xs text-ivory" />
+            </div>
+            <div>
+              <label class="block text-[10px] text-ivory/60">Price (₹)</label>
+              <input type="number" min="0" value="${item.price}" onchange="adminUpdatePrice('${item.id}', this.value)" class="w-full bg-charcoal border border-champagne/25 rounded-lg px-2.5 py-1.5 text-xs text-ivory" />
+            </div>
+            <div class="flex items-end">
+              <input id="adminReplaceInput-${item.id}" type="file" accept="image/*" class="hidden" onchange="handleFileForCrop(event, 'adminReplace', '${item.id}')" />
+              <button type="button" onclick="document.getElementById('adminReplaceInput-${item.id}').click()" class="w-full py-1.5 px-3 rounded-lg border border-champagne/40 text-xs text-champagne hover:bg-champagne/10">
+                Crop &amp; Replace Photo
+              </button>
+            </div>
+          </div>
+
+          ${(item.reviews && item.reviews.length) ? `
+            <div class="pt-2 border-t border-champagne/10 space-y-1.5">
+              <p class="text-[11px] text-champagne">Reviews (${item.reviews.length}) — Admin Remove:</p>
+              ${item.reviews.map((r, idx) => `
+                <div class="flex items-center justify-between text-xs bg-charcoal px-3 py-1.5 rounded-lg">
+                  <span class="text-ivory/80">${r.author}: "${r.comment}" (${r.rating}★)</span>
+                  <button type="button" onclick="adminRemoveReview('${item.id}', ${idx})" class="text-red-300 hover:underline text-[11px]">Remove</button>
+                </div>
+              `).join('')}
+            </div>
+          ` : ''}
+        </div>
+      `).join('');
+
+      // Suggestions feed
+      document.getElementById('adminSuggestionsList').innerHTML = state.suggestions.length
+        ? state.suggestions.map((s) => `
+          <div class="p-3 rounded-xl bg-obsidian border border-champagne/15 text-xs space-y-1">
+            <span class="text-champagne font-semibold">[${s.role}] ${s.author}</span>
+            <p class="text-ivory/80">${s.text}</p>
+          </div>
+        `).join('')
+        : `<p class="text-xs text-ivory/50">No suggestions submitted yet.</p>`;
+    }
+
+    function approvePendingRequest(id) {
+      const idx = state.pendingRequests.findIndex((r) => r.id === id);
+      if (idx === -1) return;
+      const req = state.pendingRequests[idx];
+
+      if (req.reqType === 'CategoryRequest') {
+        const existing = state.categories.find((c) => c.name.toLowerCase() === req.category.toLowerCase());
+        if (existing) {
+          if (!existing.subcategories.includes(req.subcategory)) existing.subcategories.push(req.subcategory);
+        } else {
+          state.categories.push({ name: req.category, subcategories: [req.subcategory] });
+        }
+        syncCategoryDropdowns();
+      } else if (req.reqType === 'OfferBanner') {
+        state.shopOfferBanners.unshift({
+          id: 'banner-' + Date.now(),
+          shopName: req.name,
+          title: req.description || 'Special Boutique Offer',
+          state: req.state,
+          district: req.district,
+          area: req.area,
+          image: req.photos[0],
+          enabled: true
+        });
+      } else {
+        state.listings.unshift({
+          id: 'lst-' + Date.now(),
+          type: req.reqType,
+          name: req.name,
+          owner: req.owner,
+          phone: req.phone,
+          price: req.price || 0,
+          rating: 0.0,
+          ratingCount: 0,
+          verified: Boolean(req.wantVerified),
+          promoTag: req.promoRequest && req.promoRequest !== 'none' ? req.promoRequest : null,
+          state: req.state,
+          district: req.district,
+          area: req.area,
+          category: req.category,
+          subcategory: req.subcategory,
+          description: req.description,
+          photos: req.photos,
+          reviews: []
+        });
+      }
+
+      state.pendingRequests.splice(idx, 1);
+      renderListings();
+      renderAdminSuite();
+    }
+
+    function rejectPendingRequest(id) {
+      state.pendingRequests = state.pendingRequests.filter((r) => r.id !== id);
+      renderAdminSuite();
+    }
+
+    function adminAddCategoryOrSubcategory(e) {
+      e.preventDefault();
+      const catName = document.getElementById('adminNewCategoryName').value.trim();
+      const subs = document.getElementById('adminNewSubcategoriesInput').value
+        .split(',').map((s) => s.trim()).filter(Boolean);
+
+      const existing = state.categories.find((c) => c.name.toLowerCase() === catName.toLowerCase());
+      if (existing) {
+        subs.forEach((s) => {
+          if (!existing.subcategories.includes(s)) existing.subcategories.push(s);
+        });
+      } else {
+        state.categories.push({ name: catName, subcategories: subs });
+      }
+      e.target.reset();
+      syncCategoryDropdowns();
+      renderAdminSuite();
+    }
+
+    function adminToggleVerified(id, checked) {
+      const item = state.listings.find((l) => l.id === id);
+      if (item) {
+        item.verified = checked;
+        renderListings();
+      }
+    }
+
+    function adminUpdateRating(id, newRating, newCount) {
+      const item = state.listings.find((l) => l.id === id);
+      if (!item) return;
+      if (newRating !== null) item.rating = Math.max(0, Math.min(5, parseFloat(newRating) || 0));
+      if (newCount !== null) item.ratingCount = Math.max(0, parseInt(newCount, 10) || 0);
+      renderListings();
+    }
+
+    function adminUpdatePrice(id, newPrice) {
+      const item = state.listings.find((l) => l.id === id);
+      if (item) {
+        item.price = Math.max(0, parseFloat(newPrice) || 0);
+        renderListings();
+      }
+    }
+
+    function adminRemoveReview(listingId, reviewIdx) {
+      const item = state.listings.find((l) => l.id === listingId);
+      if (!item || !item.reviews) return;
+      item.reviews.splice(reviewIdx, 1);
+      item.ratingCount = item.reviews.length;
+      item.rating = item.reviews.length
+        ? Number((item.reviews.reduce((a, b) => a + Number(b.rating || 0), 0) / item.reviews.length).toFixed(1))
+        : 0.0;
+      renderListings();
+      renderAdminSuite();
+    }
+
+    function handleDemoAuth(e) {
+      e.preventDefault();
+      const email = document.getElementById('authEmail').value.trim();
+      document.getElementById('authActionBtn').textContent = email.split('@')[0] || 'Account';
+      closeModal('authModal');
+    }
+
+    // Boot
+    initLocationDropdowns();
+    syncCategoryDropdowns();
+    renderListings();
+  </script>
+
+  <!-- Existing Firebase & App Modules -->
+  <script type="module" src="./firebase-auth-router.js"></script>
+  <script type="module" src="./app.js"></script>
 </body>
 </html>
