@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="en">
 <head>
@@ -6,14 +7,21 @@
   <meta name="theme-color" content="#102b70">
   <meta name="description" content="NEXORA — All-India shops, items and services marketplace">
   <title>NEXORA — Shop Smart. Live Better.</title>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
   <link rel="stylesheet" href="styles.css">
 </head>
+
 <body>
+
   <div id="splash" class="splash">
-    <div class="splash-orbit"><div class="splash-core">N</div></div>
+    <div class="splash-orbit">
+      <div class="splash-core">N</div>
+    </div>
     <div class="splash-brand">NEXORA</div>
     <div class="splash-sub">ALL-INDIA SHOPS, ITEMS &amp; SERVICES</div>
     <div class="splash-tag">Shop · Explore · Grow</div>
@@ -22,72 +30,305 @@
   </div>
 
   <div id="app" class="app-shell hidden">
-    <div class="broadcast-strip"><span class="live-dot">LIVE</span><span id="broadcastText">Welcome to NEXORA — discover premium shops, items and services across India.</span><button id="openBroadcasts" class="broadcast-link">Broadcasts</button></div>
+
+    <div class="broadcast-strip">
+      <span class="live-dot">LIVE</span>
+      <span id="broadcastText">Welcome to NEXORA — discover premium shops, items and services across India.</span>
+      <button id="openBroadcasts" class="broadcast-link">Broadcasts</button>
+    </div>
+
     <header class="topbar">
-      <button class="brand-lockup" data-view="home" aria-label="NEXORA home"><span class="brand-crown">♛</span><span><b>NEXORA</b><small>SHOP SMART. LIVE BETTER.</small></span></button>
-      <div class="header-actions"><button class="icon-action" data-view="suggestions" title="Suggest">✎ <span>Suggest</span></button><button class="icon-action" data-view="bag" title="Bag">▣ <span>Bag (<i id="bagCount">0</i>)</span></button><button class="icon-action" id="loginBtn">♙ <span>Login</span></button></div>
+      <button class="brand-lockup" data-view="home" aria-label="NEXORA home">
+        <span class="brand-crown">♛</span>
+        <span>
+          <b>NEXORA</b>
+          <small>SHOP SMART. LIVE BETTER.</small>
+        </span>
+      </button>
+
+      <div class="header-actions">
+        <button class="icon-action" data-view="suggestions" title="Suggest">✎ <span>Suggest</span></button>
+        <button class="icon-action" data-view="bag" title="Bag">▣ <span>Bag (<i id="bagCount">0</i>)</span></button>
+        <button class="icon-action" id="loginBtn">♙ <span>Login</span></button>
+      </div>
     </header>
 
     <section class="filter-bar">
-      <label>State / UT<select id="stateFilter"><option value="">All India</option></select></label>
-      <label>District<select id="districtFilter"><option value="">All Districts</option></select></label>
-      <label>Area / Locality<select id="areaFilter"><option value="">All Areas</option></select></label>
-      <div class="search-wrap"><input id="searchInput" placeholder="Search shops, items or services…"><button id="searchBtn" aria-label="Search">⌕</button></div>
+      <label>State / UT
+        <select id="stateFilter">
+          <option value="">All India</option>
+        </select>
+      </label>
+
+      <label>District
+        <select id="districtFilter">
+          <option value="">All Districts</option>
+        </select>
+      </label>
+
+      <label>Area / Locality
+        <select id="areaFilter">
+          <option value="">All Areas</option>
+        </select>
+      </label>
+
+      <div class="search-wrap">
+        <input id="searchInput" placeholder="Search shops, items or services…">
+        <button id="searchBtn" aria-label="Search">⌕</button>
+      </div>
+
       <button id="resetFilters" class="reset-btn">Reset</button>
     </section>
 
     <main id="mainContent">
+
       <section id="view-home" class="view active">
         <div class="hero-card">
-          <div class="hero-copy"><span class="eyebrow">ALL-INDIA LUXURY MARKETPLACE</span><h1>Discover<br><em>Premium</em> Products</h1><p>Find trusted local shops, unique items and services near you.</p><small>Ratings start from 0.0 ★ · Admin controlled marketplace</small>
-            <div class="hero-buttons"><button class="btn btn-primary" data-view="categories">▦ A–Z Categories</button><button class="btn btn-amber" data-view="sell">＋ Seller Request</button></div>
-          </div><div class="hero-art"><div class="hero-orb">N</div><span>SHOP · EXPLORE · GROW</span></div>
+          <div class="hero-copy">
+            <span class="eyebrow">ALL-INDIA LUXURY MARKETPLACE</span>
+            <h1>Discover<br><em>Premium</em> Products</h1>
+            <p>Find trusted local shops, unique items and services near you.</p>
+            <small>Ratings start from 0.0 ★ · Admin controlled marketplace</small>
+
+            <div class="hero-buttons">
+              <button class="btn btn-primary" data-view="categories">▦ A–Z Categories</button>
+              <button class="btn btn-amber" data-view="sell">＋ Seller Request</button>
+            </div>
+          </div>
+
+          <div class="hero-art">
+            <div class="hero-orb">N</div>
+            <span>SHOP · EXPLORE · GROW</span>
+          </div>
         </div>
+
         <div id="offerBannerGrid" class="offer-grid"></div>
         <div id="promoRows" class="promo-rows"></div>
-        <div class="section-heading"><div><span class="eyebrow">CURATED DISCOVERY</span><h2>Top Shops, Items &amp; Services</h2></div><button class="text-link" data-view="categories">See All ›</button></div>
+
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">CURATED DISCOVERY</span>
+            <h2>Top Shops, Items &amp; Services</h2>
+          </div>
+          <button class="text-link" data-view="categories">See All ›</button>
+        </div>
+
         <div id="listingGrid" class="listing-grid"></div>
       </section>
 
       <section id="view-categories" class="view">
-        <div class="page-heading"><button class="back-btn" data-view="home">‹</button><div><span class="eyebrow">EXPLORE THE MARKETPLACE</span><h1>A–Z Categories</h1></div></div>
+        <div class="page-heading">
+          <button class="back-btn" data-view="home">‹</button>
+          <div>
+            <span class="eyebrow">EXPLORE THE MARKETPLACE</span>
+            <h1>A–Z Categories</h1>
+          </div>
+        </div>
+
         <div id="letterFilters" class="chip-row"></div>
         <div id="categoryGrid" class="category-grid"></div>
-        <div class="section-heading"><h2>Filtered Listings</h2></div><div id="categoryListings" class="listing-grid"></div>
-        <button class="btn btn-primary wide" data-view="sell">＋ Request Category / Subcategory</button>
+
+        <div class="section-heading">
+          <h2>Filtered Listings</h2>
+        </div>
+
+        <div id="categoryListings" class="listing-grid"></div>
+
+        <button class="btn btn-primary wide" data-view="sell">
+          ＋ Request Category / Subcategory
+        </button>
       </section>
 
       <section id="view-promos" class="view">
-        <div class="page-heading"><button class="back-btn" data-view="home">‹</button><div><span class="eyebrow">EXCLUSIVE DEALS</span><h1>Promos Hub</h1></div></div>
-        <div id="promoFilters" class="chip-row"></div><div id="promoHubContent" class="promo-hub"></div>
+        <div class="page-heading">
+          <button class="back-btn" data-view="home">‹</button>
+          <div>
+            <span class="eyebrow">EXCLUSIVE DEALS</span>
+            <h1>Promos Hub</h1>
+          </div>
+        </div>
+
+        <div id="promoFilters" class="chip-row"></div>
+        <div id="promoHubContent" class="promo-hub"></div>
       </section>
 
       <section id="view-sell" class="view">
-        <div class="page-heading"><button class="back-btn" data-view="home">‹</button><div><span class="eyebrow">GROW WITH NEXORA</span><h1>Seller Request</h1></div></div>
+        <div class="page-heading">
+          <button class="back-btn" data-view="home">‹</button>
+          <div>
+            <span class="eyebrow">GROW WITH NEXORA</span>
+            <h1>Seller Request</h1>
+          </div>
+        </div>
+
         <form id="sellerForm" class="form-card">
-          <h3>Request Type</h3><div class="type-picker"><label><input type="radio" name="requestType" value="Shop" checked><span>🏬<b>Shop</b></span></label><label><input type="radio" name="requestType" value="Item"><span>📦<b>Item</b></span></label><label><input type="radio" name="requestType" value="Service"><span>🛠<b>Service</b></span></label><label><input type="radio" name="requestType" value="OfferBanner"><span>🖼<b>Offer Banner</b></span></label></div>
-          <div class="form-grid"><label>Shop / Item Name *<input name="name" required placeholder="e.g. Royal Fashion Hub"></label><label>Seller Name *<input name="seller" required placeholder="Your name"></label><label class="span-2">Description *<textarea name="description" required rows="3" placeholder="Tell customers about your listing"></textarea></label><label>Price (₹)<input name="price" type="number" min="0" placeholder="0"></label><label>Phone *<input name="phone" required inputmode="tel" placeholder="10-digit mobile number"></label><label>State / UT<select name="state" id="sellerState" required></select></label><label>District<input name="district" required placeholder="District"></label><label>Area / Locality<input name="area" required placeholder="Area"></label><label>Category<input name="category" placeholder="Fashion"></label><label>Subcategory<input name="subcategory" placeholder="Women Wear"></label><label class="span-2">Product Photos (select multiple)<input name="photos" type="file" accept="image/*" multiple><small class="upload-hint">Add as many product images as needed. Production galleries will use Supabase Storage.</small></label><label class="span-2">Product Video URL (optional)<input name="videoUrl" type="url" placeholder="https://..."></label></div>
-          <label class="check-line"><input type="checkbox" name="badgeRequest"> Request Verified Badge (payment reference can be added after approval)</label>
-          <button class="btn btn-primary wide" type="submit">Submit Request</button><p class="form-note">Your request will remain pending until reviewed by the NEXORA admin.</p>
+          <h3>Request Type</h3>
+
+          <div class="type-picker">
+            <label><input type="radio" name="requestType" value="Shop" checked><span>🏬<b>Shop</b></span></label>
+            <label><input type="radio" name="requestType" value="Item"><span>📦<b>Item</b></span></label>
+            <label><input type="radio" name="requestType" value="Service"><span>🛠<b>Service</b></span></label>
+            <label><input type="radio" name="requestType" value="OfferBanner"><span>🖼<b>Offer Banner</b></span></label>
+          </div>
+
+          <div class="form-grid">
+            <label>Shop / Item Name *
+              <input name="name" required placeholder="e.g. Royal Fashion Hub">
+            </label>
+
+            <label>Seller Name *
+              <input name="seller" required placeholder="Your name">
+            </label>
+
+            <label class="span-2">Description *
+              <textarea name="description" required rows="3" placeholder="Tell customers about your listing"></textarea>
+            </label>
+
+            <label>Price (₹)
+              <input name="price" type="number" min="0" placeholder="0">
+            </label>
+
+            <label>Phone *
+              <input name="phone" required inputmode="tel" placeholder="10-digit mobile number">
+            </label>
+
+            <label>State / UT
+              <select name="state" id="sellerState" required></select>
+            </label>
+
+            <label>District
+              <input name="district" required placeholder="District">
+            </label>
+
+            <label>Area / Locality
+              <input name="area" required placeholder="Area">
+            </label>
+
+            <label>Category
+              <input name="category" placeholder="Fashion">
+            </label>
+
+            <label>Subcategory
+              <input name="subcategory" placeholder="Women Wear">
+            </label>
+
+            <label class="span-2">Product Photos (select multiple)
+              <input name="photos" type="file" accept="image/*" multiple>
+              <small class="upload-hint">Add as many product images as needed. Production galleries will use Supabase Storage.</small>
+            </label>
+
+            <label class="span-2">Product Video URL (optional)
+              <input name="videoUrl" type="url" placeholder="https://...">
+            </label>
+          </div>
+
+          <label class="check-line">
+            <input type="checkbox" name="badgeRequest">
+            Request Verified Badge (payment reference can be added after approval)
+          </label>
+
+          <button class="btn btn-primary wide" type="submit">Submit Request</button>
+          <p class="form-note">Your request will remain pending until reviewed by the NEXORA admin.</p>
         </form>
       </section>
 
-      <section id="view-detail" class="view"><div id="detailContent"></div></section>
-      <section id="view-thanks" class="view"><div class="thanks-card"><div class="confetti">✦　✧　✦　✧　✦</div><div class="smiley">😊</div><div class="thanks-ribbon">Thank You!</div><h2>Your Review Has Been Submitted Successfully!</h2><p>Keep shopping with NEXORA ❤️</p><button class="btn btn-primary" data-view="home">Continue Shopping</button><div class="thanks-logo">♛ NEXORA</div></div></section>
-      <section id="view-bag" class="view"><div class="page-heading"><button class="back-btn" data-view="home">‹</button><h1>Your Bag</h1></div><div id="bagContent" class="form-card"></div></section>
-      <section id="view-suggestions" class="view"><div class="page-heading"><button class="back-btn" data-view="home">‹</button><h1>Suggestions</h1></div><form id="suggestionForm" class="form-card"><label>Your Name<input name="name" required></label><label>I am a<select name="role"><option>Customer</option><option>Seller</option></select></label><label>Suggestion<textarea name="message" rows="4" required></textarea></label><button class="btn btn-primary">Send Suggestion</button></form></section>
-      <section id="view-broadcasts" class="view"><div class="page-heading"><button class="back-btn" data-view="home">‹</button><h1>Broadcasts</h1></div><div id="broadcastList" class="stack-list"></div></section>
+      <section id="view-detail" class="view">
+        <div id="detailContent"></div>
+      </section>
+
+      <section id="view-thanks" class="view">
+        <div class="thanks-card">
+          <div class="confetti">✦　✧　✦　✧　✦</div>
+          <div class="smiley">😊</div>
+          <div class="thanks-ribbon">Thank You!</div>
+          <h2>Your Review Has Been Submitted Successfully!</h2>
+          <p>Keep shopping with NEXORA ❤️</p>
+          <button class="btn btn-primary" data-view="home">Continue Shopping</button>
+          <div class="thanks-logo">♛ NEXORA</div>
+        </div>
+      </section>
+
+      <section id="view-bag" class="view">
+        <div class="page-heading">
+          <button class="back-btn" data-view="home">‹</button>
+          <h1>Your Bag</h1>
+        </div>
+        <div id="bagContent" class="form-card"></div>
+      </section>
+
+      <section id="view-suggestions" class="view">
+        <div class="page-heading">
+          <button class="back-btn" data-view="home">‹</button>
+          <h1>Suggestions</h1>
+        </div>
+
+        <form id="suggestionForm" class="form-card">
+          <label>Your Name<input name="name" required></label>
+          <label>I am a
+            <select name="role">
+              <option>Customer</option>
+              <option>Seller</option>
+            </select>
+          </label>
+          <label>Suggestion
+            <textarea name="message" rows="4" required></textarea>
+          </label>
+          <button class="btn btn-primary">Send Suggestion</button>
+        </form>
+      </section>
+
+      <section id="view-broadcasts" class="view">
+        <div class="page-heading">
+          <button class="back-btn" data-view="home">‹</button>
+          <h1>Broadcasts</h1>
+        </div>
+        <div id="broadcastList" class="stack-list"></div>
+      </section>
 
       <section id="view-admin" class="view">
-        <div class="admin-heading"><div><span class="eyebrow">MASTER MANAGEMENT</span><h1>Admin Control Suite</h1></div><button class="btn btn-amber" id="adminBroadcastBtn">＋ Send Broadcast</button></div>
+        <div class="admin-heading">
+          <div>
+            <span class="eyebrow">MASTER MANAGEMENT</span>
+            <h1>Admin Control Suite</h1>
+          </div>
+          <button class="btn btn-amber" id="adminBroadcastBtn">＋ Send Broadcast</button>
+        </div>
+
         <div id="adminStats" class="stats-grid"></div>
-        <div id="adminTabs" class="admin-tabs"><button class="selected" data-admin-tab="requests">1. Requests</button><button data-admin-tab="promos">2. Promos &amp; Banners</button><button data-admin-tab="categories">3. Categories</button><button data-admin-tab="reviews">4. Ratings &amp; Reviews</button><button data-admin-tab="sellers">5. Sellers &amp; Photos</button><button data-admin-tab="broadcasts">6. Broadcast &amp; Suggestions</button><button data-admin-tab="settings">7. Settings</button></div>
+
+        <div id="adminTabs" class="admin-tabs">
+          <button class="selected" data-admin-tab="requests">1. Requests</button>
+          <button data-admin-tab="promos">2. Promos &amp; Banners</button>
+          <button data-admin-tab="categories">3. Categories</button>
+          <button data-admin-tab="reviews">4. Ratings &amp; Reviews</button>
+          <button data-admin-tab="sellers">5. Sellers &amp; Photos</button>
+          <button data-admin-tab="broadcasts">6. Broadcast &amp; Suggestions</button>
+          <button data-admin-tab="settings">7. Settings</button>
+        </div>
+
         <div id="adminPanel" class="admin-panel"></div>
       </section>
+
     </main>
-    <nav class="bottom-nav"><button class="active" data-view="home"><span>⌂</span>Home</button><button data-view="categories"><span>▦</span>A–Z</button><button data-view="promos"><span>♜</span>Promos</button><button data-view="sell"><span>▣</span>Sell</button><button data-view="admin"><span>♛</span>Admin</button></nav>
+
+    <nav class="bottom-nav">
+      <button class="active" data-view="home"><span>⌂</span>Home</button>
+      <button data-view="categories"><span>▦</span>A–Z</button>
+      <button data-view="promos"><span>♜</span>Promos</button>
+      <button data-view="sell"><span>▣</span>Sell</button>
+      <button data-view="admin"><span>♛</span>Admin</button>
+    </nav>
+
   </div>
+
   <div id="modalRoot"></div>
+
+  <!-- NEXORA main application -->
   <script src="app.js"></script>
+
+  <!-- Seller-wise WhatsApp ordering -->
+  <script src="nexora-seller-whatsapp.js"></script>
+
 </body>
-</html>
+  </html>
+  
