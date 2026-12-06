@@ -1,5 +1,5 @@
 (() => {
-  'use strict';
+ 'use strict';
   const $ = s => document.querySelector(s);
   const $$ = s => [...document.querySelectorAll(s)];
   const KEY = 'nexora_premium_v1';
