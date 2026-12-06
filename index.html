@@ -40,7 +40,7 @@
     }
 
     .vibrant-glass {
-      background: rgba(20, 15, 42, 0.85);
+      background: rgba(20, 15, 42, 0.88);
       backdrop-filter: blur(16px);
       border-bottom: 1px solid rgba(255, 209, 102, 0.25);
     }
@@ -62,12 +62,11 @@
       font-weight: 700;
     }
 
-    /* 5-Second Animated Splash Screen */
     @keyframes introFloat {
-      0% { opacity: 0; transform: scale(0.84) translateY(16px); }
-      25% { opacity: 1; transform: scale(1.04) translateY(0); }
-      80% { opacity: 1; transform: scale(1) translateY(0); }
-      100% { opacity: 0; transform: scale(1.06) translateY(-10px); }
+      0% { opacity: 0; transform: scale(0.86) translateY(14px); }
+      20% { opacity: 1; transform: scale(1.03) translateY(0); }
+      82% { opacity: 1; transform: scale(1) translateY(0); }
+      100% { opacity: 0; transform: scale(1.05) translateY(-8px); }
     }
 
     @keyframes ringSpin {
@@ -83,7 +82,6 @@
       animation: ringSpin 4s linear infinite;
     }
 
-    /* Animated Smiley Greeting after Customer Review */
     @keyframes smileyPop {
       0%, 100% { transform: scale(1) rotate(0deg); }
       30% { transform: scale(1.22) rotate(-10deg); }
@@ -203,13 +201,11 @@
         </div>
       </div>
 
-      <!-- Shop Offer Banners (Enabled by Admin on Request) -->
       <div class="space-y-3">
         <h3 class="font-serif text-2xl text-royalGold">Shop Offer Banners</h3>
         <div id="shopOfferBannersContainer" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
       </div>
 
-      <!-- Separate Promo Sections: Hot Sale, Grab Now, Limited Stock -->
       <div class="space-y-7">
         <div class="space-y-3">
           <div class="flex items-center justify-between">
@@ -236,7 +232,6 @@
         </div>
       </div>
 
-      <!-- Main Shops, Items & Services -->
       <div class="space-y-3">
         <div class="flex items-center justify-between">
           <h3 class="font-serif text-2xl text-white">Shops, Items &amp; Services</h3>
@@ -353,4 +348,227 @@
         <div class="vibrant-card rounded-2xl p-4"><p class="text-[11px] text-white/60">Listings</p><p id="adminStatListings" class="text-2xl font-bold text-royalGold">0</p></div>
         <div class="vibrant-card rounded-2xl p-4"><p class="text-[11px] text-white/60">Pending</p><p id="adminStatPending" class="text-2xl font-bold text-royalMagenta">0</p></div>
         <div class="vibrant-card rounded-2xl p-4"><p class="text-[11px] text-white/60">Cats / Subs</p><p id="adminStatCategories" class="text-2xl font-bold text-royalCyan">0</p></div>
- 
+        <div class="vibrant-card rounded-2xl p-4"><p class="text-[11px] text-white/60">Suggestions</p><p id="adminStatSuggestions" class="text-2xl font-bold text-white">0</p></div>
+      </div>
+
+      <div class="vibrant-card rounded-3xl p-5 space-y-3">
+        <h3 class="font-serif text-xl text-white">Enable / Disable Promo Sections</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <label class="flex items-center justify-between p-3 rounded-2xl bg-royalInk border border-royalGold/20 text-xs">
+            <span>Hot Sale</span>
+            <input id="toggleHotSale" type="checkbox" onchange="togglePromoSection('hotSale', this.checked)" class="accent-[#ffd166]" />
+          </label>
+          <label class="flex items-center justify-between p-3 rounded-2xl bg-royalInk border border-royalGold/20 text-xs">
+            <span>Grab Now</span>
+            <input id="toggleGrabNow" type="checkbox" onchange="togglePromoSection('grabNow', this.checked)" class="accent-[#ffd166]" />
+          </label>
+          <label class="flex items-center justify-between p-3 rounded-2xl bg-royalInk border border-royalGold/20 text-xs">
+            <span>Limited Stock</span>
+            <input id="toggleLimitedStock" type="checkbox" onchange="togglePromoSection('limitedStock', this.checked)" class="accent-[#ffd166]" />
+          </label>
+        </div>
+      </div>
+
+      <div class="vibrant-card rounded-3xl p-5 space-y-3">
+        <h3 class="font-serif text-xl text-white">Approve / Reject Pending Requests</h3>
+        <div id="adminPendingRequestsList" class="space-y-2.5"></div>
+      </div>
+
+      <div class="vibrant-card rounded-3xl p-5 space-y-3">
+        <h3 class="font-serif text-xl text-white">Add Unlimited Categories &amp; Subcategories</h3>
+        <form onsubmit="adminAddCategoryOrSubcategory(event)" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <input id="adminNewCategoryName" type="text" required placeholder="Category Name" class="bg-royalInk border border-royalGold/30 rounded-xl px-3 py-2 text-xs text-white" />
+          <input id="adminNewSubcategoriesInput" type="text" required placeholder="Subcategories (comma separated)" class="bg-royalInk border border-royalGold/30 rounded-xl px-3 py-2 text-xs text-white" />
+          <button type="submit" class="vibrant-cta rounded-xl px-4 py-2 text-xs">Add Category / Subs</button>
+        </form>
+        <div id="adminCategoriesSummary" class="flex flex-wrap gap-2"></div>
+      </div>
+
+      <div class="vibrant-card rounded-3xl p-5 space-y-3">
+        <h3 class="font-serif text-xl text-white">Edit Ratings (0.0–5.0), Count, Badges, Photos &amp; Seller Details</h3>
+        <div id="adminListingsManager" class="space-y-3"></div>
+      </div>
+
+      <div class="vibrant-card rounded-3xl p-5 space-y-3">
+        <h3 class="font-serif text-xl text-white">Customer &amp; Seller Suggestions</h3>
+        <div id="adminSuggestionsList" class="space-y-2"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- MOBILE BOTTOM NAV -->
+  <nav class="lg:hidden fixed bottom-0 inset-x-0 z-30 vibrant-glass border-t border-royalGold/25">
+    <div class="grid grid-cols-5 py-2 text-[11px]">
+      <button type="button" onclick="switchView('home')" class="text-white/85">Home</button>
+      <button type="button" onclick="switchView('catalog')" class="text-white/85">A–Z</button>
+      <button type="button" onclick="switchView('promos')" class="text-white/85">Specials</button>
+      <button type="button" onclick="switchView('sell')" class="text-white/85">Sell</button>
+      <button type="button" onclick="switchView('admin')" class="text-royalGold font-bold">Admin</button>
+    </div>
+  </nav>
+
+  <!-- DETAIL & REVIEWS MODAL WITH ANIMATED SMILEY GREETING -->
+  <div id="detailModal" class="hidden fixed inset-0 z-50 modal-bg flex items-center justify-center p-4 overflow-y-auto">
+    <div class="vibrant-card rounded-3xl max-w-2xl w-full p-6 space-y-5 my-8">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <span id="detailBadgeRow" class="text-xs text-royalGold"></span>
+          <h3 id="detailTitle" class="font-serif text-2xl sm:text-3xl text-white mt-1"></h3>
+          <p id="detailLocationMeta" class="text-xs text-white/65 mt-0.5"></p>
+        </div>
+        <button type="button" onclick="closeModal('detailModal')" class="px-3 py-1 rounded-full border border-white/25 text-xs">Close</button>
+      </div>
+
+      <img id="detailImage" src="" alt="" class="w-full h-56 object-cover rounded-2xl border border-royalGold/25" />
+      <p id="detailDescription" class="text-xs sm:text-sm text-white/85"></p>
+
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-white/10">
+        <span id="detailPrice" class="text-lg font-bold text-royalGold"></span>
+        <div class="flex gap-2">
+          <button id="detailAddCartBtn" type="button" class="px-4 py-2 rounded-full border border-royalGold text-xs text-royalGold">Add to Bag</button>
+          <a id="detailWhatsappBtn" href="#" target="_blank" rel="noopener noreferrer" class="vibrant-cta px-4 py-2 rounded-full text-xs">Order WhatsApp</a>
+        </div>
+      </div>
+
+      <div id="reviewSmileyGreeting" class="hidden rounded-2xl bg-gradient-to-r from-royalMagenta/25 via-royalGold/25 to-royalCyan/25 border border-royalGold p-4 flex items-center gap-3.5">
+        <div class="smiley-anim w-12 h-12 rounded-full bg-royalGold text-royalInk text-2xl font-bold shrink-0">😊</div>
+        <div>
+          <p class="font-serif text-xl text-royalGold font-bold">Thank You for Your Review!</p>
+          <p class="text-xs text-white/90">We appreciate your voice on NEXORA. Have a wonderful day ahead!</p>
+        </div>
+      </div>
+
+      <div id="detailReviewsList" class="space-y-2 pt-2 border-t border-white/10"></div>
+
+      <form id="customerReviewForm" onsubmit="submitCustomerReview(event)" class="space-y-2.5 pt-2 border-t border-white/10">
+        <p class="text-xs font-semibold text-royalGold">Post a Customer Review</p>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+          <input id="reviewerName" type="text" required placeholder="Your Name" class="bg-royalInk border border-royalGold/30 rounded-xl px-3 py-2 text-xs text-white" />
+          <select id="reviewerRating" class="bg-royalInk border border-royalGold/30 rounded-xl px-3 py-2 text-xs text-white">
+            <option value="5.0">5.0 ★</option>
+            <option value="4.0">4.0 ★</option>
+            <option value="3.0">3.0 ★</option>
+            <option value="2.0">2.0 ★</option>
+            <option value="1.0">1.0 ★</option>
+          </select>
+          <button type="submit" class="vibrant-cta rounded-xl px-4 py-2 text-xs">Submit Review</button>
+        </div>
+        <textarea id="reviewerComment" rows="2" required placeholder="Write your review..." class="w-full bg-royalInk border border-royalGold/30 rounded-xl px-3 py-2 text-xs text-white"></textarea>
+      </form>
+    </div>
+  </div>
+
+  <!-- PHOTO CROP MODAL -->
+  <div id="cropModal" class="hidden fixed inset-0 z-50 modal-bg flex items-center justify-center p-4">
+    <div class="vibrant-card rounded-3xl max-w-md w-full p-5 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-serif text-2xl text-royalGold">Crop Photo</h3>
+        <button type="button" onclick="closeModal('cropModal')" class="text-xs text-white/70">Close</button>
+      </div>
+      <div class="bg-royalInk rounded-2xl p-2 flex justify-center">
+        <canvas id="cropCanvas" width="300" height="220" class="rounded-xl max-w-full"></canvas>
+      </div>
+      <div>
+        <label class="text-xs text-royalGold">Zoom</label>
+        <input id="cropZoomRange" type="range" min="1" max="2.5" step="0.05" value="1" oninput="drawCropCanvas()" class="w-full accent-[#ffd166]" />
+      </div>
+      <button type="button" onclick="applyCroppedPhoto()" class="vibrant-cta w-full py-2.5 rounded-full text-xs uppercase tracking-wider">Save Cropped Photo</button>
+    </div>
+  </div>
+
+  <!-- CATEGORY REQUEST MODAL -->
+  <div id="categoryRequestModal" class="hidden fixed inset-0 z-50 modal-bg flex items-center justify-center p-4">
+    <div class="vibrant-card rounded-3xl max-w-md w-full p-5 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-serif text-2xl text-royalGold">Request Category / Subcategory</h3>
+        <button type="button" onclick="closeModal('categoryRequestModal')" class="text-xs text-white/70">Close</button>
+      </div>
+      <form onsubmit="submitCategoryRequest(event)" class="space-y-3">
+        <input id="reqCategoryName" type="text" required placeholder="Category Name" class="w-full bg-royalInk border border-royalGold/30 rounded-xl px-3 py-2 text-xs text-white" />
+        <input id="reqSubcategoryName" type="text" required placeholder="Subcategory Name" class="w-full bg-royalInk border border-royalGold/30 rounded-xl px-3 py-2 text-xs text-white" />
+        <button type="submit" class="vibrant-cta w-full py-2.5 rounded-full text-xs">Send Request</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- BROADCAST MODAL -->
+  <div id="broadcastModal" class="hidden fixed inset-0 z-50 modal-bg flex items-center justify-center p-4">
+    <div class="vibrant-card rounded-3xl max-w-md w-full p-5 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-serif text-2xl text-royalGold">Broadcast Session</h3>
+        <button type="button" onclick="closeModal('broadcastModal')" class="text-xs text-white/70">Close</button>
+      </div>
+      <div id="broadcastHistoryList" class="space-y-2 max-h-44 overflow-y-auto"></div>
+      <form onsubmit="publishBroadcast(event)" class="space-y-2.5 pt-2 border-t border-white/10">
+        <textarea id="broadcastInput" rows="2" required placeholder="Type broadcast message..." class="w-full bg-royalInk border border-royalGold/30 rounded-xl px-3 py-2 text-xs text-white"></textarea>
+        <button type="submit" class="vibrant-cta w-full py-2 rounded-full text-xs">Publish Broadcast</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- SUGGESTION MODAL -->
+  <div id="suggestionModal" class="hidden fixed inset-0 z-50 modal-bg flex items-center justify-center p-4">
+    <div class="vibrant-card rounded-3xl max-w-md w-full p-5 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-serif text-2xl text-royalGold">Suggestion Box</h3>
+        <button type="button" onclick="closeModal('suggestionModal')" class="text-xs text-white/70">Close</button>
+      </div>
+      <form onsubmit="submitSuggestion(event)" class="space-y-3">
+        <select id="suggestionRole" class="w-full bg-royalInk border border-royalGold/30 rounded-xl px-3 py-2 text-xs text-white">
+          <option value="Customer">Customer</option>
+          <option value="Seller">Seller</option>
+        </select>
+        <input id="suggestionAuthor" type="text" required placeholder="Your Name" class="w-full bg-royalInk border border-royalGold/30 rounded-xl px-3 py-2 text-xs text-white" />
+        <textarea id="suggestionText" rows="3" required placeholder="Your suggestion..." class="w-full bg-royalInk border border-royalGold/30 rounded-xl px-3 py-2 text-xs text-white"></textarea>
+        <button type="submit" class="vibrant-cta w-full py-2.5 rounded-full text-xs">Submit Suggestion</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- BAG MODAL -->
+  <div id="cartModal" class="hidden fixed inset-0 z-50 modal-bg flex items-center justify-center p-4">
+    <div class="vibrant-card rounded-3xl max-w-md w-full p-5 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-serif text-2xl text-royalGold">Shopping Bag</h3>
+        <button type="button" onclick="closeModal('cartModal')" class="text-xs text-white/70">Close</button>
+      </div>
+      <div id="cartItemsContainer" class="space-y-2 max-h-56 overflow-y-auto"></div>
+      <div class="flex justify-between pt-2 border-t border-white/10 text-sm">
+        <span>Total</span>
+        <span id="cartTotalAmount" class="font-bold text-royalGold">₹0</span>
+      </div>
+      <button type="button" onclick="checkoutViaWhatsApp()" class="vibrant-cta w-full py-2.5 rounded-full text-xs uppercase tracking-wider">Order on WhatsApp</button>
+    </div>
+  </div>
+
+  <!-- AUTH MODAL -->
+  <div id="authModal" class="hidden fixed inset-0 z-50 modal-bg flex items-center justify-center p-4">
+    <div class="vibrant-card rounded-3xl max-w-md w-full p-5 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-serif text-2xl text-royalGold">Sign In</h3>
+        <button type="button" onclick="closeModal('authModal')" class="text-xs text-white/70">Close</button>
+      </div>
+      <p class="text-xs text-white/70">Guest visitors can browse and order on WhatsApp without logging in.</p>
+      <form onsubmit="handleDemoAuth(event)" class="space-y-3">
+        <input id="authEmail" type="email" required placeholder="Email" class="w-full bg-royalInk border border-royalGold/30 rounded-xl px-3 py-2 text-xs text-white" />
+        <input id="authPassword" type="password" required placeholder="Password" class="w-full bg-royalInk border border-royalGold/30 rounded-xl px-3 py-2 text-xs text-white" />
+        <button type="submit" class="vibrant-cta w-full py-2.5 rounded-full text-xs">Continue</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    function dismissIntroSplash() {
+      const el = document.getElementById("introSplash");
+      if (el) el.remove();
+      const home = document.getElementById("view-home");
+      if (home) home.classList.remove("hidden");
+    }
+    setTimeout(dismissIntroSplash, 5000);
+  </script>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
+
