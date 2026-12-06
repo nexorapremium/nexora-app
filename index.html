@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>NEXORA — Ultra Luxury All-India Marketplace</title>
+  <title>NEXORA — Solid Luxury All-India Marketplace</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -18,14 +18,15 @@
             sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
           },
           colors: {
-            royalBase: '#121829',
-            royalSurface: '#1B243B',
-            royalCard: '#222D4A',
-            amberLux: '#F59E0B',
-            coralLux: '#F97316',
-            emeraldLux: '#10B981',
-            indigoLux: '#6366F1',
-            roseLux: '#EC4899',
+            solidCanvas: '#FFFDF9',
+            solidSurface: '#FFFFFF',
+            solidSoft: '#F3F4F6',
+            solidPrimary: '#1E3A8A',
+            solidAccent: '#D97706',
+            solidEmerald: '#047857',
+            solidRose: '#BE123C',
+            solidInk: '#111827',
+            solidMuted: '#4B5563',
           },
         },
       },
@@ -33,171 +34,177 @@
   </script>
 
   <style>
+    /* Strict Solid Single-Tone Colors (No Double-Shade Gradients, No Black) */
     body {
-      background:
-        radial-gradient(circle at 12% 8%, rgba(245, 158, 11, 0.16), transparent 36%),
-        radial-gradient(circle at 88% 12%, rgba(16, 185, 129, 0.14), transparent 38%),
-        radial-gradient(circle at 50% 85%, rgba(99, 102, 241, 0.14), transparent 42%),
-        #121829;
-      color: #F8FAFC;
+      background-color: #FFFDF9;
+      color: #111827;
       font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
     }
 
-    .glass-bar {
-      background: rgba(18, 24, 41, 0.92);
-      backdrop-filter: blur(14px);
-      border-color: rgba(245, 158, 11, 0.28);
+    .solid-card {
+      background-color: #FFFFFF;
+      border: 1px solid #E5E7EB;
+      box-shadow: 0 6px 20px rgba(30, 58, 138, 0.06);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
-    .lux-card {
-      background: linear-gradient(165deg, rgba(34, 45, 74, 0.96) 0%, rgba(23, 31, 53, 0.98) 100%);
-      border: 1px solid rgba(245, 158, 11, 0.25);
-      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
-    }
-
-    .lux-card:hover {
+    .solid-card:hover {
       transform: translateY(-2px);
-      border-color: #F59E0B;
-      box-shadow: 0 14px 30px -12px rgba(245, 158, 11, 0.22);
+      border-color: #D97706;
+      box-shadow: 0 12px 26px rgba(30, 58, 138, 0.11);
     }
 
-    .cta-amber {
-      background: linear-gradient(135deg, #FBBF24 0%, #F97316 100%);
-      color: #111827;
+    .btn-primary-solid {
+      background-color: #1E3A8A;
+      color: #FFFFFF;
       font-weight: 700;
     }
 
-    .cta-emerald {
-      background: linear-gradient(135deg, #34D399 0%, #059669 100%);
-      color: #06281E;
+    .btn-primary-solid:hover {
+      background-color: #172E6E;
+    }
+
+    .btn-accent-solid {
+      background-color: #D97706;
+      color: #FFFFFF;
       font-weight: 700;
     }
 
-    @keyframes splashPulse {
-      0% { opacity: 0; transform: scale(0.86); }
-      18% { opacity: 1; transform: scale(1.03); }
-      82% { opacity: 1; transform: scale(1); }
-      100% { opacity: 0; transform: scale(1.05); }
+    .btn-accent-solid:hover {
+      background-color: #B45309;
     }
 
-    @keyframes orbitSpin {
+    .btn-emerald-solid {
+      background-color: #047857;
+      color: #FFFFFF;
+      font-weight: 700;
+    }
+
+    @keyframes splashElegant5s {
+      0% { opacity: 0; transform: scale(0.88); }
+      15% { opacity: 1; transform: scale(1.02); }
+      85% { opacity: 1; transform: scale(1); }
+      100% { opacity: 0; transform: scale(1.04); }
+    }
+
+    @keyframes slowSpin {
       from { transform: rotate(0deg); }
       to { transform: rotate(360deg); }
     }
 
-    .splash-motion {
-      animation: splashPulse 5s ease-in-out forwards;
+    .splash-5s {
+      animation: splashElegant5s 5s ease-in-out forwards;
     }
 
-    .orbit-ring {
-      animation: orbitSpin 3.6s linear infinite;
+    .spin-ring {
+      animation: slowSpin 4s linear infinite;
     }
 
-    @keyframes smileyJump {
+    @keyframes smileyBounce {
       0%, 100% { transform: scale(1) rotate(0deg); }
-      30% { transform: scale(1.24) rotate(-10deg); }
-      65% { transform: scale(1.26) rotate(10deg); }
+      35% { transform: scale(1.22) rotate(-8deg); }
+      70% { transform: scale(1.25) rotate(8deg); }
     }
 
-    .smiley-bounce {
+    .smiley-anim {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      animation: smileyJump 1.2s ease-in-out infinite;
+      animation: smileyBounce 1.2s ease-in-out infinite;
     }
 
-    .modal-overlay {
-      background: rgba(9, 13, 24, 0.84);
-      backdrop-filter: blur(8px);
+    .modal-backdrop {
+      background-color: rgba(17, 24, 39, 0.65);
+      backdrop-filter: blur(4px);
     }
   </style>
 </head>
 <body class="min-h-screen pb-28 lg:pb-12">
 
-  <!-- 5-SECOND ANIMATED INTRO SPLASH SCREEN -->
-  <div id="introSplash" class="fixed inset-0 z-50 flex items-center justify-center bg-gradient-to-br from-[#1A2542] via-[#121829] to-[#23193B] px-6">
-    <div class="splash-motion text-center space-y-4 max-w-md">
+  <!-- 5-SECOND ANIMATED SPLASH SCREEN (SOLID ROYAL INDIGO THEME) -->
+  <div id="introSplash" class="fixed inset-0 z-50 flex items-center justify-center bg-[#1E3A8A] px-6">
+    <div class="splash-5s text-center space-y-4 max-w-md">
       <div class="relative mx-auto w-24 h-24 flex items-center justify-center">
-        <div class="orbit-ring absolute inset-0 rounded-full border-2 border-dashed border-amberLux"></div>
-        <div class="w-20 h-20 rounded-full bg-gradient-to-tr from-amberLux via-coralLux to-emeraldLux flex items-center justify-center shadow-xl">
-          <span class="font-serif text-4xl font-bold text-slate-950">N</span>
+        <div class="spin-ring absolute inset-0 rounded-full border-2 border-dashed border-[#FBBF24]"></div>
+        <div class="w-20 h-20 rounded-full bg-[#D97706] flex items-center justify-center shadow-lg">
+          <span class="font-serif text-4xl font-bold text-white">N</span>
         </div>
       </div>
-      <h1 class="font-serif text-4xl sm:text-5xl tracking-[0.2em] text-amberLux font-bold">NEXORA</h1>
-      <p class="text-xs sm:text-sm uppercase tracking-[0.22em] text-emeraldLux font-semibold">
-        Ultra Luxury • All-India Shops, Items &amp; Services
+      <h1 class="font-serif text-5xl tracking-[0.2em] text-white font-bold">NEXORA</h1>
+      <p class="text-xs sm:text-sm uppercase tracking-[0.22em] text-[#FDE68A] font-semibold">
+        All-India Shops, Items &amp; Services
       </p>
-      <button type="button" onclick="dismissIntroSplash()" class="mt-2 px-5 py-2 rounded-full bg-royalCard border border-amberLux/50 text-xs font-semibold text-amberLux">
+      <button type="button" onclick="dismissIntroSplash()" class="mt-2 px-5 py-2 rounded-full bg-white text-[#1E3A8A] text-xs font-bold">
         Skip Intro
       </button>
     </div>
   </div>
 
-  <!-- LIVE ADMIN BROADCAST BAR -->
-  <div class="bg-gradient-to-r from-amberLux/20 via-coralLux/20 to-emeraldLux/20 border-b border-amberLux/35 px-4 py-2 text-xs flex items-center justify-between gap-2">
+  <!-- BROADCAST BAR -->
+  <div class="bg-[#1E3A8A] text-white px-4 py-2 text-xs flex items-center justify-between gap-2">
     <div class="flex items-center gap-2 min-w-0">
-      <span class="px-2.5 py-0.5 rounded-full bg-amberLux text-slate-950 font-extrabold text-[10px] uppercase shrink-0">Broadcast</span>
-      <p id="broadcastBannerText" class="truncate text-white font-medium">
-        NEXORA All-India Luxury Directory — 0.0 Transparent Ratings, Verified Badges &amp; Direct Ordering.
+      <span class="px-2.5 py-0.5 rounded-full bg-[#D97706] text-white font-bold text-[10px] uppercase shrink-0">Live</span>
+      <p id="broadcastBannerText" class="truncate font-medium">
+        Welcome to NEXORA — All-India Shops, Items &amp; Services with 0.0 Start Ratings &amp; Verified Badges.
       </p>
     </div>
-    <button type="button" onclick="openModal('broadcastModal')" class="text-amberLux font-semibold underline shrink-0">Session</button>
+    <button type="button" onclick="openModal('broadcastModal')" class="text-[#FDE68A] font-bold underline shrink-0">Broadcasts</button>
   </div>
 
-  <!-- TOP HEADER -->
-  <header class="sticky top-0 z-30 glass-bar border-b">
+  <!-- HEADER -->
+  <header class="sticky top-0 z-30 bg-white border-b border-gray-200 shadow-sm">
     <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3 flex items-center justify-between gap-2">
       <button type="button" onclick="switchView('home')" class="flex items-center gap-2.5 text-left shrink-0">
-        <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-amberLux to-coralLux flex items-center justify-center text-slate-950 font-serif text-2xl font-bold">
+        <div class="w-10 h-10 rounded-full bg-[#1E3A8A] flex items-center justify-center text-white font-serif text-2xl font-bold">
           N
         </div>
         <div>
-          <span class="font-serif text-xl sm:text-2xl tracking-[0.16em] text-amberLux font-bold block leading-none">NEXORA</span>
-          <span class="text-[10px] text-emeraldLux font-semibold tracking-wider uppercase">All-India Edit</span>
+          <span class="font-serif text-xl sm:text-2xl tracking-[0.16em] text-[#1E3A8A] font-bold block leading-none">NEXORA</span>
+          <span class="text-[10px] text-[#D97706] font-bold tracking-wider uppercase">All-India Edit</span>
         </div>
       </button>
 
-      <nav class="hidden lg:flex items-center gap-6 text-xs font-semibold uppercase tracking-wider text-slate-200">
-        <button type="button" onclick="switchView('home')" class="hover:text-amberLux">Home</button>
-        <button type="button" onclick="switchView('catalog')" class="hover:text-amberLux">A–Z Categories</button>
-        <button type="button" onclick="switchView('promos')" class="hover:text-amberLux">Promos</button>
-        <button type="button" onclick="switchView('sell')" class="hover:text-amberLux">Seller Request</button>
-        <button type="button" onclick="switchView('admin')" class="text-amberLux hover:underline">Admin</button>
+      <nav class="hidden lg:flex items-center gap-6 text-xs font-bold uppercase tracking-wider text-gray-700">
+        <button type="button" onclick="switchView('home')" class="hover:text-[#1E3A8A]">Home</button>
+        <button type="button" onclick="switchView('catalog')" class="hover:text-[#1E3A8A]">A–Z Categories</button>
+        <button type="button" onclick="switchView('promos')" class="hover:text-[#1E3A8A]">Specials</button>
+        <button type="button" onclick="switchView('sell')" class="hover:text-[#1E3A8A]">Seller Request</button>
+        <button type="button" onclick="switchView('admin')" class="text-[#D97706] hover:underline">Admin Suite</button>
       </nav>
 
       <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-        <button type="button" onclick="openModal('suggestionModal')" class="px-2.5 py-1.5 rounded-full bg-royalCard border border-emeraldLux/50 text-[11px] sm:text-xs font-semibold text-emeraldLux">
+        <button type="button" onclick="openModal('suggestionModal')" class="px-2.5 py-1.5 rounded-full bg-[#F3F4F6] border border-gray-300 text-[11px] sm:text-xs font-bold text-[#1E3A8A]">
           Suggest
         </button>
-        <button type="button" onclick="openModal('cartModal')" class="px-2.5 py-1.5 rounded-full bg-royalCard border border-amberLux/50 text-[11px] sm:text-xs font-semibold text-amberLux">
+        <button type="button" onclick="openModal('cartModal')" class="px-2.5 py-1.5 rounded-full bg-[#FEF3C7] border border-[#D97706] text-[11px] sm:text-xs font-bold text-[#92400E]">
           Bag (<span id="cartCountBadge">0</span>)
         </button>
-        <button id="authActionBtn" type="button" onclick="openModal('authModal')" class="cta-amber px-3 py-1.5 rounded-full text-[11px] sm:text-xs">
+        <button id="authActionBtn" type="button" onclick="openModal('authModal')" class="btn-primary-solid px-3 py-1.5 rounded-full text-[11px] sm:text-xs">
           Login
         </button>
       </div>
     </div>
 
     <!-- ALL-INDIA STATE -> DISTRICT -> AREA + SEARCH BAR -->
-    <div class="bg-royalSurface/95 border-t border-white/10 px-3 sm:px-6 py-2.5">
+    <div class="bg-[#F3F4F6] border-t border-gray-200 px-3 sm:px-6 py-2.5">
       <div class="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-4 gap-2">
         <div>
-          <label for="filterState" class="block text-[10px] uppercase tracking-wider text-amberLux font-semibold mb-0.5">State / UT</label>
-          <select id="filterState" onchange="onFilterStateChange()" class="w-full bg-royalBase border border-amberLux/35 rounded-xl px-3 py-2 text-xs text-white font-medium"></select>
+          <label for="filterState" class="block text-[10px] uppercase tracking-wider text-[#1E3A8A] font-bold mb-0.5">State / UT</label>
+          <select id="filterState" onchange="onFilterStateChange()" class="w-full bg-white border border-gray-300 rounded-xl px-3 py-2 text-xs text-gray-900 font-medium"></select>
         </div>
         <div>
-          <label for="filterDistrict" class="block text-[10px] uppercase tracking-wider text-emeraldLux font-semibold mb-0.5">District</label>
-          <select id="filterDistrict" onchange="onFilterDistrictChange()" class="w-full bg-royalBase border border-emeraldLux/35 rounded-xl px-3 py-2 text-xs text-white font-medium"></select>
+          <label for="filterDistrict" class="block text-[10px] uppercase tracking-wider text-[#047857] font-bold mb-0.5">District</label>
+          <select id="filterDistrict" onchange="onFilterDistrictChange()" class="w-full bg-white border border-gray-300 rounded-xl px-3 py-2 text-xs text-gray-900 font-medium"></select>
         </div>
         <div>
-          <label for="filterArea" class="block text-[10px] uppercase tracking-wider text-indigo-300 font-semibold mb-0.5">Area / Locality</label>
-          <select id="filterArea" onchange="renderListings()" class="w-full bg-royalBase border border-indigo-400/35 rounded-xl px-3 py-2 text-xs text-white font-medium"></select>
+          <label for="filterArea" class="block text-[10px] uppercase tracking-wider text-[#B45309] font-bold mb-0.5">Area / Locality</label>
+          <select id="filterArea" onchange="renderListings()" class="w-full bg-white border border-gray-300 rounded-xl px-3 py-2 text-xs text-gray-900 font-medium"></select>
         </div>
         <div>
-          <label for="searchInput" class="block text-[10px] uppercase tracking-wider text-slate-300 font-semibold mb-0.5">Search</label>
+          <label for="searchInput" class="block text-[10px] uppercase tracking-wider text-gray-600 font-bold mb-0.5">Search</label>
           <div class="flex gap-1.5">
-            <input id="searchInput" type="search" oninput="renderListings()" placeholder="Shop, item, service..." class="w-full bg-royalBase border border-white/20 rounded-xl px-3 py-2 text-xs text-white" />
-            <button type="button" onclick="resetLocationFilters()" class="px-3 py-2 rounded-xl bg-royalCard border border-amberLux/40 text-xs font-semibold text-amberLux shrink-0">
+            <input id="searchInput" type="search" oninput="renderListings()" placeholder="Shop, item, service..." class="w-full bg-white border border-gray-300 rounded-xl px-3 py-2 text-xs text-gray-900" />
+            <button type="button" onclick="resetLocationFilters()" class="px-3 py-2 rounded-xl bg-white border border-[#1E3A8A] text-xs font-bold text-[#1E3A8A] shrink-0">
               Reset
             </button>
           </div>
@@ -209,24 +216,23 @@
   <!-- MAIN CONTENT -->
   <main class="max-w-7xl mx-auto px-3 sm:px-6 pt-6 space-y-10">
 
-    <!-- VIEW 1: HOME SHOWCASE -->
+    <!-- VIEW 1: HOME -->
     <section id="view-home" class="space-y-10">
-      <!-- Hero Banner -->
-      <div class="lux-card rounded-3xl p-6 sm:p-9 bg-gradient-to-r from-amberLux/15 via-royalCard to-emeraldLux/15">
-        <span class="inline-block px-3 py-1 rounded-full bg-amberLux/20 border border-amberLux/40 text-[11px] font-bold uppercase tracking-widest text-amberLux">
+      <div class="solid-card rounded-3xl p-6 sm:p-9 bg-[#FFFFFF]">
+        <span class="inline-block px-3 py-1 rounded-full bg-[#FEF3C7] text-[#92400E] text-[11px] font-extrabold uppercase tracking-wider">
           All-India Luxury Marketplace
         </span>
-        <h2 class="font-serif text-3xl sm:text-5xl text-white font-bold mt-3 leading-tight">
-          Trusted Shops, Bespoke Items &amp; Services Across Every State, District &amp; Area.
+        <h2 class="font-serif text-3xl sm:text-5xl text-[#1E3A8A] font-bold mt-3 leading-tight">
+          Trusted Shops, Items &amp; Services Across Every State, District &amp; Area.
         </h2>
-        <p class="text-xs sm:text-sm text-slate-200 mt-2.5 max-w-2xl leading-relaxed">
-          Every listing starts at a <strong class="text-amberLux">0.0</strong> rating. Admin can edit ratings &amp; review counts anytime, approve paid Verified badges, enable requested promo sections, and manage all categories &amp; subcategories.
+        <p class="text-xs sm:text-sm text-gray-700 mt-2.5 max-w-2xl leading-relaxed">
+          Every listing begins at a <strong class="text-[#D97706]">0.0</strong> rating. Admin can edit ratings &amp; review counts anytime, add/edit/remove customer reviews, approve paid Verified badges, enable requested promo sections, and manage unlimited categories &amp; subcategories.
         </p>
         <div class="flex flex-wrap gap-3 mt-5">
-          <button type="button" onclick="switchView('catalog')" class="cta-amber px-5 py-2.5 rounded-full text-xs uppercase tracking-wider">
+          <button type="button" onclick="switchView('catalog')" class="btn-primary-solid px-5 py-2.5 rounded-full text-xs uppercase tracking-wider">
             A–Z Categories &amp; Subcategories
           </button>
-          <button type="button" onclick="switchView('sell')" class="cta-emerald px-5 py-2.5 rounded-full text-xs uppercase tracking-wider">
+          <button type="button" onclick="switchView('sell')" class="btn-accent-solid px-5 py-2.5 rounded-full text-xs uppercase tracking-wider">
             Seller / Banner Request
           </button>
         </div>
@@ -234,9 +240,9 @@
 
       <!-- Shop Offer Banners -->
       <div class="space-y-3">
-        <div class="flex items-center justify-between">
-          <h3 class="font-serif text-2xl sm:text-3xl text-amberLux font-bold">Shop Offer Banners</h3>
-          <span class="text-[11px] text-slate-300">Admin enabled upon request</span>
+        <div class="flex items-center justify-between border-b border-gray-200 pb-2">
+          <h3 class="font-serif text-2xl sm:text-3xl text-[#1E3A8A] font-bold">Shop Offer Banners</h3>
+          <span class="text-[11px] text-gray-600 font-semibold">Enabled by Admin on request</span>
         </div>
         <div id="shopOfferBannersContainer" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
       </div>
@@ -244,25 +250,25 @@
       <!-- Separate Promo Sections -->
       <div class="space-y-7">
         <div class="space-y-3">
-          <div class="flex items-center justify-between border-b border-white/10 pb-2">
-            <h3 class="font-serif text-2xl text-coralLux font-bold">Hot Sale</h3>
-            <span id="hotSaleStatusBadge" class="text-[11px] px-3 py-1 rounded-full font-semibold"></span>
+          <div class="flex items-center justify-between border-b border-gray-200 pb-2">
+            <h3 class="font-serif text-2xl text-[#BE123C] font-bold">Hot Sale</h3>
+            <span id="hotSaleStatusBadge" class="text-[11px] px-3 py-1 rounded-full font-bold"></span>
           </div>
           <div id="hotSaleGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
         </div>
 
         <div class="space-y-3">
-          <div class="flex items-center justify-between border-b border-white/10 pb-2">
-            <h3 class="font-serif text-2xl text-amberLux font-bold">Grab Now</h3>
-            <span id="grabNowStatusBadge" class="text-[11px] px-3 py-1 rounded-full font-semibold"></span>
+          <div class="flex items-center justify-between border-b border-gray-200 pb-2">
+            <h3 class="font-serif text-2xl text-[#B45309] font-bold">Grab Now</h3>
+            <span id="grabNowStatusBadge" class="text-[11px] px-3 py-1 rounded-full font-bold"></span>
           </div>
           <div id="grabNowGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
         </div>
 
         <div class="space-y-3">
-          <div class="flex items-center justify-between border-b border-white/10 pb-2">
-            <h3 class="font-serif text-2xl text-emeraldLux font-bold">Limited Stock</h3>
-            <span id="limitedStockStatusBadge" class="text-[11px] px-3 py-1 rounded-full font-semibold"></span>
+          <div class="flex items-center justify-between border-b border-gray-200 pb-2">
+            <h3 class="font-serif text-2xl text-[#047857] font-bold">Limited Stock</h3>
+            <span id="limitedStockStatusBadge" class="text-[11px] px-3 py-1 rounded-full font-bold"></span>
           </div>
           <div id="limitedStockGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
         </div>
@@ -270,9 +276,9 @@
 
       <!-- Main Listings -->
       <div class="space-y-3">
-        <div class="flex items-center justify-between border-b border-white/10 pb-2">
-          <h3 class="font-serif text-2xl sm:text-3xl text-white font-bold">Shops, Items &amp; Services</h3>
-          <span id="listingCountLabel" class="text-xs text-amberLux font-semibold"></span>
+        <div class="flex items-center justify-between border-b border-gray-200 pb-2">
+          <h3 class="font-serif text-2xl sm:text-3xl text-[#111827] font-bold">Shops, Items &amp; Services</h3>
+          <span id="listingCountLabel" class="text-xs text-[#1E3A8A] font-bold"></span>
         </div>
         <div id="mainListingsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
       </div>
@@ -282,10 +288,10 @@
     <section id="view-catalog" class="hidden space-y-6">
       <div class="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 class="font-serif text-3xl text-amberLux font-bold">A–Z Categories &amp; Subcategories</h2>
-          <p class="text-xs text-slate-300">Realistic photography for categories &amp; subcategories. Sellers can request missing categories/subcategories anytime.</p>
+          <h2 class="font-serif text-3xl text-[#1E3A8A] font-bold">A–Z Categories &amp; Subcategories</h2>
+          <p class="text-xs text-gray-600">Realistic photos for categories &amp; subcategories. Sellers can request missing categories or subcategories anytime.</p>
         </div>
-        <button type="button" onclick="openModal('categoryRequestModal')" class="cta-amber px-4 py-2.5 rounded-full text-xs">
+        <button type="button" onclick="openModal('categoryRequestModal')" class="btn-accent-solid px-4 py-2.5 rounded-full text-xs">
           + Request Category / Subcategory
         </button>
       </div>
@@ -296,13 +302,13 @@
 
     <!-- VIEW 3: PROMOS HUB -->
     <section id="view-promos" class="hidden space-y-5">
-      <h2 class="font-serif text-3xl text-amberLux font-bold">Promotional Sections &amp; Shop Banners</h2>
+      <h2 class="font-serif text-3xl text-[#1E3A8A] font-bold">Promotional Sections &amp; Shop Banners</h2>
       <div class="flex flex-wrap gap-2">
-        <button type="button" onclick="setPromoTab('all')" class="cta-amber px-4 py-2 rounded-full text-xs">All Enabled</button>
-        <button type="button" onclick="setPromoTab('hotSale')" class="px-4 py-2 rounded-full bg-royalCard border border-coralLux text-xs font-semibold text-coralLux">Hot Sale</button>
-        <button type="button" onclick="setPromoTab('grabNow')" class="px-4 py-2 rounded-full bg-royalCard border border-amberLux text-xs font-semibold text-amberLux">Grab Now</button>
-        <button type="button" onclick="setPromoTab('limitedStock')" class="px-4 py-2 rounded-full bg-royalCard border border-emeraldLux text-xs font-semibold text-emeraldLux">Limited Stock</button>
-        <button type="button" onclick="setPromoTab('banners')" class="px-4 py-2 rounded-full bg-royalCard border border-white/30 text-xs font-semibold text-white">Shop Offer Banners</button>
+        <button type="button" onclick="setPromoTab('all')" class="btn-primary-solid px-4 py-2 rounded-full text-xs">All Enabled</button>
+        <button type="button" onclick="setPromoTab('hotSale')" class="px-4 py-2 rounded-full bg-white border border-[#BE123C] text-xs font-bold text-[#BE123C]">Hot Sale</button>
+        <button type="button" onclick="setPromoTab('grabNow')" class="px-4 py-2 rounded-full bg-white border border-[#D97706] text-xs font-bold text-[#B45309]">Grab Now</button>
+        <button type="button" onclick="setPromoTab('limitedStock')" class="px-4 py-2 rounded-full bg-white border border-[#047857] text-xs font-bold text-[#047857]">Limited Stock</button>
+        <button type="button" onclick="setPromoTab('banners')" class="px-4 py-2 rounded-full bg-white border border-gray-300 text-xs font-bold text-gray-800">Shop Offer Banners</button>
       </div>
       <div id="promoHubContent" class="space-y-4"></div>
     </section>
@@ -310,23 +316,23 @@
     <!-- VIEW 4: SELLER REGISTRATION & REQUESTS -->
     <section id="view-sell" class="hidden space-y-6">
       <div>
-        <h2 class="font-serif text-3xl text-amberLux font-bold">Seller Registration, Offer Banner &amp; Verified Badge Request</h2>
-        <p class="text-xs text-slate-300">Choose State, District, Area, Category &amp; Subcategory, crop unlimited photos, and send to Admin for approval.</p>
+        <h2 class="font-serif text-3xl text-[#1E3A8A] font-bold">Seller Registration, Offer Banner &amp; Verified Badge Request</h2>
+        <p class="text-xs text-gray-600">Select State, District, Area, Category &amp; Subcategory, upload &amp; crop unlimited photos, and submit to Admin.</p>
       </div>
 
-      <form id="sellerSubmissionForm" onsubmit="submitSellerRequest(event)" class="lux-card rounded-3xl p-6 space-y-5">
+      <form id="sellerSubmissionForm" onsubmit="submitSellerRequest(event)" class="solid-card rounded-3xl p-6 space-y-5">
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <select id="sellerReqType" required class="bg-royalBase border border-amberLux/35 rounded-xl px-3.5 py-2.5 text-xs text-white">
+          <select id="sellerReqType" required class="bg-[#F9FAFB] border border-gray-300 rounded-xl px-3.5 py-2.5 text-xs text-gray-900 font-medium">
             <option value="Shop">Shop Registration</option>
             <option value="Item">Item / Product Listing</option>
             <option value="Service">Service Listing</option>
             <option value="OfferBanner">Shop Offer Banner Request</option>
           </select>
-          <input id="sellerListingName" type="text" required placeholder="Shop / Item / Service Name *" class="bg-royalBase border border-amberLux/35 rounded-xl px-3.5 py-2.5 text-xs text-white" />
-          <input id="sellerOwnerName" type="text" required placeholder="Seller Full Name *" class="bg-royalBase border border-amberLux/35 rounded-xl px-3.5 py-2.5 text-xs text-white" />
-          <input id="sellerPhone" type="tel" required placeholder="Phone / WhatsApp *" class="bg-royalBase border border-amberLux/35 rounded-xl px-3.5 py-2.5 text-xs text-white" />
-          <input id="sellerPrice" type="number" min="0" step="0.01" placeholder="Price (₹)" class="bg-royalBase border border-amberLux/35 rounded-xl px-3.5 py-2.5 text-xs text-white" />
-          <select id="sellerPromoRequest" class="bg-royalBase border border-amberLux/35 rounded-xl px-3.5 py-2.5 text-xs text-white">
+          <input id="sellerListingName" type="text" required placeholder="Shop / Item / Service Name *" class="bg-[#F9FAFB] border border-gray-300 rounded-xl px-3.5 py-2.5 text-xs text-gray-900" />
+          <input id="sellerOwnerName" type="text" required placeholder="Seller Full Name *" class="bg-[#F9FAFB] border border-gray-300 rounded-xl px-3.5 py-2.5 text-xs text-gray-900" />
+          <input id="sellerPhone" type="tel" required placeholder="Phone / WhatsApp *" class="bg-[#F9FAFB] border border-gray-300 rounded-xl px-3.5 py-2.5 text-xs text-gray-900" />
+          <input id="sellerPrice" type="number" min="0" step="0.01" placeholder="Price (₹)" class="bg-[#F9FAFB] border border-gray-300 rounded-xl px-3.5 py-2.5 text-xs text-gray-900" />
+          <select id="sellerPromoRequest" class="bg-[#F9FAFB] border border-gray-300 rounded-xl px-3.5 py-2.5 text-xs text-gray-900 font-medium">
             <option value="none">Request Promo (Admin Enables)</option>
             <option value="hotSale">Request Hot Sale</option>
             <option value="grabNow">Request Grab Now</option>
@@ -335,273 +341,306 @@
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <select id="sellerState" required onchange="syncSellerDistricts()" class="bg-royalBase border border-amberLux/35 rounded-xl px-3.5 py-2.5 text-xs text-white"></select>
-          <select id="sellerDistrict" required onchange="syncSellerAreas()" class="bg-royalBase border border-emeraldLux/35 rounded-xl px-3.5 py-2.5 text-xs text-white"></select>
-          <select id="sellerArea" required class="bg-royalBase border border-indigo-400/35 rounded-xl px-3.5 py-2.5 text-xs text-white"></select>
+          <select id="sellerState" required onchange="syncSellerDistricts()" class="bg-[#F9FAFB] border border-gray-300 rounded-xl px-3.5 py-2.5 text-xs text-gray-900 font-medium"></select>
+          <select id="sellerDistrict" required onchange="syncSellerAreas()" class="bg-[#F9FAFB] border border-gray-300 rounded-xl px-3.5 py-2.5 text-xs text-gray-900 font-medium"></select>
+          <select id="sellerArea" required class="bg-[#F9FAFB] border border-gray-300 rounded-xl px-3.5 py-2.5 text-xs text-gray-900 font-medium"></select>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <select id="sellerCategory" required onchange="syncSellerSubcategories()" class="bg-royalBase border border-amberLux/35 rounded-xl px-3.5 py-2.5 text-xs text-white"></select>
-          <select id="sellerSubcategory" required class="bg-royalBase border border-amberLux/35 rounded-xl px-3.5 py-2.5 text-xs text-white"></select>
+          <select id="sellerCategory" required onchange="syncSellerSubcategories()" class="bg-[#F9FAFB] border border-gray-300 rounded-xl px-3.5 py-2.5 text-xs text-gray-900 font-medium"></select>
+          <select id="sellerSubcategory" required class="bg-[#F9FAFB] border border-gray-300 rounded-xl px-3.5 py-2.5 text-xs text-gray-900 font-medium"></select>
         </div>
 
-        <textarea id="sellerDescription" rows="2" placeholder="Description or Shop Offer Banner message..." class="w-full bg-royalBase border border-amberLux/35 rounded-xl px-3.5 py-2.5 text-xs text-white"></textarea>
+        <textarea id="sellerDescription" rows="2" placeholder="Description or Shop Offer Banner message..." class="w-full bg-[#F9FAFB] border border-gray-300 rounded-xl px-3.5 py-2.5 text-xs text-gray-900"></textarea>
 
-        <div class="flex flex-wrap items-center justify-between gap-3 p-3.5 rounded-2xl bg-royalBase border border-amberLux/30">
-          <label class="inline-flex items-center gap-2 text-xs font-semibold text-amberLux">
-            <input id="sellerWantVerified" type="checkbox" class="accent-[#F59E0B] w-4 h-4" />
+        <div class="flex flex-wrap items-center justify-between gap-3 p-3.5 rounded-2xl bg-[#FEF3C7] border border-[#D97706]">
+          <label class="inline-flex items-center gap-2 text-xs font-bold text-[#92400E]">
+            <input id="sellerWantVerified" type="checkbox" class="accent-[#D97706] w-4 h-4" />
             <span>Request Paid Verified Badge (Admin Reviews &amp; Enables)</span>
           </label>
-          <input id="sellerPaymentRef" type="text" placeholder="Payment / UPI Ref ID" class="bg-royalCard border border-amberLux/30 rounded-xl px-3 py-1.5 text-xs text-white" />
+          <input id="sellerPaymentRef" type="text" placeholder="Payment / UPI Ref ID" class="bg-white border border-gray-300 rounded-xl px-3 py-1.5 text-xs text-gray-900" />
         </div>
 
         <div class="space-y-2">
           <div class="flex items-center justify-between">
-            <span class="text-xs text-emeraldLux font-semibold">Upload &amp; Crop Photos (Unlimited)</span>
+            <span class="text-xs text-[#1E3A8A] font-bold">Upload &amp; Crop Photos (Unlimited)</span>
             <input id="sellerPhotoFileInput" type="file" accept="image/*" class="hidden" onchange="handleFileForCrop(event, 'seller')" />
-            <button type="button" onclick="document.getElementById('sellerPhotoFileInput').click()" class="px-3.5 py-1.5 rounded-xl bg-royalBase border border-emeraldLux text-xs font-semibold text-emeraldLux">
+            <button type="button" onclick="document.getElementById('sellerPhotoFileInput').click()" class="px-3.5 py-1.5 rounded-xl bg-[#EEF2FF] border border-[#1E3A8A] text-xs font-bold text-[#1E3A8A]">
               + Upload &amp; Crop
             </button>
           </div>
-          <div id="sellerCroppedPhotosPreview" class="flex flex-wrap gap-2.5 min-h-[58px] p-2.5 rounded-2xl bg-royalBase border border-dashed border-amberLux/35"></div>
+          <div id="sellerCroppedPhotosPreview" class="flex flex-wrap gap-2.5 min-h-[58px] p-2.5 rounded-2xl bg-[#F9FAFB] border border-dashed border-gray-300"></div>
         </div>
 
-        <button type="submit" class="cta-amber px-6 py-2.5 rounded-full text-xs uppercase tracking-wider">
+        <button type="submit" class="btn-primary-solid px-6 py-2.5 rounded-full text-xs uppercase tracking-wider">
           Submit Request to Admin
         </button>
       </form>
     </section>
 
-    <!-- VIEW 5: ADMIN CONTROL SUITE -->
+    <!-- VIEW 5: ADMIN SUITE WITH SEPARATE TABS FOR EVERY CONTROL -->
     <section id="view-admin" class="hidden space-y-6">
       <div class="flex flex-wrap items-center justify-between gap-3">
-        <h2 class="font-serif text-3xl text-amberLux font-bold">Admin Control Suite</h2>
-        <button type="button" onclick="openModal('broadcastModal')" class="cta-amber px-4 py-2 rounded-full text-xs">
+        <div>
+          <h2 class="font-serif text-3xl text-[#1E3A8A] font-bold">Admin Control Suite</h2>
+          <p class="text-xs text-gray-600">Each control has its own dedicated tab.</p>
+        </div>
+        <button type="button" onclick="openModal('broadcastModal')" class="btn-accent-solid px-4 py-2 rounded-full text-xs">
           Send Broadcast
         </button>
       </div>
 
+      <!-- Summary Stats -->
       <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
-        <div class="lux-card rounded-2xl p-4"><p class="text-[11px] text-slate-300">Listings</p><p id="adminStatListings" class="text-2xl font-extrabold text-amberLux">0</p></div>
-        <div class="lux-card rounded-2xl p-4"><p class="text-[11px] text-slate-300">Pending</p><p id="adminStatPending" class="text-2xl font-extrabold text-coralLux">0</p></div>
-        <div class="lux-card rounded-2xl p-4"><p class="text-[11px] text-slate-300">Cats / Subs</p><p id="adminStatCategories" class="text-2xl font-extrabold text-emeraldLux">0</p></div>
-        <div class="lux-card rounded-2xl p-4"><p class="text-[11px] text-slate-300">Suggestions</p><p id="adminStatSuggestions" class="text-2xl font-extrabold text-white">0</p></div>
+        <div class="solid-card rounded-2xl p-4"><p class="text-[11px] text-gray-600 font-semibold">Listings</p><p id="adminStatListings" class="text-2xl font-extrabold text-[#1E3A8A]">0</p></div>
+        <div class="solid-card rounded-2xl p-4"><p class="text-[11px] text-gray-600 font-semibold">Pending Requests</p><p id="adminStatPending" class="text-2xl font-extrabold text-[#D97706]">0</p></div>
+        <div class="solid-card rounded-2xl p-4"><p class="text-[11px] text-gray-600 font-semibold">Cats / Subs</p><p id="adminStatCategories" class="text-2xl font-extrabold text-[#047857]">0</p></div>
+        <div class="solid-card rounded-2xl p-4"><p class="text-[11px] text-gray-600 font-semibold">Suggestions</p><p id="adminStatSuggestions" class="text-2xl font-extrabold text-[#BE123C]">0</p></div>
       </div>
 
-      <div class="lux-card rounded-3xl p-5 space-y-3">
-        <h3 class="font-serif text-xl text-white font-bold">Enable / Disable Promo Sections (Admin Controlled)</h3>
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-          <label class="flex items-center justify-between p-3.5 rounded-2xl bg-royalBase border border-amberLux/25 text-xs font-semibold">
-            <span>Hot Sale</span>
-            <input id="toggleHotSale" type="checkbox" onchange="togglePromoSection('hotSale', this.checked)" class="accent-[#F59E0B] w-4 h-4" />
-          </label>
-          <label class="flex items-center justify-between p-3.5 rounded-2xl bg-royalBase border border-amberLux/25 text-xs font-semibold">
-            <span>Grab Now</span>
-            <input id="toggleGrabNow" type="checkbox" onchange="togglePromoSection('grabNow', this.checked)" class="accent-[#F59E0B] w-4 h-4" />
-          </label>
-          <label class="flex items-center justify-between p-3.5 rounded-2xl bg-royalBase border border-amberLux/25 text-xs font-semibold">
-            <span>Limited Stock</span>
-            <input id="toggleLimitedStock" type="checkbox" onchange="togglePromoSection('limitedStock', this.checked)" class="accent-[#F59E0B] w-4 h-4" />
-          </label>
-        </div>
+      <!-- SEPARATE ADMIN TABS BAR -->
+      <div class="flex gap-2 overflow-x-auto pb-2">
+        <button id="admintab-requests" type="button" onclick="switchAdminTab('requests')" class="btn-primary-solid px-4 py-2 rounded-full text-xs shrink-0">1. Requests</button>
+        <button id="admintab-promos" type="button" onclick="switchAdminTab('promos')" class="bg-white border border-gray-300 text-gray-800 font-bold px-4 py-2 rounded-full text-xs shrink-0">2. Promos &amp; Banners</button>
+        <button id="admintab-categories" type="button" onclick="switchAdminTab('categories')" class="bg-white border border-gray-300 text-gray-800 font-bold px-4 py-2 rounded-full text-xs shrink-0">3. Categories</button>
+        <button id="admintab-ratings" type="button" onclick="switchAdminTab('ratings')" class="bg-white border border-gray-300 text-gray-800 font-bold px-4 py-2 rounded-full text-xs shrink-0">4. Ratings &amp; Reviews</button>
+        <button id="admintab-listings" type="button" onclick="switchAdminTab('listings')" class="bg-white border border-gray-300 text-gray-800 font-bold px-4 py-2 rounded-full text-xs shrink-0">5. Sellers &amp; Photos</button>
+        <button id="admintab-community" type="button" onclick="switchAdminTab('community')" class="bg-white border border-gray-300 text-gray-800 font-bold px-4 py-2 rounded-full text-xs shrink-0">6. Broadcast &amp; Suggestions</button>
       </div>
 
-      <div class="lux-card rounded-3xl p-5 space-y-3">
-        <h3 class="font-serif text-xl text-white font-bold">Approve / Reject Pending Requests</h3>
+      <!-- TAB 1: REQUESTS -->
+      <div id="adminPanel-requests" class="solid-card rounded-3xl p-5 space-y-3">
+        <h3 class="font-serif text-2xl text-[#1E3A8A] font-bold">Approve / Reject Seller, Banner, Badge &amp; Category Requests</h3>
         <div id="adminPendingRequestsList" class="space-y-2.5"></div>
       </div>
 
-      <div class="lux-card rounded-3xl p-5 space-y-3">
-        <h3 class="font-serif text-xl text-white font-bold">Add Unlimited Categories &amp; Subcategories</h3>
+      <!-- TAB 2: PROMOS & BANNERS -->
+      <div id="adminPanel-promos" class="hidden solid-card rounded-3xl p-5 space-y-5">
+        <h3 class="font-serif text-2xl text-[#1E3A8A] font-bold">Enable / Disable Promo Sections</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <label class="flex items-center justify-between p-3.5 rounded-2xl bg-[#F9FAFB] border border-gray-300 text-xs font-bold">
+            <span>Hot Sale</span>
+            <input id="toggleHotSale" type="checkbox" onchange="togglePromoSection('hotSale', this.checked)" class="accent-[#1E3A8A] w-4 h-4" />
+          </label>
+          <label class="flex items-center justify-between p-3.5 rounded-2xl bg-[#F9FAFB] border border-gray-300 text-xs font-bold">
+            <span>Grab Now</span>
+            <input id="toggleGrabNow" type="checkbox" onchange="togglePromoSection('grabNow', this.checked)" class="accent-[#1E3A8A] w-4 h-4" />
+          </label>
+          <label class="flex items-center justify-between p-3.5 rounded-2xl bg-[#F9FAFB] border border-gray-300 text-xs font-bold">
+            <span>Limited Stock</span>
+            <input id="toggleLimitedStock" type="checkbox" onchange="togglePromoSection('limitedStock', this.checked)" class="accent-[#1E3A8A] w-4 h-4" />
+          </label>
+        </div>
+
+        <div class="space-y-3 pt-2 border-t border-gray-200">
+          <h4 class="font-serif text-xl text-[#B45309] font-bold">Shop Offer Banners (Edit, Replace Photo, Enable/Disable)</h4>
+          <div id="adminOfferBannersManager" class="space-y-2.5"></div>
+        </div>
+      </div>
+
+      <!-- TAB 3: CATEGORIES & SUBCATEGORIES -->
+      <div id="adminPanel-categories" class="hidden solid-card rounded-3xl p-5 space-y-4">
+        <h3 class="font-serif text-2xl text-[#1E3A8A] font-bold">Add Unlimited Categories &amp; Subcategories</h3>
         <form onsubmit="adminAddCategoryOrSubcategory(event)" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-          <input id="adminNewCategoryName" type="text" required placeholder="Category Name" class="bg-royalBase border border-amberLux/35 rounded-xl px-3 py-2 text-xs text-white" />
-          <input id="adminNewSubcategoriesInput" type="text" required placeholder="Subcategories (comma separated)" class="bg-royalBase border border-amberLux/35 rounded-xl px-3 py-2 text-xs text-white" />
-          <button type="submit" class="cta-amber rounded-xl px-4 py-2 text-xs">Save Category / Subs</button>
+          <input id="adminNewCategoryName" type="text" required placeholder="Category Name" class="bg-[#F9FAFB] border border-gray-300 rounded-xl px-3 py-2 text-xs text-gray-900" />
+          <input id="adminNewSubcategoriesInput" type="text" required placeholder="Subcategories (comma separated)" class="bg-[#F9FAFB] border border-gray-300 rounded-xl px-3 py-2 text-xs text-gray-900" />
+          <button type="submit" class="btn-primary-solid rounded-xl px-4 py-2 text-xs">Add Category / Subs</button>
         </form>
         <div id="adminCategoriesSummary" class="flex flex-wrap gap-2"></div>
       </div>
 
-      <div class="lux-card rounded-3xl p-5 space-y-3">
-        <h3 class="font-serif text-xl text-white font-bold">Manage Listings, Ratings (0.0–5.0), Count, Badges, Photos &amp; Reviews</h3>
+      <!-- TAB 4: RATINGS & REVIEWS (ADD, EDIT, REMOVE) -->
+      <div id="adminPanel-ratings" class="hidden solid-card rounded-3xl p-5 space-y-4">
+        <h3 class="font-serif text-2xl text-[#1E3A8A] font-bold">Edit Ratings (0.0–5.0), Count &amp; Add/Edit/Remove Reviews</h3>
+        <div id="adminRatingsReviewsManager" class="space-y-4"></div>
+      </div>
+
+      <!-- TAB 5: SELLERS, VERIFIED BADGES, DETAILS & PHOTO CROP/REPLACE -->
+      <div id="adminPanel-listings" class="hidden solid-card rounded-3xl p-5 space-y-4">
+        <h3 class="font-serif text-2xl text-[#1E3A8A] font-bold">Edit Seller Details, Verified Badge &amp; Crop/Replace Photos</h3>
         <div id="adminListingsManager" class="space-y-3"></div>
       </div>
 
-      <div class="lux-card rounded-3xl p-5 space-y-3">
-        <h3 class="font-serif text-xl text-white font-bold">Customer &amp; Seller Suggestion Box</h3>
+      <!-- TAB 6: BROADCAST & SUGGESTIONS -->
+      <div id="adminPanel-community" class="hidden solid-card rounded-3xl p-5 space-y-4">
+        <div class="flex items-center justify-between">
+          <h3 class="font-serif text-2xl text-[#1E3A8A] font-bold">Broadcast &amp; Customer/Seller Suggestions</h3>
+          <button type="button" onclick="openModal('broadcastModal')" class="btn-accent-solid px-4 py-2 rounded-full text-xs">Post Broadcast</button>
+        </div>
         <div id="adminSuggestionsList" class="space-y-2"></div>
       </div>
     </section>
 
   </main>
 
-  <!-- CLEAR, EASY-TO-TAP BOTTOM NAVIGATION BAR -->
-  <nav class="lg:hidden fixed bottom-0 inset-x-0 z-30 glass-bar border-t-2 border-amberLux/50 shadow-2xl">
-    <div class="grid grid-cols-5 py-2.5 px-1 text-xs font-bold">
-      <button type="button" onclick="switchView('home')" class="flex flex-col items-center justify-center py-1 rounded-xl text-slate-100 hover:bg-white/10">
+  <!-- CLEAR, HIGH-VISIBILITY BOTTOM NAVIGATION BAR -->
+  <nav class="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-white border-t-2 border-[#1E3A8A] shadow-2xl">
+    <div class="grid grid-cols-5 py-2.5 px-1 text-xs font-extrabold">
+      <button type="button" onclick="switchView('home')" class="flex flex-col items-center justify-center py-1.5 rounded-xl text-[#1E3A8A]">
         <span>Home</span>
       </button>
-      <button type="button" onclick="switchView('catalog')" class="flex flex-col items-center justify-center py-1 rounded-xl text-emeraldLux hover:bg-white/10">
+      <button type="button" onclick="switchView('catalog')" class="flex flex-col items-center justify-center py-1.5 rounded-xl text-[#047857]">
         <span>A–Z</span>
       </button>
-      <button type="button" onclick="switchView('promos')" class="flex flex-col items-center justify-center py-1 rounded-xl text-coralLux hover:bg-white/10">
+      <button type="button" onclick="switchView('promos')" class="flex flex-col items-center justify-center py-1.5 rounded-xl text-[#BE123C]">
         <span>Promos</span>
       </button>
-      <button type="button" onclick="switchView('sell')" class="flex flex-col items-center justify-center py-1 rounded-xl text-indigo-300 hover:bg-white/10">
+      <button type="button" onclick="switchView('sell')" class="flex flex-col items-center justify-center py-1.5 rounded-xl text-[#B45309]">
         <span>Sell</span>
       </button>
-      <button type="button" onclick="switchView('admin')" class="flex flex-col items-center justify-center py-1 rounded-xl bg-amberLux text-slate-950 font-extrabold">
+      <button type="button" onclick="switchView('admin')" class="flex flex-col items-center justify-center py-1.5 rounded-xl bg-[#1E3A8A] text-white">
         <span>Admin</span>
       </button>
     </div>
   </nav>
 
   <!-- DETAIL & REVIEWS MODAL WITH ANIMATED SMILEY GREETING -->
-  <div id="detailModal" class="hidden fixed inset-0 z-50 modal-overlay flex items-center justify-center p-4 overflow-y-auto">
-    <div class="lux-card rounded-3xl max-w-2xl w-full p-6 space-y-5 my-8">
+  <div id="detailModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4 overflow-y-auto">
+    <div class="solid-card rounded-3xl max-w-2xl w-full p-6 space-y-5 my-8">
       <div class="flex items-start justify-between gap-3">
         <div>
-          <span id="detailBadgeRow" class="text-xs font-semibold text-amberLux"></span>
-          <h3 id="detailTitle" class="font-serif text-2xl sm:text-3xl text-white font-bold mt-1"></h3>
-          <p id="detailLocationMeta" class="text-xs text-slate-300 mt-0.5"></p>
+          <span id="detailBadgeRow" class="text-xs font-bold text-[#D97706]"></span>
+          <h3 id="detailTitle" class="font-serif text-2xl sm:text-3xl text-[#1E3A8A] font-bold mt-1"></h3>
+          <p id="detailLocationMeta" class="text-xs text-gray-600 mt-0.5"></p>
         </div>
-        <button type="button" onclick="closeModal('detailModal')" class="px-3 py-1.5 rounded-full bg-royalBase border border-white/25 text-xs font-semibold">Close</button>
+        <button type="button" onclick="closeModal('detailModal')" class="px-3 py-1.5 rounded-full bg-[#F3F4F6] border border-gray-300 text-xs font-bold text-gray-800">Close</button>
       </div>
 
-      <img id="detailImage" src="" alt="" class="w-full h-56 object-cover rounded-2xl border border-amberLux/30" />
-      <p id="detailDescription" class="text-xs sm:text-sm text-slate-200"></p>
+      <img id="detailImage" src="" alt="" class="w-full h-56 object-cover rounded-2xl border border-gray-200" />
+      <p id="detailDescription" class="text-xs sm:text-sm text-gray-700"></p>
 
-      <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-white/10">
-        <span id="detailPrice" class="text-lg font-extrabold text-amberLux"></span>
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-gray-200">
+        <span id="detailPrice" class="text-lg font-extrabold text-[#1E3A8A]"></span>
         <div class="flex gap-2">
-          <button id="detailAddCartBtn" type="button" class="px-4 py-2 rounded-full bg-royalBase border border-amberLux text-xs font-semibold text-amberLux">Add to Bag</button>
-          <a id="detailWhatsappBtn" href="#" target="_blank" rel="noopener noreferrer" class="cta-emerald px-4 py-2 rounded-full text-xs">Order WhatsApp</a>
+          <button id="detailAddCartBtn" type="button" class="px-4 py-2 rounded-full bg-[#FEF3C7] border border-[#D97706] text-xs font-bold text-[#92400E]">Add to Bag</button>
+          <a id="detailWhatsappBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn-emerald-solid px-4 py-2 rounded-full text-xs">Order WhatsApp</a>
         </div>
       </div>
 
-      <!-- Animated Smiley Greeting -->
-      <div id="reviewSmileyGreeting" class="hidden rounded-2xl bg-gradient-to-r from-amberLux/25 via-emeraldLux/25 to-coralLux/25 border border-amberLux p-4 flex items-center gap-3.5">
-        <div class="smiley-bounce w-12 h-12 rounded-full bg-amberLux text-slate-950 text-2xl font-bold shrink-0">😊</div>
+      <!-- Animated Smiley Greeting After Review -->
+      <div id="reviewSmileyGreeting" class="hidden rounded-2xl bg-[#ECFDF5] border border-[#047857] p-4 flex items-center gap-3.5">
+        <div class="smiley-anim w-12 h-12 rounded-full bg-[#D97706] text-white text-2xl font-bold shrink-0">😊</div>
         <div>
-          <p class="font-serif text-xl text-amberLux font-bold">Thank You for Your Review!</p>
-          <p class="text-xs text-white">Your feedback helps shoppers across India. Wishing you a great day!</p>
+          <p class="font-serif text-xl text-[#047857] font-bold">Thank You for Your Review!</p>
+          <p class="text-xs text-gray-700">Your review has been posted. Wishing you a joyful day ahead!</p>
         </div>
       </div>
 
-      <div id="detailReviewsList" class="space-y-2 pt-2 border-t border-white/10"></div>
+      <div id="detailReviewsList" class="space-y-2 pt-2 border-t border-gray-200"></div>
 
-      <form id="customerReviewForm" onsubmit="submitCustomerReview(event)" class="space-y-2.5 pt-2 border-t border-white/10">
-        <p class="text-xs font-bold text-amberLux">Post a Customer Review</p>
+      <form id="customerReviewForm" onsubmit="submitCustomerReview(event)" class="space-y-2.5 pt-2 border-t border-gray-200">
+        <p class="text-xs font-bold text-[#1E3A8A]">Post a Customer Review</p>
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-          <input id="reviewerName" type="text" required placeholder="Your Name" class="bg-royalBase border border-amberLux/35 rounded-xl px-3 py-2 text-xs text-white" />
-          <select id="reviewerRating" class="bg-royalBase border border-amberLux/35 rounded-xl px-3 py-2 text-xs text-white">
+          <input id="reviewerName" type="text" required placeholder="Your Name" class="bg-[#F9FAFB] border border-gray-300 rounded-xl px-3 py-2 text-xs text-gray-900" />
+          <select id="reviewerRating" class="bg-[#F9FAFB] border border-gray-300 rounded-xl px-3 py-2 text-xs text-gray-900">
             <option value="5.0">5.0 ★</option>
             <option value="4.0">4.0 ★</option>
             <option value="3.0">3.0 ★</option>
             <option value="2.0">2.0 ★</option>
             <option value="1.0">1.0 ★</option>
           </select>
-          <button type="submit" class="cta-amber rounded-xl px-4 py-2 text-xs">Submit Review</button>
+          <button type="submit" class="btn-primary-solid rounded-xl px-4 py-2 text-xs">Submit Review</button>
         </div>
-        <textarea id="reviewerComment" rows="2" required placeholder="Write your review..." class="w-full bg-royalBase border border-amberLux/35 rounded-xl px-3 py-2 text-xs text-white"></textarea>
+        <textarea id="reviewerComment" rows="2" required placeholder="Write your review..." class="w-full bg-[#F9FAFB] border border-gray-300 rounded-xl px-3 py-2 text-xs text-gray-900"></textarea>
       </form>
     </div>
   </div>
 
   <!-- PHOTO CROP MODAL -->
-  <div id="cropModal" class="hidden fixed inset-0 z-50 modal-overlay flex items-center justify-center p-4">
-    <div class="lux-card rounded-3xl max-w-md w-full p-5 space-y-4">
+  <div id="cropModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
+    <div class="solid-card rounded-3xl max-w-md w-full p-5 space-y-4">
       <div class="flex items-center justify-between">
-        <h3 class="font-serif text-2xl text-amberLux font-bold">Crop Photo</h3>
-        <button type="button" onclick="closeModal('cropModal')" class="text-xs text-slate-300">Close</button>
+        <h3 class="font-serif text-2xl text-[#1E3A8A] font-bold">Crop Photo</h3>
+        <button type="button" onclick="closeModal('cropModal')" class="text-xs font-bold text-gray-600">Close</button>
       </div>
-      <div class="bg-royalBase rounded-2xl p-2 flex justify-center">
+      <div class="bg-[#F3F4F6] rounded-2xl p-2 flex justify-center">
         <canvas id="cropCanvas" width="300" height="220" class="rounded-xl max-w-full"></canvas>
       </div>
       <div>
-        <label class="text-xs text-amberLux font-semibold">Zoom</label>
-        <input id="cropZoomRange" type="range" min="1" max="2.5" step="0.05" value="1" oninput="drawCropCanvas()" class="w-full accent-[#F59E0B]" />
+        <label class="text-xs text-[#1E3A8A] font-bold">Zoom</label>
+        <input id="cropZoomRange" type="range" min="1" max="2.5" step="0.05" value="1" oninput="drawCropCanvas()" class="w-full accent-[#1E3A8A]" />
       </div>
-      <button type="button" onclick="applyCroppedPhoto()" class="cta-amber w-full py-2.5 rounded-full text-xs uppercase tracking-wider">Save Cropped Photo</button>
+      <button type="button" onclick="applyCroppedPhoto()" class="btn-primary-solid w-full py-2.5 rounded-full text-xs uppercase tracking-wider">Save Cropped Photo</button>
     </div>
   </div>
 
   <!-- CATEGORY REQUEST MODAL -->
-  <div id="categoryRequestModal" class="hidden fixed inset-0 z-50 modal-overlay flex items-center justify-center p-4">
-    <div class="lux-card rounded-3xl max-w-md w-full p-5 space-y-4">
+  <div id="categoryRequestModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
+    <div class="solid-card rounded-3xl max-w-md w-full p-5 space-y-4">
       <div class="flex items-center justify-between">
-        <h3 class="font-serif text-2xl text-amberLux font-bold">Request Category / Subcategory</h3>
-        <button type="button" onclick="closeModal('categoryRequestModal')" class="text-xs text-slate-300">Close</button>
+        <h3 class="font-serif text-2xl text-[#1E3A8A] font-bold">Request Category / Subcategory</h3>
+        <button type="button" onclick="closeModal('categoryRequestModal')" class="text-xs font-bold text-gray-600">Close</button>
       </div>
       <form onsubmit="submitCategoryRequest(event)" class="space-y-3">
-        <input id="reqCategoryName" type="text" required placeholder="Category Name" class="w-full bg-royalBase border border-amberLux/35 rounded-xl px-3 py-2 text-xs text-white" />
-        <input id="reqSubcategoryName" type="text" required placeholder="Subcategory Name" class="w-full bg-royalBase border border-amberLux/35 rounded-xl px-3 py-2 text-xs text-white" />
-        <button type="submit" class="cta-amber w-full py-2.5 rounded-full text-xs">Send Request</button>
+        <input id="reqCategoryName" type="text" required placeholder="Category Name" class="w-full bg-[#F9FAFB] border border-gray-300 rounded-xl px-3 py-2 text-xs text-gray-900" />
+        <input id="reqSubcategoryName" type="text" required placeholder="Subcategory Name" class="w-full bg-[#F9FAFB] border border-gray-300 rounded-xl px-3 py-2 text-xs text-gray-900" />
+        <button type="submit" class="btn-accent-solid w-full py-2.5 rounded-full text-xs">Send Request</button>
       </form>
     </div>
   </div>
 
   <!-- BROADCAST MODAL -->
-  <div id="broadcastModal" class="hidden fixed inset-0 z-50 modal-overlay flex items-center justify-center p-4">
-    <div class="lux-card rounded-3xl max-w-md w-full p-5 space-y-4">
+  <div id="broadcastModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
+    <div class="solid-card rounded-3xl max-w-md w-full p-5 space-y-4">
       <div class="flex items-center justify-between">
-        <h3 class="font-serif text-2xl text-amberLux font-bold">Broadcast Session</h3>
-        <button type="button" onclick="closeModal('broadcastModal')" class="text-xs text-slate-300">Close</button>
+        <h3 class="font-serif text-2xl text-[#1E3A8A] font-bold">Broadcast Session</h3>
+        <button type="button" onclick="closeModal('broadcastModal')" class="text-xs font-bold text-gray-600">Close</button>
       </div>
       <div id="broadcastHistoryList" class="space-y-2 max-h-44 overflow-y-auto"></div>
-      <form onsubmit="publishBroadcast(event)" class="space-y-2.5 pt-2 border-t border-white/10">
-        <textarea id="broadcastInput" rows="2" required placeholder="Type broadcast message..." class="w-full bg-royalBase border border-amberLux/35 rounded-xl px-3 py-2 text-xs text-white"></textarea>
-        <button type="submit" class="cta-amber w-full py-2 rounded-full text-xs">Publish Broadcast</button>
+      <form onsubmit="publishBroadcast(event)" class="space-y-2.5 pt-2 border-t border-gray-200">
+        <textarea id="broadcastInput" rows="2" required placeholder="Type broadcast message..." class="w-full bg-[#F9FAFB] border border-gray-300 rounded-xl px-3 py-2 text-xs text-gray-900"></textarea>
+        <button type="submit" class="btn-primary-solid w-full py-2 rounded-full text-xs">Publish Broadcast</button>
       </form>
     </div>
   </div>
 
   <!-- SUGGESTION MODAL -->
-  <div id="suggestionModal" class="hidden fixed inset-0 z-50 modal-overlay flex items-center justify-center p-4">
-    <div class="lux-card rounded-3xl max-w-md w-full p-5 space-y-4">
+  <div id="suggestionModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
+    <div class="solid-card rounded-3xl max-w-md w-full p-5 space-y-4">
       <div class="flex items-center justify-between">
-        <h3 class="font-serif text-2xl text-amberLux font-bold">Suggestion Box</h3>
-        <button type="button" onclick="closeModal('suggestionModal')" class="text-xs text-slate-300">Close</button>
+        <h3 class="font-serif text-2xl text-[#1E3A8A] font-bold">Suggestion Box</h3>
+        <button type="button" onclick="closeModal('suggestionModal')" class="text-xs font-bold text-gray-600">Close</button>
       </div>
       <form onsubmit="submitSuggestion(event)" class="space-y-3">
-        <select id="suggestionRole" class="w-full bg-royalBase border border-amberLux/35 rounded-xl px-3 py-2 text-xs text-white">
+        <select id="suggestionRole" class="w-full bg-[#F9FAFB] border border-gray-300 rounded-xl px-3 py-2 text-xs text-gray-900">
           <option value="Customer">Customer</option>
           <option value="Seller">Seller</option>
         </select>
-        <input id="suggestionAuthor" type="text" required placeholder="Your Name" class="w-full bg-royalBase border border-amberLux/35 rounded-xl px-3 py-2 text-xs text-white" />
-        <textarea id="suggestionText" rows="3" required placeholder="Your suggestion..." class="w-full bg-royalBase border border-amberLux/35 rounded-xl px-3 py-2 text-xs text-white"></textarea>
-        <button type="submit" class="cta-emerald w-full py-2.5 rounded-full text-xs">Submit Suggestion</button>
+        <input id="suggestionAuthor" type="text" required placeholder="Your Name" class="w-full bg-[#F9FAFB] border border-gray-300 rounded-xl px-3 py-2 text-xs text-gray-900" />
+        <textarea id="suggestionText" rows="3" required placeholder="Your suggestion..." class="w-full bg-[#F9FAFB] border border-gray-300 rounded-xl px-3 py-2 text-xs text-gray-900"></textarea>
+        <button type="submit" class="btn-emerald-solid w-full py-2.5 rounded-full text-xs">Submit Suggestion</button>
       </form>
     </div>
   </div>
 
   <!-- BAG MODAL -->
-  <div id="cartModal" class="hidden fixed inset-0 z-50 modal-overlay flex items-center justify-center p-4">
-    <div class="lux-card rounded-3xl max-w-md w-full p-5 space-y-4">
+  <div id="cartModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
+    <div class="solid-card rounded-3xl max-w-md w-full p-5 space-y-4">
       <div class="flex items-center justify-between">
-        <h3 class="font-serif text-2xl text-amberLux font-bold">Shopping Bag</h3>
-        <button type="button" onclick="closeModal('cartModal')" class="text-xs text-slate-300">Close</button>
+        <h3 class="font-serif text-2xl text-[#1E3A8A] font-bold">Shopping Bag</h3>
+        <button type="button" onclick="closeModal('cartModal')" class="text-xs font-bold text-gray-600">Close</button>
       </div>
       <div id="cartItemsContainer" class="space-y-2 max-h-56 overflow-y-auto"></div>
-      <div class="flex justify-between pt-2 border-t border-white/10 text-sm">
+      <div class="flex justify-between pt-2 border-t border-gray-200 text-sm">
         <span>Total</span>
-        <span id="cartTotalAmount" class="font-extrabold text-amberLux">₹0</span>
+        <span id="cartTotalAmount" class="font-extrabold text-[#1E3A8A]">₹0</span>
       </div>
-      <button type="button" onclick="checkoutViaWhatsApp()" class="cta-emerald w-full py-2.5 rounded-full text-xs uppercase tracking-wider">Order on WhatsApp</button>
+      <button type="button" onclick="checkoutViaWhatsApp()" class="btn-emerald-solid w-full py-2.5 rounded-full text-xs uppercase tracking-wider">Order on WhatsApp</button>
     </div>
   </div>
 
   <!-- AUTH MODAL -->
-  <div id="authModal" class="hidden fixed inset-0 z-50 modal-overlay flex items-center justify-center p-4">
-    <div class="lux-card rounded-3xl max-w-md w-full p-5 space-y-4">
+  <div id="authModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
+    <div class="solid-card rounded-3xl max-w-md w-full p-5 space-y-4">
       <div class="flex items-center justify-between">
-        <h3 class="font-serif text-2xl text-amberLux font-bold">Sign In</h3>
-        <button type="button" onclick="closeModal('authModal')" class="text-xs text-slate-300">Close</button>
+        <h3 class="font-serif text-2xl text-[#1E3A8A] font-bold">Sign In</h3>
+        <button type="button" onclick="closeModal('authModal')" class="text-xs font-bold text-gray-600">Close</button>
       </div>
-      <p class="text-xs text-slate-300">Guests can browse and order via WhatsApp without signing in.</p>
+      <p class="text-xs text-gray-600">Guests can browse and order via WhatsApp without signing in.</p>
       <form onsubmit="handleDemoAuth(event)" class="space-y-3">
-        <input id="authEmail" type="email" required placeholder="Email" class="w-full bg-royalBase border border-amberLux/35 rounded-xl px-3 py-2 text-xs text-white" />
-        <input id="authPassword" type="password" required placeholder="Password" class="w-full bg-royalBase border border-amberLux/35 rounded-xl px-3 py-2 text-xs text-white" />
-        <button type="submit" class="cta-amber w-full py-2.5 rounded-full text-xs">Continue</button>
+        <input id="authEmail" type="email" required placeholder="Email" class="w-full bg-[#F9FAFB] border border-gray-300 rounded-xl px-3 py-2 text-xs text-gray-900" />
+        <input id="authPassword" type="password" required placeholder="Password" class="w-full bg-[#F9FAFB] border border-gray-300 rounded-xl px-3 py-2 text-xs text-gray-900" />
+        <button type="submit" class="btn-primary-solid w-full py-2.5 rounded-full text-xs">Continue</button>
       </form>
     </div>
   </div>
@@ -695,6 +734,7 @@
 
     const appState = {
       activeView: "home",
+      activeAdminTab: "requests",
       promoTab: "all",
       selectedLetter: "ALL",
       selectedCategory: "ALL",
@@ -819,7 +859,7 @@
       broadcasts: [
         {
           id: "bc-1",
-          text: "NEXORA All-India Luxury Directory — 0.0 Transparent Ratings, Verified Badges & Direct Ordering.",
+          text: "Welcome to NEXORA — All-India Shops, Items & Services with 0.0 Start Ratings & Verified Badges.",
           time: "Live"
         }
       ],
@@ -830,7 +870,7 @@
     };
 
     let cropTargetMode = "seller";
-    let cropTargetListingId = null;
+    let cropTargetId = null;
     let cropSourceImg = new Image();
 
     function initLocationDropdowns() {
@@ -953,6 +993,20 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
+    function switchAdminTab(tabName) {
+      appState.activeAdminTab = tabName;
+      const tabs = ["requests", "promos", "categories", "ratings", "listings", "community"];
+      tabs.forEach((t) => {
+        document.getElementById(`adminPanel-${t}`).classList.toggle("hidden", t !== tabName);
+        const btn = document.getElementById(`admintab-${t}`);
+        if (t === tabName) {
+          btn.className = "btn-primary-solid px-4 py-2 rounded-full text-xs shrink-0";
+        } else {
+          btn.className = "bg-white border border-gray-300 text-gray-800 font-bold px-4 py-2 rounded-full text-xs shrink-0";
+        }
+      });
+    }
+
     function openModal(id) {
       if (id === "broadcastModal") renderBroadcastHistory();
       if (id === "cartModal") renderCartModal();
@@ -970,34 +1024,34 @@
     function createListingCard(item) {
       const imgSrc = item.photos?.[0] || getRealisticPhoto(item.subcategory);
       const badge = item.verified
-        ? `<span class="px-2 py-0.5 rounded-full bg-emeraldLux text-slate-950 text-[10px] font-extrabold uppercase">Verified</span>`
-        : `<span class="px-2 py-0.5 rounded-full bg-royalBase/90 text-slate-300 text-[10px] font-semibold uppercase">Unverified</span>`;
+        ? `<span class="px-2 py-0.5 rounded-full bg-[#047857] text-white text-[10px] font-bold uppercase">Verified</span>`
+        : `<span class="px-2 py-0.5 rounded-full bg-white text-gray-700 text-[10px] font-bold uppercase">Unverified</span>`;
 
       return `
-        <article class="lux-card rounded-2xl overflow-hidden flex flex-col justify-between">
+        <article class="solid-card rounded-2xl overflow-hidden flex flex-col justify-between">
           <div>
-            <div class="relative h-44 bg-royalBase cursor-pointer" onclick="openListingDetail('${item.id}')">
+            <div class="relative h-44 bg-[#F3F4F6] cursor-pointer" onclick="openListingDetail('${item.id}')">
               <img src="${imgSrc}" alt="${item.name}" class="w-full h-full object-cover" />
               <div class="absolute top-2.5 left-2.5 flex gap-1.5">
-                <span class="px-2 py-0.5 rounded-full bg-royalBase/90 text-amberLux text-[10px] font-bold uppercase">${item.type}</span>
+                <span class="px-2 py-0.5 rounded-full bg-[#1E3A8A] text-white text-[10px] font-bold uppercase">${item.type}</span>
                 ${badge}
               </div>
-              <div class="absolute bottom-2.5 right-2.5 px-2.5 py-0.5 rounded-full bg-royalBase/95 border border-amberLux/50 text-xs text-amberLux font-bold">
+              <div class="absolute bottom-2.5 right-2.5 px-2.5 py-0.5 rounded-full bg-white border border-[#D97706] text-xs text-[#92400E] font-extrabold">
                 ${formatRating(item.rating, item.ratingCount)}
               </div>
             </div>
             <div class="p-4 space-y-1.5">
-              <p class="text-[11px] text-emeraldLux font-semibold">${item.category} • ${item.subcategory}</p>
-              <h4 onclick="openListingDetail('${item.id}')" class="font-serif text-xl text-white font-bold cursor-pointer hover:text-amberLux">${item.name}</h4>
-              <p class="text-xs text-slate-300">${item.area}, ${item.district}, ${item.state}</p>
-              <p class="text-xs text-slate-200/85 line-clamp-2">${item.description || ""}</p>
+              <p class="text-[11px] text-[#047857] font-bold">${item.category} • ${item.subcategory}</p>
+              <h4 onclick="openListingDetail('${item.id}')" class="font-serif text-xl text-[#111827] font-bold cursor-pointer hover:text-[#1E3A8A]">${item.name}</h4>
+              <p class="text-xs text-gray-600">${item.area}, ${item.district}, ${item.state}</p>
+              <p class="text-xs text-gray-700 line-clamp-2">${item.description || ""}</p>
             </div>
           </div>
-          <div class="px-4 pb-4 pt-2 border-t border-white/10 flex items-center justify-between gap-2">
-            <span class="text-base font-extrabold text-amberLux">₹${Number(item.price || 0).toLocaleString("en-IN")}</span>
+          <div class="px-4 pb-4 pt-2 border-t border-gray-100 flex items-center justify-between gap-2">
+            <span class="text-base font-extrabold text-[#1E3A8A]">₹${Number(item.price || 0).toLocaleString("en-IN")}</span>
             <div class="flex gap-1.5">
-              <button type="button" onclick="openListingDetail('${item.id}')" class="px-3 py-1.5 rounded-full bg-royalBase border border-white/25 text-xs font-semibold text-white">Reviews</button>
-              <button type="button" onclick="addToCart('${item.id}')" class="cta-amber px-3.5 py-1.5 rounded-full text-xs">+ Add</button>
+              <button type="button" onclick="openListingDetail('${item.id}')" class="px-3 py-1.5 rounded-full bg-[#F3F4F6] border border-gray-300 text-xs font-bold text-gray-800">Reviews</button>
+              <button type="button" onclick="addToCart('${item.id}')" class="btn-accent-solid px-3.5 py-1.5 rounded-full text-xs">+ Add</button>
             </div>
           </div>
         </article>
@@ -1009,18 +1063,18 @@
       const active = appState.shopOfferBanners.filter((b) => b.enabled);
       box.innerHTML = active.length
         ? active.map((b) => `
-          <div class="lux-card rounded-2xl overflow-hidden grid grid-cols-1 sm:grid-cols-3">
+          <div class="solid-card rounded-2xl overflow-hidden grid grid-cols-1 sm:grid-cols-3">
             <img src="${b.image}" alt="${b.shopName}" class="h-32 sm:h-full w-full object-cover" />
             <div class="sm:col-span-2 p-4 flex flex-col justify-between">
               <div>
-                <span class="text-[10px] uppercase tracking-widest text-amberLux font-extrabold">${b.shopName}</span>
-                <h4 class="font-serif text-xl text-white font-bold mt-0.5">${b.title}</h4>
+                <span class="text-[10px] uppercase tracking-widest text-[#D97706] font-extrabold">${b.shopName}</span>
+                <h4 class="font-serif text-xl text-[#1E3A8A] font-bold mt-0.5">${b.title}</h4>
               </div>
-              <p class="text-[11px] text-slate-300">${b.area}, ${b.district}, ${b.state}</p>
+              <p class="text-[11px] text-gray-600">${b.area}, ${b.district}, ${b.state}</p>
             </div>
           </div>
         `).join("")
-        : `<p class="text-xs text-slate-300 col-span-2">Shop offer banners appear here once requested by a seller and enabled by Admin.</p>`;
+        : `<p class="text-xs text-gray-600 col-span-2">Shop offer banners appear here once requested by a seller and enabled by Admin.</p>`;
     }
 
     function getFilteredListings() {
@@ -1046,16 +1100,16 @@
       const badge = document.getElementById(badgeId);
       if (!enabled) {
         badge.textContent = "Disabled (Admin)";
-        badge.className = "text-[11px] px-3 py-1 rounded-full bg-royalCard border border-white/15 text-slate-300 font-semibold";
-        grid.innerHTML = `<p class="text-xs text-slate-300 col-span-full">Turned off until requested and enabled by Admin.</p>`;
+        badge.className = "text-[11px] px-3 py-1 rounded-full bg-gray-100 border border-gray-300 text-gray-700 font-bold";
+        grid.innerHTML = `<p class="text-xs text-gray-600 col-span-full">Turned off until requested and enabled by Admin.</p>`;
         return;
       }
-      badge.textContent = "Active";
-      badge.className = "text-[11px] px-3 py-1 rounded-full bg-emeraldLux/20 border border-emeraldLux text-emeraldLux font-bold";
+      badge.textContent = "Enabled";
+      badge.className = "text-[11px] px-3 py-1 rounded-full bg-[#ECFDF5] border border-[#047857] text-[#047857] font-bold";
       const matches = getFilteredListings().filter((i) => i.promoTag === tagKey);
       grid.innerHTML = matches.length
         ? matches.map(createListingCard).join("")
-        : `<p class="text-xs text-slate-300 col-span-full">No listings assigned to this promo section yet.</p>`;
+        : `<p class="text-xs text-gray-600 col-span-full">No listings assigned to this promo section yet.</p>`;
     }
 
     function renderListings() {
@@ -1068,7 +1122,7 @@
       document.getElementById("listingCountLabel").textContent = `${filtered.length} listing(s)`;
       document.getElementById("mainListingsGrid").innerHTML = filtered.length
         ? filtered.map(createListingCard).join("")
-        : `<p class="text-xs text-slate-300 col-span-full">No matching shops, items, or services found.</p>`;
+        : `<p class="text-xs text-gray-600 col-span-full">No matching shops, items, or services found.</p>`;
     }
 
     function togglePromoSection(key, checked) {
@@ -1081,7 +1135,7 @@
       const letters = ["ALL", ..."ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("")];
       document.getElementById("alphabetStrip").innerHTML = letters.map((ltr) => {
         const active = appState.selectedLetter === ltr;
-        return `<button type="button" onclick="selectAlphabet('${ltr}')" class="px-3 py-1.5 rounded-full text-xs font-bold shrink-0 ${active ? "cta-amber" : "bg-royalCard border border-white/20 text-slate-200"}">${ltr}</button>`;
+        return `<button type="button" onclick="selectAlphabet('${ltr}')" class="px-3 py-1.5 rounded-full text-xs font-bold shrink-0 ${active ? "btn-primary-solid" : "bg-white border border-gray-300 text-gray-800"}">${ltr}</button>`;
       }).join("");
 
       const cats = appState.categories.filter((c) =>
@@ -1091,21 +1145,21 @@
       document.getElementById("categoriesTreeContainer").innerHTML = cats.map((c) => {
         const catImg = c.image || getRealisticPhoto(c.name);
         return `
-          <div class="lux-card rounded-2xl overflow-hidden space-y-3 pb-4">
-            <div class="h-36 w-full bg-royalBase cursor-pointer" onclick="selectCategory('${c.name}')">
+          <div class="solid-card rounded-2xl overflow-hidden space-y-3 pb-4">
+            <div class="h-36 w-full bg-[#F3F4F6] cursor-pointer" onclick="selectCategory('${c.name}')">
               <img src="${catImg}" alt="${c.name}" class="w-full h-full object-cover" />
             </div>
             <div class="px-4 space-y-2.5">
-              <button type="button" onclick="selectCategory('${c.name}')" class="font-serif text-2xl text-amberLux font-bold hover:underline text-left">${c.name}</button>
+              <button type="button" onclick="selectCategory('${c.name}')" class="font-serif text-2xl text-[#1E3A8A] font-bold hover:underline text-left">${c.name}</button>
               <div class="grid grid-cols-1 gap-2">
                 ${c.subcategories.map((sub) => {
                   const subName = typeof sub === "string" ? sub : sub.name;
                   const subImg = (typeof sub === "object" && sub.image) ? sub.image : getRealisticPhoto(subName);
                   const active = appState.selectedSubcategory === subName;
                   return `
-                    <button type="button" onclick="selectSubcategory('${c.name}', '${subName}')" class="flex items-center gap-2.5 p-1.5 rounded-xl border text-left ${active ? "border-amberLux bg-amberLux/15" : "border-white/15 bg-royalBase hover:border-amberLux/50"}">
+                    <button type="button" onclick="selectSubcategory('${c.name}', '${subName}')" class="flex items-center gap-2.5 p-1.5 rounded-xl border text-left ${active ? "border-[#D97706] bg-[#FEF3C7]" : "border-gray-200 bg-[#F9FAFB] hover:border-[#1E3A8A]"}">
                       <img src="${subImg}" alt="${subName}" class="w-10 h-10 rounded-lg object-cover shrink-0" />
-                      <span class="text-xs text-white font-semibold">${subName}</span>
+                      <span class="text-xs text-gray-900 font-semibold">${subName}</span>
                     </button>
                   `;
                 }).join("")}
@@ -1124,7 +1178,7 @@
 
       document.getElementById("categoryFilteredGrid").innerHTML = items.length
         ? items.map(createListingCard).join("")
-        : `<p class="text-xs text-slate-300 col-span-full">No listings under this selection yet.</p>`;
+        : `<p class="text-xs text-gray-600 col-span-full">No listings under this selection yet.</p>`;
     }
 
     function selectAlphabet(ltr) {
@@ -1156,12 +1210,12 @@
       if (appState.promoTab === "banners") {
         box.innerHTML = `<div class="grid grid-cols-1 md:grid-cols-2 gap-4">${
           appState.shopOfferBanners.filter((b) => b.enabled).map((b) => `
-            <div class="lux-card rounded-2xl p-4 space-y-2">
+            <div class="solid-card rounded-2xl p-4 space-y-2">
               <img src="${b.image}" class="w-full h-40 object-cover rounded-xl" />
-              <p class="text-xs text-amberLux font-bold">${b.shopName}</p>
-              <h4 class="font-serif text-xl text-white font-bold">${b.title}</h4>
+              <p class="text-xs text-[#D97706] font-bold">${b.shopName}</p>
+              <h4 class="font-serif text-xl text-[#1E3A8A] font-bold">${b.title}</h4>
             </div>
-          `).join("") || '<p class="text-xs text-slate-300">No enabled shop offer banners.</p>'
+          `).join("") || '<p class="text-xs text-gray-600">No enabled shop offer banners.</p>'
         }</div>`;
         return;
       }
@@ -1176,15 +1230,15 @@
       });
 
       box.innerHTML = `<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">${
-        list.map(createListingCard).join("") || '<p class="text-xs text-slate-300 col-span-full">No enabled promotional items here.</p>'
+        list.map(createListingCard).join("") || '<p class="text-xs text-gray-600 col-span-full">No enabled promotional items here.</p>'
       }</div>`;
     }
 
-    function handleFileForCrop(event, mode, listingId = null) {
+    function handleFileForCrop(event, mode, targetId = null) {
       const file = event.target.files?.[0];
       if (!file) return;
       cropTargetMode = mode;
-      cropTargetListingId = listingId;
+      cropTargetId = targetId;
 
       const reader = new FileReader();
       reader.onload = (e) => {
@@ -1205,7 +1259,7 @@
       const ctx = canvas.getContext("2d");
       const zoom = parseFloat(document.getElementById("cropZoomRange").value || 1);
       ctx.clearRect(0, 0, canvas.width, canvas.height);
-      ctx.fillStyle = "#121829";
+      ctx.fillStyle = "#F3F4F6";
       ctx.fillRect(0, 0, canvas.width, canvas.height);
       if (!cropSourceImg.src) return;
       const baseScale = Math.max(canvas.width / cropSourceImg.width, canvas.height / cropSourceImg.height);
@@ -1221,10 +1275,17 @@
       if (cropTargetMode === "seller") {
         appState.sellerDraftPhotos.push(dataUrl);
         renderSellerDraftPhotos();
-      } else if (cropTargetMode === "adminReplace" && cropTargetListingId) {
-        const target = appState.listings.find((l) => l.id === cropTargetListingId);
+      } else if (cropTargetMode === "adminReplace" && cropTargetId) {
+        const target = appState.listings.find((l) => l.id === cropTargetId);
         if (target) {
           target.photos = [dataUrl];
+          renderListings();
+          renderAdminSuite();
+        }
+      } else if (cropTargetMode === "bannerReplace" && cropTargetId) {
+        const banner = appState.shopOfferBanners.find((b) => b.id === cropTargetId);
+        if (banner) {
+          banner.image = dataUrl;
           renderListings();
           renderAdminSuite();
         }
@@ -1236,12 +1297,12 @@
       const box = document.getElementById("sellerCroppedPhotosPreview");
       box.innerHTML = appState.sellerDraftPhotos.length
         ? appState.sellerDraftPhotos.map((src, idx) => `
-          <div class="relative w-16 h-16 rounded-xl overflow-hidden border border-amberLux">
+          <div class="relative w-16 h-16 rounded-xl overflow-hidden border border-[#1E3A8A]">
             <img src="${src}" class="w-full h-full object-cover" />
-            <button type="button" onclick="removeSellerDraftPhoto(${idx})" class="absolute top-0.5 right-0.5 bg-slate-950 text-white text-[10px] px-1 rounded-full">×</button>
+            <button type="button" onclick="removeSellerDraftPhoto(${idx})" class="absolute top-0.5 right-0.5 bg-[#111827] text-white text-[10px] px-1 rounded-full">×</button>
           </div>
         `).join("")
-        : `<p class="text-xs text-slate-300 self-center">No cropped photos added yet.</p>`;
+        : `<p class="text-xs text-gray-500 self-center">No cropped photos added yet.</p>`;
     }
 
     function removeSellerDraftPhoto(idx) {
@@ -1275,7 +1336,7 @@
       appState.sellerDraftPhotos = [];
       renderSellerDraftPhotos();
       e.target.reset();
-      alert("Request sent to Admin for review and approval.");
+      alert("Request submitted to Admin!");
     }
 
     function submitCategoryRequest(e) {
@@ -1292,7 +1353,7 @@
       });
       e.target.reset();
       closeModal("categoryRequestModal");
-      alert("Category / Subcategory request sent to Admin.");
+      alert("Category / Subcategory request sent to Admin!");
     }
 
     function openListingDetail(id) {
@@ -1318,15 +1379,15 @@
       const box = document.getElementById("detailReviewsList");
       box.innerHTML = item.reviews?.length
         ? item.reviews.map((rev) => `
-          <div class="p-3 rounded-xl bg-royalBase border border-white/10 text-xs space-y-1">
+          <div class="p-3 rounded-xl bg-[#F9FAFB] border border-gray-200 text-xs space-y-1">
             <div class="flex justify-between">
-              <span class="font-bold text-white">${rev.author}</span>
-              <span class="text-amberLux font-bold">${Number(rev.rating).toFixed(1)} ★</span>
+              <span class="font-bold text-gray-900">${rev.author}</span>
+              <span class="text-[#D97706] font-extrabold">${Number(rev.rating).toFixed(1)} ★</span>
             </div>
-            <p class="text-slate-200">${rev.comment}</p>
+            <p class="text-gray-700">${rev.comment}</p>
           </div>
         `).join("")
-        : `<p class="text-xs text-slate-300">No reviews yet. Starts at 0.0.</p>`;
+        : `<p class="text-xs text-gray-500">No reviews yet. Rating starts at 0.0.</p>`;
     }
 
     function submitCustomerReview(e) {
@@ -1369,14 +1430,14 @@
       const box = document.getElementById("cartItemsContainer");
       const totalEl = document.getElementById("cartTotalAmount");
       if (!appState.cart.length) {
-        box.innerHTML = `<p class="text-xs text-slate-300">Bag is empty.</p>`;
+        box.innerHTML = `<p class="text-xs text-gray-500">Bag is empty.</p>`;
         totalEl.textContent = "₹0";
         return;
       }
       let total = 0;
       box.innerHTML = appState.cart.map((c) => {
         total += c.price * c.qty;
-        return `<div class="flex justify-between text-xs p-2.5 rounded-xl bg-royalBase"><span>${c.name} × ${c.qty}</span><span class="text-amberLux font-bold">₹${(c.price * c.qty).toLocaleString("en-IN")}</span></div>`;
+        return `<div class="flex justify-between text-xs p-2.5 rounded-xl bg-[#F9FAFB] border border-gray-200"><span>${c.name} × ${c.qty}</span><span class="text-[#1E3A8A] font-bold">₹${(c.price * c.qty).toLocaleString("en-IN")}</span></div>`;
       }).join("");
       totalEl.textContent = `₹${total.toLocaleString("en-IN")}`;
     }
@@ -1405,9 +1466,9 @@
 
     function renderBroadcastHistory() {
       document.getElementById("broadcastHistoryList").innerHTML = appState.broadcasts.map((b) => `
-        <div class="p-2.5 rounded-xl bg-royalBase text-xs">
-          <p>${b.text}</p>
-          <span class="text-[10px] text-amberLux font-semibold">${b.time}</span>
+        <div class="p-2.5 rounded-xl bg-[#F9FAFB] border border-gray-200 text-xs">
+          <p class="text-gray-900">${b.text}</p>
+          <span class="text-[10px] text-[#1E3A8A] font-bold">${b.time}</span>
         </div>
       `).join("");
     }
@@ -1427,6 +1488,8 @@
     }
 
     function renderAdminSuite() {
+      switchAdminTab(appState.activeAdminTab);
+
       document.getElementById("toggleHotSale").checked = appState.promoSections.hotSale;
       document.getElementById("toggleGrabNow").checked = appState.promoSections.grabNow;
       document.getElementById("toggleLimitedStock").checked = appState.promoSections.limitedStock;
@@ -1437,61 +1500,78 @@
       document.getElementById("adminStatCategories").textContent = `${appState.categories.length} / ${subCount}`;
       document.getElementById("adminStatSuggestions").textContent = String(appState.suggestions.length);
 
+      // 1. Pending Requests
       document.getElementById("adminPendingRequestsList").innerHTML = appState.pendingRequests.length
         ? appState.pendingRequests.map((r) => `
-          <div class="p-3.5 rounded-2xl bg-royalBase border border-white/10 flex flex-wrap items-center justify-between gap-2">
+          <div class="p-3.5 rounded-2xl bg-[#F9FAFB] border border-gray-200 flex flex-wrap items-center justify-between gap-2">
             <div class="text-xs">
-              <span class="text-amberLux font-extrabold uppercase">${r.reqType}</span> • <strong>${r.name}</strong>
-              <p class="text-slate-300">${r.owner || ""} ${r.area ? `• ${r.area}, ${r.district}, ${r.state}` : ""} ${r.wantVerified ? `• Badge Req (${r.paymentRef || "Ref"})` : ""}</p>
+              <span class="text-[#1E3A8A] font-extrabold uppercase">${r.reqType}</span> • <strong>${r.name}</strong>
+              <p class="text-gray-600">${r.owner || ""} ${r.area ? `• ${r.area}, ${r.district}, ${r.state}` : ""} ${r.wantVerified ? `• Badge Req (${r.paymentRef || "Ref"})` : ""}</p>
             </div>
             <div class="flex gap-2">
-              <button type="button" onclick="approvePendingRequest('${r.id}')" class="cta-emerald px-3.5 py-1.5 rounded-full text-xs">Approve</button>
-              <button type="button" onclick="rejectPendingRequest('${r.id}')" class="px-3.5 py-1.5 rounded-full bg-royalCard border border-white/25 text-xs font-semibold">Reject</button>
+              <button type="button" onclick="approvePendingRequest('${r.id}')" class="btn-emerald-solid px-3.5 py-1.5 rounded-full text-xs">Approve</button>
+              <button type="button" onclick="rejectPendingRequest('${r.id}')" class="px-3.5 py-1.5 rounded-full bg-white border border-gray-300 text-xs font-bold text-gray-800">Reject</button>
             </div>
           </div>
         `).join("")
-        : `<p class="text-xs text-slate-300">No pending requests.</p>`;
+        : `<p class="text-xs text-gray-500">No pending requests.</p>`;
 
+      // 2. Shop Offer Banners Manager
+      document.getElementById("adminOfferBannersManager").innerHTML = appState.shopOfferBanners.length
+        ? appState.shopOfferBanners.map((b) => `
+          <div class="p-3.5 rounded-2xl bg-[#F9FAFB] border border-gray-200 space-y-2 text-xs">
+            <div class="flex items-center justify-between gap-2">
+              <input type="text" value="${b.title}" onchange="adminEditBannerTitle('${b.id}', this.value)" class="flex-1 bg-white border border-gray-300 rounded-lg px-2.5 py-1.5 text-xs text-gray-900" />
+              <label class="inline-flex items-center gap-1.5 font-bold text-[#047857]">
+                <input type="checkbox" ${b.enabled ? "checked" : ""} onchange="adminToggleBanner('${b.id}', this.checked)" class="accent-[#047857]" />
+                <span>Enabled</span>
+              </label>
+              <input id="bannerReplace-${b.id}" type="file" accept="image/*" class="hidden" onchange="handleFileForCrop(event, 'bannerReplace', '${b.id}')" />
+              <button type="button" onclick="document.getElementById('bannerReplace-${b.id}').click()" class="px-3 py-1.5 rounded-lg bg-white border border-[#1E3A8A] text-[#1E3A8A] font-bold">Crop &amp; Replace</button>
+            </div>
+          </div>
+        `).join("")
+        : `<p class="text-xs text-gray-500">No shop offer banners yet.</p>`;
+
+      // 3. Categories Summary
       document.getElementById("adminCategoriesSummary").innerHTML = appState.categories.map((c) => `
-        <span class="px-3 py-1 rounded-full bg-royalBase border border-amberLux/35 text-xs font-semibold">${c.name} (${c.subcategories.length})</span>
+        <span class="px-3 py-1 rounded-full bg-[#EEF2FF] border border-[#1E3A8A] text-xs font-bold text-[#1E3A8A]">${c.name} (${c.subcategories.length})</span>
       `).join("");
 
-      document.getElementById("adminListingsManager").innerHTML = appState.listings.map((item) => `
-        <div class="p-4 rounded-2xl bg-royalBase border border-white/10 space-y-2.5">
+      // 4. Ratings & Reviews Manager (Edit Rating/Count + Add/Edit/Remove Reviews)
+      document.getElementById("adminRatingsReviewsManager").innerHTML = appState.listings.map((item) => `
+        <div class="p-4 rounded-2xl bg-[#F9FAFB] border border-gray-200 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <div class="text-xs">
-              <strong class="text-sm text-white">${item.name}</strong> <span class="text-emeraldLux font-semibold">(${item.type})</span>
-              <p class="text-slate-300">Seller: ${item.owner} (${item.phone}) • ${item.area}, ${item.district}</p>
+            <div>
+              <strong class="text-sm text-gray-900">${item.name}</strong> <span class="text-xs text-[#1E3A8A] font-bold">(${item.type})</span>
             </div>
-            <label class="inline-flex items-center gap-1.5 text-xs font-bold text-emeraldLux">
-              <input type="checkbox" ${item.verified ? "checked" : ""} onchange="adminToggleVerified('${item.id}', this.checked)" class="accent-[#10B981] w-4 h-4" />
-              <span>Verified Badge</span>
-            </label>
+            <span class="text-xs font-extrabold text-[#B45309]">${formatRating(item.rating, item.ratingCount)}</span>
           </div>
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+          <div class="grid grid-cols-2 gap-2">
             <div>
-              <label class="text-[10px] text-slate-300">Rating (0.0–5.0)</label>
-              <input type="number" step="0.1" min="0" max="5" value="${item.rating}" onchange="adminUpdateRating('${item.id}', this.value, null)" class="w-full bg-royalCard border border-white/15 rounded-lg px-2 py-1.5 text-xs text-white" />
+              <label class="text-[10px] text-gray-600 font-bold">Rating (0.0–5.0)</label>
+              <input type="number" step="0.1" min="0" max="5" value="${item.rating}" onchange="adminUpdateRating('${item.id}', this.value, null)" class="w-full bg-white border border-gray-300 rounded-lg px-2.5 py-1.5 text-xs text-gray-900" />
             </div>
             <div>
-              <label class="text-[10px] text-slate-300">Review Count</label>
-              <input type="number" min="0" value="${item.ratingCount}" onchange="adminUpdateRating('${item.id}', null, this.value)" class="w-full bg-royalCard border border-white/15 rounded-lg px-2 py-1.5 text-xs text-white" />
-            </div>
-            <div>
-              <label class="text-[10px] text-slate-300">Price (₹)</label>
-              <input type="number" min="0" value="${item.price}" onchange="adminUpdatePrice('${item.id}', this.value)" class="w-full bg-royalCard border border-white/15 rounded-lg px-2 py-1.5 text-xs text-white" />
-            </div>
-            <div class="flex items-end">
-              <input id="adminReplaceInput-${item.id}" type="file" accept="image/*" class="hidden" onchange="handleFileForCrop(event, 'adminReplace', '${item.id}')" />
-              <button type="button" onclick="document.getElementById('adminReplaceInput-${item.id}').click()" class="w-full py-1.5 px-2.5 rounded-lg bg-royalCard border border-amberLux text-xs font-bold text-amberLux">Crop &amp; Replace</button>
+              <label class="text-[10px] text-gray-600 font-bold">Review Count</label>
+              <input type="number" min="0" value="${item.ratingCount}" onchange="adminUpdateRating('${item.id}', null, this.value)" class="w-full bg-white border border-gray-300 rounded-lg px-2.5 py-1.5 text-xs text-gray-900" />
             </div>
           </div>
+          <form onsubmit="adminAddReview(event, '${item.id}')" class="grid grid-cols-1 sm:grid-cols-4 gap-2 pt-1">
+            <input type="text" required placeholder="Reviewer Name" class="admin-rev-author bg-white border border-gray-300 rounded-lg px-2.5 py-1.5 text-xs text-gray-900" />
+            <input type="number" step="0.1" min="0" max="5" value="5.0" class="admin-rev-rating bg-white border border-gray-300 rounded-lg px-2.5 py-1.5 text-xs text-gray-900" />
+            <input type="text" required placeholder="Review text..." class="admin-rev-comment bg-white border border-gray-300 rounded-lg px-2.5 py-1.5 text-xs text-gray-900" />
+            <button type="submit" class="btn-primary-solid rounded-lg px-3 py-1.5 text-xs">+ Add Review</button>
+          </form>
           ${(item.reviews?.length) ? `
-            <div class="space-y-1 pt-1">
+            <div class="space-y-1.5 pt-1">
               ${item.reviews.map((r, idx) => `
-                <div class="flex justify-between items-center text-xs bg-royalCard px-2.5 py-1.5 rounded-lg">
-                  <span>${r.author}: "${r.comment}" (${r.rating}★)</span>
-                  <button type="button" onclick="adminRemoveReview('${item.id}', ${idx})" class="text-roseLux font-bold text-[11px]">Remove</button>
+                <div class="flex flex-wrap items-center justify-between gap-2 text-xs bg-white border border-gray-200 px-3 py-2 rounded-lg">
+                  <div class="flex-1 min-w-[180px]">
+                    <strong class="text-gray-900">${r.author}</strong> (${r.rating}★):
+                    <input type="text" value="${r.comment}" onchange="adminEditReview('${item.id}', ${idx}, this.value)" class="ml-1 bg-[#F9FAFB] border border-gray-300 rounded px-2 py-0.5 text-xs text-gray-800" />
+                  </div>
+                  <button type="button" onclick="adminRemoveReview('${item.id}', ${idx})" class="text-[#BE123C] font-bold text-[11px]">Remove</button>
                 </div>
               `).join("")}
             </div>
@@ -1499,9 +1579,35 @@
         </div>
       `).join("");
 
+      // 5. Sellers, Verified Badges, Full Details & Crop/Replace Photos
+      document.getElementById("adminListingsManager").innerHTML = appState.listings.map((item) => `
+        <div class="p-4 rounded-2xl bg-[#F9FAFB] border border-gray-200 space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <strong class="text-sm text-gray-900">${item.name}</strong> <span class="text-xs text-[#047857] font-bold">(${item.type})</span>
+              <p class="text-[11px] text-gray-600">${item.area}, ${item.district}, ${item.state}</p>
+            </div>
+            <label class="inline-flex items-center gap-1.5 text-xs font-bold text-[#047857]">
+              <input type="checkbox" ${item.verified ? "checked" : ""} onchange="adminToggleVerified('${item.id}', this.checked)" class="accent-[#047857] w-4 h-4" />
+              <span>Verified Badge</span>
+            </label>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-4 gap-2">
+            <input type="text" value="${item.owner}" onchange="adminUpdateSellerField('${item.id}', 'owner', this.value)" placeholder="Seller Name" class="bg-white border border-gray-300 rounded-lg px-2.5 py-1.5 text-xs text-gray-900" />
+            <input type="text" value="${item.phone}" onchange="adminUpdateSellerField('${item.id}', 'phone', this.value)" placeholder="Phone" class="bg-white border border-gray-300 rounded-lg px-2.5 py-1.5 text-xs text-gray-900" />
+            <input type="number" min="0" value="${item.price}" onchange="adminUpdatePrice('${item.id}', this.value)" placeholder="Price (₹)" class="bg-white border border-gray-300 rounded-lg px-2.5 py-1.5 text-xs text-gray-900" />
+            <div>
+              <input id="adminReplaceInput-${item.id}" type="file" accept="image/*" class="hidden" onchange="handleFileForCrop(event, 'adminReplace', '${item.id}')" />
+              <button type="button" onclick="document.getElementById('adminReplaceInput-${item.id}').click()" class="w-full py-1.5 px-2.5 rounded-lg bg-white border border-[#1E3A8A] text-xs font-bold text-[#1E3A8A]">Crop &amp; Replace Photo</button>
+            </div>
+          </div>
+        </div>
+      `).join("");
+
+      // 6. Suggestions
       document.getElementById("adminSuggestionsList").innerHTML = appState.suggestions.length
-        ? appState.suggestions.map((s) => `<div class="p-2.5 rounded-xl bg-royalBase text-xs"><strong class="text-emeraldLux">[${s.role}] ${s.author}:</strong> ${s.text}</div>`).join("")
-        : `<p class="text-xs text-slate-300">No suggestions submitted yet.</p>`;
+        ? appState.suggestions.map((s) => `<div class="p-2.5 rounded-xl bg-[#F9FAFB] border border-gray-200 text-xs"><strong class="text-[#1E3A8A]">[${s.role}] ${s.author}:</strong> ${s.text}</div>`).join("")
+        : `<p class="text-xs text-gray-500">No suggestions submitted yet.</p>`;
     }
 
     function approvePendingRequest(id) {
@@ -1523,7 +1629,7 @@
         appState.shopOfferBanners.unshift({
           id: `banner-${Date.now()}`,
           shopName: req.name,
-          title: req.description || "Special Boutique Offer",
+          title: req.description || "Special Offer",
           state: req.state,
           district: req.district,
           area: req.area,
@@ -1563,6 +1669,22 @@
       renderAdminSuite();
     }
 
+    function adminEditBannerTitle(id, title) {
+      const b = appState.shopOfferBanners.find((x) => x.id === id);
+      if (b) {
+        b.title = title;
+        renderListings();
+      }
+    }
+
+    function adminToggleBanner(id, enabled) {
+      const b = appState.shopOfferBanners.find((x) => x.id === id);
+      if (b) {
+        b.enabled = Boolean(enabled);
+        renderListings();
+      }
+    }
+
     function adminAddCategoryOrSubcategory(e) {
       e.preventDefault();
       const catName = document.getElementById("adminNewCategoryName").value.trim();
@@ -1595,12 +1717,18 @@
       }
     }
 
+    function adminUpdateSellerField(id, field, val) {
+      const item = appState.listings.find((l) => l.id === id);
+      if (item) item[field] = val;
+    }
+
     function adminUpdateRating(id, newRating, newCount) {
       const item = appState.listings.find((l) => l.id === id);
       if (!item) return;
       if (newRating !== null) item.rating = Math.max(0, Math.min(5, parseFloat(newRating) || 0));
       if (newCount !== null) item.ratingCount = Math.max(0, parseInt(newCount, 10) || 0);
       renderListings();
+      renderAdminSuite();
     }
 
     function adminUpdatePrice(id, newPrice) {
@@ -1608,6 +1736,29 @@
       if (item) {
         item.price = Math.max(0, parseFloat(newPrice) || 0);
         renderListings();
+      }
+    }
+
+    function adminAddReview(e, listingId) {
+      e.preventDefault();
+      const item = appState.listings.find((l) => l.id === listingId);
+      if (!item) return;
+      const author = e.target.querySelector(".admin-rev-author").value.trim();
+      const rating = Math.max(0, Math.min(5, parseFloat(e.target.querySelector(".admin-rev-rating").value || 5)));
+      const comment = e.target.querySelector(".admin-rev-comment").value.trim();
+      item.reviews = item.reviews || [];
+      item.reviews.unshift({ id: `rev-${Date.now()}`, author, rating, comment });
+      item.ratingCount = item.reviews.length;
+      const sum = item.reviews.reduce((a, b) => a + Number(b.rating || 0), 0);
+      item.rating = Number((sum / item.reviews.length).toFixed(1));
+      renderListings();
+      renderAdminSuite();
+    }
+
+    function adminEditReview(listingId, reviewIdx, newComment) {
+      const item = appState.listings.find((l) => l.id === listingId);
+      if (item?.reviews?.[reviewIdx]) {
+        item.reviews[reviewIdx].comment = newComment;
       }
     }
 
